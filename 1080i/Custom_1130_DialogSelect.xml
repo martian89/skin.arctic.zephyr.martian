@@ -4,20 +4,17 @@
     <onunload>ClearProperty(includesetting,home)</onunload>
     <controls>
         <include>GlobalOverlay</include>
-        <include content="Dialog_Standard_Layout">
-            <param name="header_label" value="$INFO[Container(10).ListItemAbsolute(0).Property(SettingsName)]"/>
-            <include content="Dialog_List">
+        <control type="group">
+            <include>Dialog_Standard_Background</include>
+            <include content="Dialog_Standard_Header">
+                <param name="label" value="$INFO[Container(10).ListItemAbsolute(0).Property(SettingsName)]"/>
+            </include>
+            <include content="Dialog_Standard_List">
                 <param name="id" value="10" />
                 <param name="itemlayout_include" value="Dialog_SimpleList_Layout" />
-                <param name="focused" value="Control.HasFocus(10)" />
-                <param name="selected" value="!String.IsEmpty(ListItem.Property(ItemSelected))" />
-
-                <top>115</top>
-                <left>8</left>
-                <height>696</height>
-                <width>700</width>
-                <onright>1600</onright>
-                <pagecontrol>1600</pagecontrol>
+                <param name="item_selected" value="!String.IsEmpty(ListItem.Property(ItemSelected))" />
+                <param name="width" value="800"/>
+                <param name="onleft" value="5" />
                 <content>
                     <include condition="String.IsEqual(Window(Home).Property(includesetting),SkinColors)">CustomSettings_Items.SkinColors</include>
                     <include condition="String.IsEqual(Window(Home).Property(includesetting),BackgroundBrightness)">CustomSettings_Items.BackgroundBrightness</include>
@@ -48,29 +45,20 @@
                     </include>
                 </content>
             </include>
-            <include content="Furniture_Scrollbar_Dialog">
-                <param name="id" value="1600"/>
+            <include content="Dialog_Scrollbar">
                 <param name="onleft" value="10"/>
                 <param name="onright" value="5"/>
-                <param name="visible" value="true"/>
             </include>
-            <control type="image">
-                <right>375</right>
-                <top>115</top>
-                <height>687</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1600) + !Container.Scrolling">Conditional</animation>
-            </control>
             <control type="button" id="5">
-                <right>42</right>
-                <top>115</top>
+                <right>DialogPad</right>
+                <top>DialogTop</top>
                 <label>15067</label>
-                <onleft>1600</onleft>
+                <onleft>60</onleft>
+                <onright>10</onright>
                 <onclick>Close</onclick>
-	            <include>DefDialogButtons</include>
+	            <include>Dialog_Standard_Button</include>
             </control>
-            <include>Dialog_Part_CurrentItem</include>
-        </include>
+            <include>Dialog_Standard_ItemCount</include>
+        </control>
     </controls>
 </window>

@@ -177,7 +177,7 @@
     </expression>
 
     <expression name="IsAudioCodecAuro3DHub">
-        [String.Contains(Container(9500).ListItem.AudioCodec,dtshd) | String.isEqual(Container(9500).ListItem.AudioCodec,dtsma) | String.IsEqual(Container(9500).ListItem.AudioCodec,flac) | String.StartsWith(Container(9500).ListItem.AudioCodec,pcm)] + Integer.isGreaterOrEqual(Container(9500).ListItem.AudioChannels,6) + [String.Contains(Container(9500).ListItem.FileNameAndPath,auro-3d) | String.Contains(Container(9500).ListItem.FileNameAndPath,auro3d)]
+        [String.Contains(Container(9500).ListItem.AudioCodec,dtshd) | String.IsEqual(Container(9500).ListItem.AudioCodec,dtsma) | String.IsEqual(Container(9500).ListItem.AudioCodec,flac) | String.StartsWith(Container(9500).ListItem.AudioCodec,pcm)] + Integer.isGreaterOrEqual(Container(9500).ListItem.AudioChannels,6) + [String.Contains(Container(9500).ListItem.FileNameAndPath,auro-3d) | String.Contains(Container(9500).ListItem.FileNameAndPath,auro3d)]
     </expression>
 
     <expression name="IsVideoHDR10Plus">
@@ -195,7 +195,7 @@
     </expression>
 
     <expression name="IsVideo3DHub">
-        Container(9500).ListItem.IsStereoscopic | String.Contains(Container(9500).ListItem.FilenameAndPath,.3D) | [String.Contains(Container(9500).ListItem.FilenameAndPath,-3D) + !String.Contains(ListItem.FileNameAndPath,auro-3d)]
+        Container(9500).ListItem.IsStereoscopic | String.Contains(Container(9500).ListItem.FilenameAndPath,.3D) | [String.Contains(Container(9500).ListItem.FilenameAndPath,-3D) + !String.Contains(Container(9500).ListItem.FileNameAndPath,auro-3d)]
         | String.Contains(Container(9500).ListItem.FilenameAndPath,_3D)
     </expression>
 
@@ -272,13 +272,12 @@
     </expression>
     
     <expression name="InGameMode">
+     [Window.IsVisible(games) + !String.IsEmpty(Container.PluginName)] |
      [ String.Contains(Container.FolderPath,plugin://plugin.program.ael) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.advanced.emulator.launcher) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.akl) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.AML) 
-        | String.Contains(Container.FolderPath,plugin://plugin.program.iagl) 
-        | Window.IsActive(games) 
-        | Container.Content(games) ]
+        | String.Contains(Container.FolderPath,plugin://plugin.program.iagl) ]
     </expression>
     
     <expression name="IsVideoAssets">
@@ -290,10 +289,10 @@
     </expression>
     
     <expression name="HasEnableExtendedListInfo">
-        Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(songs) | Container.Content(albums) | Container.Content(artists) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos) | $EXP[InGameMode] |  $EXP[IsVideoAssets]
+        Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(songs) | Container.Content(albums) | Container.Content(artists) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos) | Container.Content(games) | $EXP[InGameMode] |  $EXP[IsVideoAssets]
     </expression>
     <expression name="HasEnableProgressInfo">
-        Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | $EXP[IsVideoAssets]
+        [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | $EXP[IsVideoAssets]] + !$EXP[InGameMode]
     </expression>
     <expression name="HasEnableRatingInfo">
         Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(episodes) | $EXP[InGameMode] | $EXP[IsVideoAssets] | Window.IsVisible(videoplaylist)
@@ -561,22 +560,6 @@
         <onunfocus>ClearProperty(SetUserRating,home)</onunfocus>
     </include>
 
-    <variable name="nofocus-shadow10">
-        <value>nofocus-shadow36.png</value>
-    </variable>
-
-    <variable name="shadow-24">
-        <value>shadow-24.png</value>
-    </variable>
-
-    <variable name="background_side">
-        <value>background_side.png</value>
-    </variable>
-
-    <variable name="background_top">
-        <value>background_top.png</value>
-    </variable>
-
     <variable name="ColorTheme">
         <value condition="String.StartsWith(Skin.CurrentColourTheme,Light)">light</value>
         <value>dark</value>
@@ -750,7 +733,7 @@
             <content>$VAR[Path_Set_Content]</content>
         </control>
     </include>
-    
+
     <expression name="Widget_HasStaticContent">
         String.StartsWith(Container(211).ListItem.Property(widgetPath),weather)
         | String.IsEqual(Container(211).ListItem.Property(widgetPath),submenu)

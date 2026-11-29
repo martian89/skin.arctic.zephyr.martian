@@ -57,10 +57,11 @@
     </include>
     
     <include name="Furniture_Scrollbar_Dialog">
+        <param name="id" default="60"/>
         <param name="visible" value="$PARAM[visible]" default="true"/>
         <param name="height" value="$PARAM[height]" default="687"/>
-        <param name="posy" value="$PARAM[posy]" default="116"/>
-        <param name="centerright" value="$PARAM[centerright]" default="375"/>
+        <param name="posy" value="$PARAM[posy]" default="DialogTop"/>
+        <param name="centerright" value="$PARAM[centerright]" default="DialogRightGroupWidth"/>
         <definition>
         <control type="scrollbar" id="$PARAM[id]">
             <visible>$PARAM[visible]</visible>
@@ -1848,12 +1849,12 @@
         <value condition="String.IsEqual(Container.FolderPath,special://profile/playlists/music/)">special://skin/extras/icons/playlist.png</value>
         <value condition="String.IsEqual(Container.FolderPath,special://profile/playlists/mixed/)">special://skin/extras/icons/playlist.png</value>
         <value condition="Window.IsVisible(MyMusicPlaylistEditor.xml) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyMusicSongs.xml)">special://skin/extras/icons/songs.png</value>
+        <value condition="Window.IsVisible(games) | $EXP[InGameMode]">special://skin/extras/icons/games.png</value>
         <value condition="String.StartsWith(Container.FolderPath,library://video/movies/)">special://skin/extras/icons/film.png</value>
         <value condition="String.StartsWith(Container.FolderPath,library://video/tvshows/)">special://skin/extras/icons/tv.png</value>
         <value condition="String.StartsWith(Container.FolderPath,videodb://movies/)">special://skin/extras/icons/film.png</value>
         <value condition="String.StartsWith(Container.FolderPath,videodb://tvshows/)">special://skin/extras/icons/tv.png</value>
         <value condition="String.StartsWith(Container.FolderPath,plugin://)">special://skin/extras/icons/video-addons.png</value>
-        <value condition="$EXP[InGameMode]">special://skin/extras/icons/games.png</value>
         <value condition="Container.Content(movies) | $EXP[IsVideoAssets]">special://skin/extras/icons/film.png</value>
         <value condition="Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)">special://skin/extras/icons/tv.png</value>
         <value condition="Container.Content(songs)">special://skin/extras/icons/songs.png</value>
@@ -1897,7 +1898,8 @@
         <value condition="Window.IsVisible(MyVideoNav.xml) + String.IsEqual(Container.FolderPath,videodb://movies/titles/)">$LOCALIZE[20342]</value>
         <value condition="Window.IsVisible(MyVideoNav.xml) + String.IsEqual(Container.FolderPath,videodb://tvshows/titles/)">$LOCALIZE[20343]</value>
         <value condition="Window.IsVisible(MyVideoNav.xml) + String.StartsWith(Container.FolderPath,videodb://movies/)">$INFO[Container.FolderName]</value>
-        <value condition="Window.IsVisible(MyVideoNav.xml) + String.StartsWith(Container.FolderPath,videodb://tvshows/) + Container.Content(episodes) + !String.IsEmpty(Container.ShowTitle) + !String.IsEqual(Container.ShowTitle,Container.FolderName)">$INFO[Container.ShowTitle]$INFO[Container.FolderName, - ,]</value>
+        <value condition="Window.IsVisible(MyVideoNav.xml) + String.StartsWith(Container.FolderPath,videodb://tvshows/) + Container.Content(episodes) + !String.IsEmpty(Container.ShowTitle) + !String.IsEqual(Container.ShowTitle,Container.FolderName) + !String.IsEqual(Container.FolderName,$LOCALIZE[20366])">$INFO[Container.ShowTitle]$INFO[Container.FolderName, - ,]</value>
+        <value condition="Window.IsVisible(MyVideoNav.xml) + String.StartsWith(Container.FolderPath,videodb://tvshows/) + Container.Content(episodes) + !String.IsEmpty(Container.ShowTitle)">$INFO[Container.ShowTitle]</value>
         <value condition="Window.IsVisible(MyVideoNav.xml) + String.StartsWith(Container.FolderPath,videodb://tvshows/)">$INFO[Container.FolderName]</value>
         <value condition="Window.IsVisible(MyVideoNav.xml) + !String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
         <value condition="Window.IsVisible(MyVideoNav.xml)">$LOCALIZE[3]</value>
@@ -3103,7 +3105,7 @@
         <control type="grouplist">
             <include>Animation.FurnitureVisible</include>
             <visible>!Skin.HasSetting(furniture.flags)</visible>
-            <visible>!ListItem.IsFolder + !String.IsEmpty(Container.PluginName) + $EXP[InGameMode]</visible>
+            <visible>!ListItem.IsFolder + $EXP[InGameMode]</visible>
             <include>DefFurnitureFlagsGroupList</include>
             <control type="group">
                 <visible>!Skin.HasSetting(furniture.flagicons) + !String.IsEmpty(Control.GetLabel(6601))</visible>

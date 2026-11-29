@@ -102,13 +102,13 @@
             "plugins": "50"
         },
         "episodes": {
-            "rule": "Container.Content(episodes) + !Window.IsVisible(MyGames.xml) + [!String.IsEmpty(Container.PluginName) | String.StartsWith(Container.FolderPath,videodb://) | String.StartsWith(Container.FolderPath,special://)]",
+            "rule": "Container.Content(episodes) + [!String.IsEmpty(Container.PluginName) | String.StartsWith(Container.FolderPath,videodb://) | String.StartsWith(Container.FolderPath,special://)]",
             "viewtypes": ["50", "56", "57", "521", "522", "514", "508", "555", "54", "51", "58", "515", "513", "52", "500"],
             "library": "50",
             "plugins": "50"
         },
         "episodes-files": {
-            "rule": "Container.Content(episodes) + !Window.IsVisible(MyGames.xml) + [String.IsEmpty(Container.PluginName) + !String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,special://)]",
+            "rule": "Container.Content(episodes) + [String.IsEmpty(Container.PluginName) + !String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,special://)]",
             "viewtypes": ["50", "56", "57", "521", "522", "514", "508", "555", "54", "51", "58", "515", "513", "52", "500"],
             "library": "50",
             "plugins": "50"
@@ -246,13 +246,13 @@
             "plugins": "550"
         },
         "games": {
-            "rule": "[Container.Content(games) | Container.Content(episodes) + Window.IsVisible(MyGames.xml)]",
-            "viewtypes": ["50", "56", "57", "521", "522", "514", "508", "555", "54", "51", "58", "515", "513", "52", "500"],
-            "library": "50",
-            "plugins": "50"
+            "rule": "Container.Content(games)",
+            "viewtypes": ["550", "555", "52", "500"],
+            "library": "550",
+            "plugins": "550"
         },
         "none-games": {
-            "rule": "Container.Content() + Window.IsVisible(MyGames.xml)",
+            "rule": "Container.Content() + Window.IsVisible(MyGames.xml) + !String.IsEmpty(Container.PluginName)",
             "viewtypes": ["50", "56", "57", "521", "522", "514", "508", "555", "54", "51", "58", "515", "513", "52", "500"],
             "library": "50",
             "plugins": "50"
@@ -270,7 +270,7 @@
             "plugins": "550"
         },
         "none": {
-            "rule": "Container.Content() + !Window.IsVisible(MyGames.xml) + !String.IsEqual(Container.Property(param.info),watch_providers) + ![String.IsEqual(Container.Property(param.info),dir_calendar_library) | String.IsEqual(Container.Property(param.info),dir_calendar_trakt)]",
+            "rule": "Container.Content() + ![Window.IsVisible(MyGames.xml) + !String.IsEmpty(Container.PluginName)] + !String.IsEqual(Container.Property(param.info),watch_providers) + ![String.IsEqual(Container.Property(param.info),dir_calendar_library) | String.IsEqual(Container.Property(param.info),dir_calendar_trakt)]",
             "viewtypes": ["550", "555", "52", "500"],
             "library": "550",
             "plugins": "550"

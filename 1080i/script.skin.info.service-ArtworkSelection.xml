@@ -43,20 +43,23 @@
 	-->
 	<controls>
         <include>GlobalOverlay</include>
-        <include content="Dialog_Standard_Layout">
-            <param name="header_label" value="$INFO[Window.Property(heading)]$INFO[Window.Property(year), (,)]$INFO[Window.Property(arttype), - [CAPITALIZE],[/CAPITALIZE]]"/>
-            <param name="width" value="1853"/>
-            <param name="height" value="890"/>
-                	
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+	            <param name="width" value="1820"/>
+	            <param name="height" value="870"/>
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="label" value="$INFO[Window.Property(heading)]$INFO[Window.Property(year), (,)]$INFO[Window.Property(arttype), - [CAPITALIZE],[/CAPITALIZE]]"/>
+            </include>
 			<!-- Artwork Panel -->
 			<control type="panel" id="100">
-				<left>35</left>
-				<top>110</top>
+				<left>22</left>
+				<top>102</top>
 				<width>1420</width>
                 <height>690</height>
 				<onleft>201</onleft>
-                <onright>63</onright>
-                <pagecontrol>63</pagecontrol>
+                <onright>60</onright>
+                <pagecontrol>60</pagecontrol>
 				<scrolltime>200</scrolltime>
 				<orientation>vertical</orientation>
 				<preloaditems>2</preloaditems>
@@ -164,78 +167,58 @@
                 </include>
 			</control>
 
-            <!-- Lines -->
-            <control type="image">
-                <top>115</top>
-                <right>375</right>
-                <height>680</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(63) + !Container.Scrolling">Conditional</animation>
-            </control>
-
             <!-- Scrollbar -->
-            <include content="Furniture_Scrollbar_Dialog">
-                <param name="id" value="63"/>
-                <param name="height" value="678" />
+            <include content="Dialog_Scrollbar">
+                <param name="height" value="674" />
                 <param name="onleft" value="100"/>
                 <param name="onright" value="201"/>
             </include>
 			
             <!-- Button Group -->
             <control type="grouplist" id="9000">
-                <top>115</top>              
-                <right>42</right>
-                <width>300</width>
-                <itemgap>DialogButtonsItemgap</itemgap>
-                <orientation>vertical</orientation>
-                <onleft>63</onleft>
-                <onright>100</onright>
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="100" />
+                </include>
                 <control type="button" id="204">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$ADDON[script.skin.info.service 32120]</label>
                     <visible>String.IsEqual(Window.Property(show_change_language),true)</visible>
                 </control>
                 <!-- Sort Button -->
                 <control type="button" id="205">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$INFO[Window.Property(sort_label)]</label>
                     <visible>String.IsEqual(Window.Property(show_sort_button),true)</visible>
                 </control>
                 <!-- Source Preference Button -->
                 <control type="button" id="206">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$INFO[Window.Property(source_label)]</label>
                     <visible>String.IsEqual(Window.Property(show_source_button),true)</visible>
                 </control>
                 <!-- Multi-Art Button (visiblity controlled by script) -->
                 <control type="button" id="203">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$ADDON[script.skin.info.service 32130]</label>
                     <visible>String.IsEqual(Window.Property(show_multiart),true)</visible>
                 </control>
                 <!-- Skip Button -->
                 <control type="button" id="201">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$ADDON[script.skin.info.service 32128]</label>
                 </control>
                 <!-- Cancel Button -->
                 <control type="button" id="202">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[222]</label>
                 </control>
             </control>			
 
             <control type="label">
-	            <include>Animation.FadeIn</include>
-	            <include>Animation.FadeOut</include>
-	            <left>40</left>
-	            <font>Tiny</font>
-	            <height>50</height>
-	            <bottom>30</bottom>
-	            <align>left</align>
+                <include>Dialog_Standard_FooterLabel</include>
+	            <left>DialogPad</left>
                 <label>$INFO[Container(100).CurrentItem] / $INFO[Window.Property(count)]</label>
             </control>    
-		</include>
+		</control>
 	</controls>
 </window>

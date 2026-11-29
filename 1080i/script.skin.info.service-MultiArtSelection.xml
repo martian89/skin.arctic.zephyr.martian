@@ -3,16 +3,19 @@
 	<defaultcontrol always="true">301</defaultcontrol>
 	<controls>
         <include>GlobalOverlay</include>
-        <include content="Dialog_Standard_Layout">
-            <param name="header_label" value="$INFO[Window.Property(heading)]$INFO[Window.Property(arttype), - [CAPITALIZE],[/CAPITALIZE]]"/>
-            <param name="width" value="1853"/>
-            <param name="height" value="950"/>
-
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+	            <param name="width" value="1820"/>
+	            <param name="height" value="930"/>
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="label" value="$INFO[Window.Property(heading)]$INFO[Window.Property(arttype), - [CAPITALIZE],[/CAPITALIZE]]"/>
+            </include>
 			<control type="group">
 				<control type="group">
-					<left>35</left>
-					<top>115</top>
-					<right>374</right>
+					<left>22</left>
+					<top>102</top>
+					<right>360</right>
 					<height>750</height>
 					<!-- LEFT PANEL - Working Set (30% width) -->
 					<control type="group">
@@ -44,7 +47,7 @@
 				                    <control type="group">
 				                        <height>178</height>
 				                        <control type="image">
-				                            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+				                            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
 				                        </control>
 				                        <control type="image">
 				                            <left>10</left>
@@ -91,7 +94,7 @@
 				                    <control type="group">
 				                        <height>178</height>
 				                        <control type="image">
-				                            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+				                            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
 				                        </control>
 				                        <control type="image">
 				                            <left>10</left>
@@ -116,7 +119,7 @@
 				                            <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/box21.png</texture>
 				                            <visible>Skin.HasSetting(global.showborders)</visible>
 				                        </control>
-				                        <include content="def_widgetfocus">
+				                        <include content="DefSelectBox">
 				                            <param name="id" value="100"/>
 				                        </include>
 				                    </control>
@@ -147,7 +150,7 @@
 					</control>
 					<!-- RIGHT PANEL - Available Options (70% width, 3-column grid) -->
 					<control type="group">
-						<left>520</left>
+						<left>518</left>
 						<top>0</top>
 						<right>0</right>
 						<height>750</height>
@@ -170,8 +173,8 @@
 							<width>900</width>
 							<height>711</height>
 							<onleft>100</onleft>
-							<onright>64</onright>
-		                    <pagecontrol>64</pagecontrol>
+							<onright>60</onright>
+		                    <pagecontrol>60</pagecontrol>
 							<scrolltime>200</scrolltime>
 							<orientation>vertical</orientation>
 			                <include content="Dialog_ManageArtworkList_Layout">
@@ -200,19 +203,8 @@
 				</control>
 			</control>
 
-            <!-- Lines -->
-            <control type="image">
-                <top>115</top>
-                <right>375</right>
-                <height>740</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(64) + !Container.Scrolling">Conditional</animation>
-            </control>
-
             <!-- Scrollbar -->
-            <include content="Furniture_Scrollbar_Dialog">
-                <param name="id" value="64"/>
+            <include content="Dialog_Scrollbar">
                 <param name="height" value="738" />
                 <param name="onleft" value="200"/>
                 <param name="onright" value="300"/>
@@ -220,57 +212,47 @@
 
 			<!-- Button Group -->
 			<control type="grouplist" id="9000">
-	            <top>115</top>              
-	            <right>42</right>
-	            <width>300</width>
-	            <itemgap>DialogButtonsItemgap</itemgap>
-	            <orientation>vertical</orientation>
-	            <onleft>64</onleft>
-	            <onright>100</onright>
-	
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="100" />
+                </include>	
 				<!-- Sort Button -->
 				<control type="button" id="303">
-	                <include>DefDialogButtons</include>
+	                <include>Dialog_Standard_Button</include>
                     <label>$INFO[Window.Property(sort_label)]</label>
 					<visible>String.IsEqual(Window.Property(show_sort_button),true)</visible>
 				</control>
 	
 				<!-- Source Button -->
 				<control type="button" id="304">
-	                <include>DefDialogButtons</include>
+	                <include>Dialog_Standard_Button</include>
                     <label>$INFO[Window.Property(source_label)]</label>
 					<visible>String.IsEqual(Window.Property(show_source_button),true)</visible>
 				</control>
 	
 				<!-- Clear Selection Button -->
 				<control type="button" id="302">
-	                <include>DefDialogButtons</include>
+	                <include>Dialog_Standard_Button</include>
 					<label>$ADDON[script.skin.info.service 32655]</label>
 				</control>
 	
 				<!-- Apply/Confirm Button -->
 				<control type="button" id="300">
-	                <include>DefDialogButtons</include>
+	                <include>Dialog_Standard_Button</include>
                     <label>$ADDON[script.skin.info.service 32656]</label>
 				</control>
 	
 				<!-- Cancel Button -->
 				<control type="button" id="301">
-	                <include>DefDialogButtons</include>
+	                <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[222]</label>
 				</control>
 			</control>
 
             <control type="label">
-                <include>Animation.FadeIn</include>
-                <include>Animation.FadeOut</include>
-                <left>40</left>
-                <font>Tiny</font>
-                <height>50</height>
-                <bottom>30</bottom>
-                <align>left</align>
+                <include>Dialog_Standard_FooterLabel</include>
+                <left>DialogPad</left>
                 <label>$INFO[Window.Property(count)]</label>
             </control>    
-		</include>
+		</control>
 	</controls>
 </window>

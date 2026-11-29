@@ -6,21 +6,24 @@
 	<controls>
         <include>GlobalOverlay</include>
 
-        <include content="Dialog_Standard_Layout">
-	        <param name="header_id" value="1"/>
-	        <param name="header_label" value=""/>
-			<param name="height" value="864" />
-			
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+	            <param name="height" value="854" />
+	            <param name="width" value="1054" />
+            </include>
+            <include content="Dialog_Standard_Header">
+	            <param name="id" value="1"/>
+            </include>
 			<!-- Color picker panel -->
 			<control type="panel" id="6">
-                <left>40</left>
-                <top>117</top>
+                <left>DialogPad</left>
+                <top>DialogTop</top>
                 <width>660</width>
                 <height>660</height>
                 <onback>7</onback>
                 <onleft>7</onleft>
-                <onright>1600</onright>
-				<pagecontrol>1600</pagecontrol>
+                <onright>60</onright>
+				<pagecontrol>60</pagecontrol>
                 <orientation>vertical</orientation>
                 <itemlayout height="60" width="60">
                     <control type="image">
@@ -56,7 +59,6 @@
 			</control>
 
             <include content="Furniture_Scrollbar_Dialog">
-                <param name="id" value="1600"/>
                 <param name="onleft" value="6"/>
                 <param name="onright" value="101"/>
                 <param name="height" value="660" />
@@ -64,12 +66,9 @@
  
             <!-- Buttons -->           
             <control type="grouplist" id="101">
-                <top>115</top>              
-                <right>42</right>
-                <width>300</width>
-                <onleft>1600</onleft>
-                <onright>6</onright>
-                <usecontrolcoords>true</usecontrolcoords>
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="6" />
+                </include>
 	           	<control type="group">
 	                <visible>!String.IsEmpty(Window(home).Property(highlight)) | !String.IsEmpty(Window(home).Property(gradient))</visible>
 	                <width>100%</width>
@@ -85,19 +84,15 @@
 	            </control>
 		        <control type="button" id="7">
 		            <description>Cancel</description>
-		            <include>DefDialogButtons</include>
+		            <include>Dialog_Standard_Button</include>
 		        </control>		
 			</control>			
 	        <control type="label">
-	            <include>Animation.FadeIn</include>
-	            <include>Animation.FadeOut</include>
-	            <left>40</left>
-	            <font>Tiny</font>
-	            <height>50</height>
-	            <bottom>30</bottom>
+                <include>Dialog_Standard_FooterLabel</include>
+	            <left>DialogPad</left>
 				<label>[COLOR Black100]$LOCALIZE[737]: [/COLOR]$INFO[Container(6).ListItem.Label,, - ]$INFO[Container(6).ListItem.Label2,#,]</label>
 	        </control>
-            <include>Dialog_Part_CurrentItem</include>
-		</include>	
+            <include>Dialog_Standard_ItemCount</include>
+		</control>	
 	</controls>
 </window>

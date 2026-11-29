@@ -2,32 +2,6 @@
 <includes>
 
 	<!-- GAMES -->
-	<variable name="GameTitle">
-		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
-		<value>$INFO[ListItem.Label]</value>
-	</variable>
-	
-	<variable name="GamePlot">
-		<value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
-		<value>$INFO[ListItem.AddonSummary]</value>
-	</variable>
-	
-	<variable name="GameStudio">
-		<value>$INFO[ListItem.Studio]</value>
-	</variable>
-	
-	<variable name="GameGenre">
-		<value>$INFO[ListItem.Genre]</value>
-	</variable>
-	
-	<variable name="GameYear">
-		<value>$INFO[ListItem.Year]</value>
-	</variable>
-	
-	<variable name="GameRating">
-		<value>$INFO[ListItem.Rating]</value>
-	</variable>
-	
 	<variable name="GameAudioFlag">
 		<value condition="String.Contains(ListItem.Property(tags),atmos)">atmos</value>
 		<value condition="String.Contains(ListItem.Property(tags),dtsx) | String.Contains(ListItem.Property(tags),dts-x)">dtsx</value>
@@ -47,15 +21,17 @@
         
         <include>GlobalOverlay</include>
         
-		<include content="Dialog_Standard_Layout">
-			<param name="header_id" value="2" />
-			<param name="header_label" value="35058" />
-            <param name="width" value="1700" />
-            <param name="height" value="900" />
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+                <param name="width" value="1700" />
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="2"/>
+                <param name="label" value="35058" />
+            </include>
             <control type="label">
-                <left>8</left>
-                <width>380</width>
-                <top>115</top>
+                <width>390</width>
+                <top>DialogTop</top>
                 <textoffsetx>30</textoffsetx>
                 <align>left</align>
                 <font>Button</font>
@@ -64,15 +40,14 @@
             </control>
             <include content="Def_Gradient_Settings_Image">
                 <param name="controlid" value="3"/>
-                <param name="left" value="8"/>
-                <param name="top" value="185"/>
-                <param name="width" value="380"/>
+                <param name="left" value="0"/>
+                <param name="top" value="180"/>
+                <param name="width" value="390"/>
                 <param name="overlayfix" value="true"/>
             </include>
             <control type="grouplist" id="3">
-                <left>8</left>
-                <width>380</width>
-                <top>185</top>
+                <width>390</width>
+                <top>180</top>
                 <height>630</height>
                 <onleft>9001</onleft>
                 <onright>5</onright>
@@ -80,17 +55,17 @@
                 <itemgap>0</itemgap>
             </control>
            	<control type="image">
-                <left>388</left>
-                <top>115</top>
+                <left>390</left>
+                <top>DialogTop</top>
                 <height>700</height>
                 <width>1</width>
                 <texture colordiffuse="Black12">common/white.png</texture>
                 <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1000) + !Container.Scrolling">Conditional</animation>
             </control>             
             <control type="group">
-				<top>115</top>
-				<left>389</left>
-				<right>756</right>
+				<top>DialogTop</top>
+				<left>391</left>
+				<right>752</right>
 				<height>700</height>				
 	            <control type="gamecontroller" id="31">
 					<centerleft>50%</centerleft>
@@ -110,16 +85,16 @@
 	            </control>
             </control>
             <control type="image">
-                <right>757</right>
-                <top>115</top>
+                <right>751</right>
+                <top>DialogTop</top>
                 <height>700</height>
                 <width>1</width>
                 <texture colordiffuse="Black12">common/white.png</texture>
             </control>
             <control type="label">
-                <right>376</right>
-                <width>380</width>
-                <top>115</top>
+                <right>361</right>
+                <width>390</width>
+                <top>DialogTop</top>
                 <textoffsetx>30</textoffsetx>
                 <align>left</align>
                 <font>Button</font>
@@ -128,84 +103,79 @@
             </control>         
             <include content="Def_Gradient_Settings_Image_Right">
                 <param name="controlid" value="5"/>
-                <param name="right" value="376" />
-                <param name="top" value="185"/>
-                <param name="width" value="380"/>
+                <param name="right" value="361" />
+                <param name="top" value="180"/>
+                <param name="width" value="390"/>
                 <param name="overlayfix" value="true"/>
             </include>
             <control type="grouplist" id="5">
-                <width>380</width>
-                <right>376</right>
-                <top>185</top>
+                <width>390</width>
+                <right>361</right>
+                <top>180</top>
                 <height>630</height>
                 <onleft>3</onleft>
                 <onright>9001</onright>
                 <scrolltime>0</scrolltime>
                 <itemgap>0</itemgap>
             </control>           
-            <control type="image">
-                <top>115</top>
-                <right>375</right>
-                <height>700</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1001) + !Container.Scrolling">Conditional</animation>
-            </control>			
+            <include content="Dialog_Separator">
+                <param name="height" value="700" />
+            </include>
             <control type="grouplist" id="9001">
                 <width>300</width>
-                <right>42</right>
-                <top>115</top>
+                <right>DialogPad</right>
+                <top>DialogTop</top>
                 <itemgap>4</itemgap>
                 <orientation>vertical</orientation>
                 <onleft>5</onleft>
                 <onright>3</onright>
                 <control type="button" id="18">
                     <description>OK</description>
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[186]</label>
                 </control>
                 <control type="button" id="19">
                     <description>Reset</description>
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[13007]</label>
                 </control>
                 <control type="button" id="21">
                     <description>Fix Skipping</description>
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[35019]</label>
                 </control>
                 <control type="button" id="20">
                     <description>Install More Controllers</description>
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[21452]</label>
                     <visible>Control.IsEnabled(20)</visible>
                 </control>
                 <control type="button" id="22">
                     <description>Install All</description>
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[35021]</label>
                     <visible>Control.IsEnabled(22)</visible>
                 </control>
                 <control type="button" id="17">
                     <description>Help</description>
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[10043]</label>
                 </control>
             </control>
-            <include>Dialog_Part_CurrentItem</include>
-        </include>
+            <include>Dialog_Standard_ItemCount</include>
+        </control>
         <control type="label" id="8">
-            <width>380</width>
+            <width>390</width>
             <textcolor>Black30</textcolor>
             <include>DefSettingsButtonLabelContextName</include>
         </control>
         <control type="button" id="7">
-            <width>380</width>
+            <width>390</width>
             <textcolor>Black100</textcolor>
            	<include>DefSettingsButtonGradient</include>
         </control>
         <control type="button" id="10">
-            <width>380</width>
+            <width>390</width>
             <textcolor>Black100</textcolor>
            	<include>DefSettingsButtonGradient</include>
         </control>
@@ -215,184 +185,63 @@
 
         <include>GlobalOverlay</include>
 
-		<include content="Dialog_Standard_Layout">
-			<param name="width" value="1450" />
-			<param name="header_id" value="2" />
-
-            <control type="list" id="3">
- 				<description>Port item list</description>
-				<posx>8</posx>
-                <posy>115</posy>
-                <width>1070</width>
-                <height>690</height>
-                <onleft>9001</onleft>
-                <onright>1000</onright>
-                <pagecontrol>1000</pagecontrol>
-
-	            <itemlayout height="138" width="1066">
-	                <control type="label">
-	                    <left>32</left>
-	                    <width>416</width>
-	                    <height>135</height>
-	                    <font>SmallBold</font>
-	                    <textcolor>Black70</textcolor>
-	                    <selectedcolor>Black70</selectedcolor>
-	                    <label>$INFO[ListItem.Label]</label>
-	                </control>
-	                <control type="label">
-	                    <right>170</right>
-	                    <width>416</width>
-	                    <height>135</height>
-	                    <font>Small</font>
-	                    <align>right</align>
-	                    <textcolor>Black70</textcolor>
-	                    <selectedcolor>Black70</selectedcolor>
-	                    <label>$INFO[ListItem.Label2]</label>
-	                </control>
-	                <control type="gamecontroller">
-	                    <top>12</top>
-	                    <right>32</right>
-	                    <width>111</width>
-	                    <height>111</height>
-	                    <texture fallback="DefaultAddonNone.png">$INFO[ListItem.Icon]</texture>
-						<portaddress>$INFO[ListItem.FilenameAndPath]</portaddress>
-	                </control>
-	                <control type="image">
-	                    <top>11</top>
-	                    <right>31</right>
-	                    <width>113</width>
-	                    <height>113</height>
-	                    <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
-	                    <visible>Skin.HasSetting(global.showborders)</visible>
-	                </control>
-	            </itemlayout>
-	            <focusedlayout height="138" width="1066">
-					<control type="group">
-						<visible>!Control.HasFocus(3)</visible>
-		                <control type="label">
-		                    <posx>32</posx>
-		                    <width>416</width>
-		                    <height>135</height>
-		                    <font>SmallBold</font>
-		                    <textcolor>Black70</textcolor>
-		                    <selectedcolor>Black70</selectedcolor>
-		                    <label>$INFO[ListItem.Label]</label>
-		                </control>
-		                <control type="label">
-		                    <right>170</right>
-		                    <width>416</width>
-		                    <height>135</height>
-		                    <font>Small</font>
-		                    <align>right</align>
-		                    <textcolor>Black70</textcolor>
-		                    <selectedcolor>Black70</selectedcolor>
-		                    <label>$INFO[ListItem.Label2]</label>
-		                </control>
-					</control>
-					<control type="group">
-						<visible>Control.HasFocus(3)</visible>
-		                <control type="image">
-		                    <left>0</left>
-		                    <right>0</right>
-		                    <height>135</height>
-		                    <texture border="5" colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
-		                </control>
-		                <control type="image">
-		                    <left>0</left>
-		                    <right>0</right>
-		                    <height>135</height>
-		                    <texture border="8" colordiffuse="$VAR[ColorGradient]">common/gradient-box-wide-cut.png</texture>
-		                </control>
-		                <control type="label">
-		                    <posx>32</posx>
-		                    <width>416</width>
-		                    <height>135</height>
-		                    <font>SmallBold</font>
-		                    <textcolor>Selected</textcolor>
-		                    <selectedcolor>Selected</selectedcolor>
-		                    <label>$INFO[ListItem.Label]</label>
-		                </control>
-		                <control type="label">
-		                    <right>170</right>
-		                    <width>416</width>
-		                    <height>135</height>
-		                    <font>Small</font>
-		                    <align>right</align>
-		                    <textcolor>Selected</textcolor>
-		                    <selectedcolor>Selected</selectedcolor>
-		                    <label>$INFO[ListItem.Label2]</label>
-		                </control>
-					</control>
-	                <control type="gamecontroller">
-	                    <top>12</top>
-	                    <right>32</right>
-	                    <width>111</width>
-	                    <height>111</height>
-	                    <texture fallback="DefaultAddonNone.png">$INFO[ListItem.Icon]</texture>
-						<portaddress>$INFO[ListItem.FilenameAndPath]</portaddress>
-	                </control>
-	                <control type="image">
-	                    <top>11</top>
-	                    <right>31</right>
-	                    <width>113</width>
-	                    <height>113</height>
-	                    <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
-	                    <visible>Skin.HasSetting(global.showborders) + Skin.HasSetting(global.hidecirles)</visible>
-	                </control>
-	            </focusedlayout>
-            </control>
-			
-            <include content="Furniture_Scrollbar_Dialog">				
-                <param name="id" value="1000"/>
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+                <param name="height" value="854" />
+                <param name="width" value="1430" />
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="2"/>
+            </include>
+            <include content="Dialog_Standard_List">
+                <param name="itemlayout_include" value="Dialog_GamePorts_Layout" />
+                <param name="itemlayout_h" value="138"/>
+                <param name="itemlayout_w" value="1069"/>
+                <param name="item_h" value="135"/>
+                <param name="item_w" value="1069"/>
+                <param name="width" value="1070"/>
+                <param name="onleft" value="101" />
+            </include>                    
+            <include content="Dialog_Scrollbar">				
                 <param name="onleft" value="3"/>
-                <param name="onright" value="9001"/>
-                <param name="height" value="698" />
+                <param name="onright" value="101"/>
 			</include>
-           <control type="image">
-                <top>115</top>
-                <right>375</right>
-                <height>700</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1001) + !Container.Scrolling">Conditional</animation>
-            </control>			
-            <control type="grouplist" id="9001">
-                <width>300</width>
-                <right>42</right>
-                <top>115</top>
-                <itemgap>DialogButtonsItemgap</itemgap>
-                <orientation>vertical</orientation>
-                <onleft>1000</onleft>
-                <onright>3</onright>
+            <control type="grouplist" id="101">
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="3" />
+                </include>
                 <control type="button" id="18">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[186]</label>
                 </control>
                 <control type="button" id="19">
-                    <include>DefDialogButtons</include>
+                    <include>Dialog_Standard_Button</include>
                     <label>$LOCALIZE[13007]</label>
                 </control>
 			</control>			
-            <include>Dialog_Part_CurrentItem</include>
-		</include>
+            <include>Dialog_Standard_ItemCount</include>
+		</control>
 	</include>	
 
 	<include name="GameDialogAgents">
 
         <include>GlobalOverlay</include>
 
-		<include content="Dialog_Standard_Layout">
-			<param name="width" value="1800" />
-			<param name="height" value="920" />
-			<param name="header_id" value="2" />
-			<param name="header_label" value="$LOCALIZE[35172]" />
-
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+	            <param name="width" value="1780" />
+	            <param name="height" value="910" />
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="2"/>
+                <param name="label" value="$LOCALIZE[35172]" />
+            </include>
 			<control type="group">
 				<description>Content Area</description>
-				<top>115</top>
-				<left>40</left>
-				<right>40</right>
-				<bottom>30</bottom>
+				<top>DialogTop</top>
+				<left>DialogPad</left>
+				<right>DialogPad</right>
+				<bottom>DialogPad</bottom>
 				<control type="group">
 					<description>Area of the dialog for ports</description>
 					<width>100%</width>
@@ -447,7 +296,7 @@
 						<itemlayout width="96" height="96">
 							<include content="ControllerBackground">
 								<param name="fade" value="40" />
-								<param name="focused" value="Control.HasFocus(3)" />
+								<param name="selected" value="Control.HasFocus(3)" />
 							</include>
 							<control type="gamecontroller">
 								<include>ControllerLayout</include>
@@ -459,7 +308,7 @@
 						<focusedlayout width="96" height="96">
 							<include content="ControllerBackground">
 								<param name="fade" value="40" />
-								<param name="focused" value="Control.HasFocus(3)" />
+								<param name="selected" value="Control.HasFocus(3)" />
 							</include>
 							<control type="gamecontroller">
 								<include>ControllerLayout</include>
@@ -525,7 +374,7 @@
 						<orientation>vertical</orientation>
 						<itemlayout width="1720" height="96">
 							<include content="AgentControllerList">
-								<param name="focused" value="false" />
+								<param name="selected" value="false" />
 							</include>
 						</itemlayout>
 						<focusedlayout width="1720" height="96">
@@ -544,7 +393,7 @@
 			                    <animation effect="fade" start="100" end="0" condition="!Control.HasFocus(7)">Conditional</animation>
 			                </control>
 							<include content="AgentControllerList">
-								<param name="focused" value="Control.HasFocus(7)" />
+								<param name="selected" value="Control.HasFocus(7)" />
 							</include>
 						</focusedlayout>
 						<!--
@@ -600,12 +449,12 @@
 					<align>center</align>
 					<itemgap>16</itemgap>
 	                <control type="button" id="18">
-	                    <include>DefDialogButtons</include>
+	                    <include>Dialog_Standard_Button</include>
 	                    <label>$LOCALIZE[186]</label>
 	                </control>
 				</control>
 			</control>	
-		</include>
+		</control>
 	</include>	
 
 	<include name="ControllerLayout">
@@ -616,7 +465,7 @@
 	</include>
 	
 	<include name="ControllerBackground">
-		<param name="focused" />
+		<param name="selected" />
 		<param name="fade" />
 		<definition>
 	        <control type="image">
@@ -627,13 +476,13 @@
                 <texture border="5">common/white.png</texture>
                 <colordiffuse>Black30</colordiffuse>
                 <animation effect="fade" start="100" end="$PARAM[fade]" condition="true">Conditional</animation>        	                            
-                <visible>!$PARAM[focused]</visible>     	                            
+                <visible>!$PARAM[selected]</visible>     	                            
             </control>
 		</definition>
 	</include>
 	
 	<include name="AgentControllerList">
-		<param name="focused" />
+		<param name="selected" />
  		<definition>
 	        <control type="image">
 	            <top>1</top>
@@ -643,29 +492,29 @@
 	            <texture border="5">common/white.png</texture>
 	            <colordiffuse>Black30</colordiffuse>
 	            <animation effect="fade" start="100" end="80" condition="true">Conditional</animation>        	                            
-	            <visible>!$PARAM[focused]</visible>      	                            
+	            <visible>!$PARAM[selected]</visible>      	                            
 		    </control>
 			<control type="label">
 				<description>Controller name as reported by the driver</description>
 				<height>100%</height>
-				<left>32</left>
+				<left>30</left>
 	            <font>SmallBold</font>
 	            <textcolor>Selected</textcolor>
 	            <selectedcolor>Selected</selectedcolor>
 				<label>$INFO[ListItem.Label]</label>
 				<align>left</align>
-				<visible>$PARAM[focused]</visible>
+				<visible>$PARAM[selected]</visible>
 			</control>
 			<control type="label">
 				<description>Controller name as reported by the driver</description>
 				<height>100%</height>
-				<left>32</left>
+				<left>30</left>
 	            <font>SmallBold</font>
 	            <textcolor>Black100</textcolor>
 	            <selectedcolor>Black100</selectedcolor>
 				<label>$INFO[ListItem.Label]</label>
 				<align>left</align>
-				<visible>!$PARAM[focused]</visible>
+				<visible>!$PARAM[selected]</visible>
 			</control>
 			<control type="gamecontrollerlist">
 				<description>Controller list which indicates the port a player's controller is connected to. Length should fit 13 listitems (12 controller items and one "input disabled" item).</description>
@@ -677,7 +526,7 @@
 				<itemlayout width="96" height="96">
 					<include content="ControllerBackground">
 						<param name="fade" value="80" />
-						<param name="focused" value="$PARAM[focused]" />
+						<param name="selected" value="$PARAM[selected]" />
 					</include>
 					<control type="gamecontroller">
 						<include>ControllerLayout</include>
@@ -689,7 +538,7 @@
 				<focusedlayout width="96" height="96">
 					<include content="ControllerBackground">
 						<param name="fade" value="80" />
-						<param name="focused" value="$PARAM[focused]" />
+						<param name="selected" value="$PARAM[selected]" />
 					</include>
 					<control type="gamecontroller">
 						<include>ControllerLayout</include>
