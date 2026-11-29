@@ -463,15 +463,38 @@
 				<param name="icon" value="$PARAM[icon]" />
 			</include>	
 			<include content="Dialog_List_Layout_Labels">
-                <param name="label2" value="$VAR[Label_List_Thumbnails_Label2]"/>
-		        <param name="label2_visible" value="$EXP[Has_List_Thumbnails_Label2]"/>
-		        <param name="textcolor" value="$PARAM[textcolor]"/>
 		        <param name="indicators" value="$PARAM[indicators]"/>
 			</include>
 	        <include condition="$PARAM[indicators]" content="Dialog_List_Layout_Indicator">
 	            <param name="item_selected" value="$PARAM[item_selected]" />
                 <param name="textcolor" value="$PARAM[textcolor]" />
 	        </include>
+        </definition>
+    </include>
+
+    <include name="Dialog_MediaDetails_Layout">
+        <param name="textcolor" />
+        <definition>
+            <control type="image">
+                <left>0</left>
+                <right>0</right>
+                <height>$PARAM[item_h]</height>
+                <texture border="5" colordiffuse="Black12">common/white.png</texture>
+                <visible>!$PARAM[selected]</visible>
+            </control>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
+			<include content="Dialog_List_Layout_Icon">
+		        <param name="default_icon" value="true"  />      
+		        <param name="selected" value="$PARAM[selected]"/>
+				<param name="icon" value="$INFO[ListItem.Icon]" />
+			</include>	
+			<include content="Dialog_List_Layout_Labels">
+		        <param name="textcolor" value="$PARAM[textcolor]"/>
+		        <param name="indicators" value="false"/>
+			</include>
         </definition>
     </include>
 
