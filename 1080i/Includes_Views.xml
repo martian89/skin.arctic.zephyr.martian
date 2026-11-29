@@ -85,7 +85,6 @@
 	</include>
 
 	<variable name="View_ModeSwitch">
-        <value condition="Container.Content(episodes) + Window.IsVisible(MyGames.xml)">games</value>
         <value condition="Container.Content(movies) + String.StartsWith(Container.FolderPath,videodb://movies/sets/)">movies-sets</value>
         <value condition="Container.Content(movies) + String.IsEmpty(Container.PluginName) + !String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,special://)">movies-files</value>
         <value condition="Container.Content(tvshows) + String.IsEmpty(Container.PluginName) + !String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,special://)">tvshows-files</value>
@@ -99,7 +98,7 @@
 		<value condition="Container.Content() + String.IsEqual(Container.Property(param.info),dir_calendar_trakt)">none-calendar</value>
 		<value condition="!Container.Content() + !Container.Content(images) + !Container.Content(videos) + !Container.Content(movies) + !Container.Content(sets) + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(episodes) + !Container.Content(videoextras) + !Container.Content(videoversions) + !Container.Content(genres) + !Container.Content(years) + !Container.Content(studios) + !Container.Content(directors) + !Container.Content(countries) + !Container.Content(tags) + !Container.Content(roles) + !Container.Content(actors) + !Container.Content(playlists) + !Container.Content(musicvideos) + !Container.Content(artists) + !Container.Content(albums) + !Container.Content(songs) + !Container.Content(files) + !Container.Content(sources) + !Container.Content(addons) + !Container.Content(recordings) + !Container.Content(favourites) + !Container.Content(games)">other</value>
 		<value condition="!String.IsEmpty(Container.Content)">$INFO[Container.Content]</value>
-		<value condition="Window.IsVisible(MyGames.xml)">none-games</value>
+		<value condition="Window.IsVisible(games) + !String.IsEmpty(Container.PluginName)">none-games</value>
 		<value>none</value>
 	</variable>
 

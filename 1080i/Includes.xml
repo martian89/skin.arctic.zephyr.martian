@@ -274,13 +274,12 @@
     </expression>
     
     <expression name="InGameMode">
+     [Window.IsVisible(games) + !String.IsEmpty(Container.PluginName)] |
      [ String.Contains(Container.FolderPath,plugin://plugin.program.ael) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.advanced.emulator.launcher) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.akl) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.AML) 
-        | String.Contains(Container.FolderPath,plugin://plugin.program.iagl) 
-        | Window.IsActive(games) 
-        | Container.Content(games) ]
+        | String.Contains(Container.FolderPath,plugin://plugin.program.iagl) ]
     </expression>
     
     <expression name="IsVideoAssets">
@@ -292,10 +291,10 @@
     </expression>
     
     <expression name="HasEnableExtendedListInfo">
-        Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(songs) | Container.Content(albums) | Container.Content(artists) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos) | $EXP[InGameMode] |  $EXP[IsVideoAssets]
+        Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(songs) | Container.Content(albums) | Container.Content(artists) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos) | Container.Content(games) | $EXP[InGameMode] |  $EXP[IsVideoAssets]
     </expression>
     <expression name="HasEnableProgressInfo">
-        Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | $EXP[IsVideoAssets]
+        [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | $EXP[IsVideoAssets]] + !$EXP[InGameMode]
     </expression>
     <expression name="HasEnableRatingInfo">
         Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(episodes) | $EXP[InGameMode] | $EXP[IsVideoAssets] | Window.IsVisible(videoplaylist)
