@@ -461,7 +461,7 @@
                 <include content="include.widget.poster">
                     <param name="id" value="$PARAM[shortcutsid]"/>
                     <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                    <param name="focused" value="true" />
+                    <param name="selected" value="true" />
                 </include>
                 <include content="SetWidgetContainerPosition" condition="$EXP[HomeIsCleanMinimal]">
                     <param name="id" value="$PARAM[shortcutsid]" />
@@ -476,7 +476,7 @@
                 <include content="include.widget.square">
                     <param name="id" value="$PARAM[shortcutsid]"/>
                     <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                    <param name="focused" value="true" />
+                    <param name="selected" value="true" />
                 </include>
             </control>
             <include condition="Skin.HasSetting(home.netflix.autoplay.trailer) + Skin.HasSetting(homemenu.netflix)">SetAutoTrailerControl</include>
@@ -488,7 +488,7 @@
                 <include content="include.widget.landscape">
                     <param name="id" value="$PARAM[shortcutsid]"/>
                     <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                    <param name="focused" value="true" />
+                    <param name="selected" value="true" />
                 </include>
             </control>
             <include condition="Skin.HasSetting(home.netflix.autoplay.trailer) + Skin.HasSetting(homemenu.netflix)">SetAutoTrailerControl</include>
@@ -501,7 +501,7 @@
                     <param name="id" value="$PARAM[shortcutsid]"/>
                     <param name="reflections" value="false"/>
                     <param name="small" value="true"/>
-                    <param name="focused" value="true" />
+                    <param name="selected" value="true" />
                 </include>
             </control>
             <include condition="Skin.HasSetting(home.netflix.autoplay.trailer) + Skin.HasSetting(homemenu.netflix)">SetAutoTrailerControl</include>
@@ -515,7 +515,7 @@
                     <param name="reflections" value="false"/>
                     <param name="small" value="true"/>
                     <param name="poster" value="true"/>
-                    <param name="focused" value="true" />
+                    <param name="selected" value="true" />
                 </include>
             </control>
             <include condition="Skin.HasSetting(home.netflix.autoplay.trailer) + Skin.HasSetting(homemenu.netflix)">SetAutoTrailerControl</include>
@@ -527,7 +527,7 @@
                 <include content="include.widget.banner">
                     <param name="id" value="$PARAM[shortcutsid]"/>
                     <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                    <param name="focused" value="true" />
+                    <param name="selected" value="true" />
                 </include>
             </control>
             <include condition="Skin.HasSetting(home.netflix.autoplay.trailer) + Skin.HasSetting(homemenu.netflix)">SetAutoTrailerControl</include>
@@ -539,7 +539,7 @@
                 <include content="include.widget.thumb">
                     <param name="id" value="$PARAM[shortcutsid]"/>
                     <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                    <param name="focused" value="true" />
+                    <param name="selected" value="true" />
                 </include>
             </control>
             <include condition="Skin.HasSetting(home.netflix.autoplay.trailer) + Skin.HasSetting(homemenu.netflix)">SetAutoTrailerControl</include>
@@ -562,7 +562,7 @@
                 <include content="def_left" condition="$EXP[HomeIsModernMultiWidgets] + !Skin.HasSetting(homemenu.clean.flix)"><param name="left" value="70" /></include>
 		        <control type="group">
 		            <include>def_widgetsquare_system</include>
-		            <include content="def_widgetfocus">
+		            <include content="DefSelectBox">
 		                <param name="id" value="$PARAM[shortcutsid]"/>
 		            </include>
 		        </control>
@@ -587,9 +587,14 @@
                 <include content="def_left" condition="$EXP[HomeIsModernMultiWidgets] + !Skin.HasSetting(homemenu.clean.flix)"><param name="left" value="70" /></include>
 		        <control type="group">
 		            <include>def_widgetpvr</include>
-		            <include content="def_widgetpvrfocus">
-		                <param name="shortcutsid" value="$PARAM[shortcutsid]" />
-		            </include>
+			        <include content="DefSelectBox">
+			            <param name="id" value="$PARAM[shortcutsid]" />
+			            <param name="top" value="1" />
+			            <param name="left" value="3" />
+			            <param name="right" value="-17" />
+			            <param name="bottom" value="-14" />
+			            <param name="gradient_texture" value="common/gradient-selectbox-wide.png" />
+			        </include>
 		        </control>
             </control>
         </focusedlayout>
@@ -626,7 +631,7 @@
                 <width>222</width>
                 <include content="def_left" condition="$EXP[HomeIsModernMultiWidgets] + !Skin.HasSetting(homemenu.clean.flix)"><param name="left" value="70" /></include>
 	            <include>def_weatherposter</include>
-	            <include content="def_widgetfocus">
+	            <include content="DefSelectBox">
 	                <param name="id" value="$PARAM[shortcutsid]"/>
 	            </include>
             </control>
@@ -639,7 +644,7 @@
                 <width>325</width>
                 <include content="def_left" condition="$EXP[HomeIsModernMultiWidgets] + !Skin.HasSetting(homemenu.clean.flix)"><param name="left" value="70" /></include>
                 <include>def_weathersquare</include>
-                <include content="def_widgetfocus">
+                <include content="DefSelectBox">
                     <param name="id" value="$PARAM[shortcutsid]"/>
                 </include>
             </control>
@@ -649,7 +654,7 @@
                 <width>562</width>
                 <include content="def_left" condition="$EXP[HomeIsModernMultiWidgets] + !Skin.HasSetting(homemenu.clean.flix)"><param name="left" value="70" /></include>
                 <include>def_weatherfanart</include>
-                <include content="def_widgetfocus">
+                <include content="DefSelectBox">
                     <param name="id" value="$PARAM[shortcutsid]"/>
                 </include>
             </control>
@@ -1151,7 +1156,7 @@
         <param name="reflections" value="$PARAM[reflections]" default="false"/>
         <param name="top" value="$PARAM[top]" default="305"/>
         <param name="visible_title_overlay" value="$PARAM[visible_title_overlay]" default="false"/>
-        <param name="focused" default="false"/>
+        <param name="selected" default="false"/>
         <definition>
         <control type="group">
             <height>$PARAM[height]</height>
@@ -1172,7 +1177,7 @@
                 <param name="indicatorbackground" value="$PARAM[indicatorbackground]" />
                 <param name="visible_title_overlay" value="$PARAM[visible_title_overlay]" />
             </include>
-            <include content="def_widgetfocus" condition="$PARAM[focused]">
+            <include content="DefSelectBox" condition="$PARAM[selected]">
                 <param name="id" value="$PARAM[id]"/>
             </include>
         </control>
@@ -1184,7 +1189,7 @@
         <param name="reflections" value="$PARAM[reflections]" default="false"/>
         <param name="top" value="$PARAM[top]" default="305"/>
         <param name="visible_title_overlay" value="$PARAM[visible_title_overlay]" default="false"/>
-        <param name="focused" default="false"/>
+        <param name="selected" default="false"/>
         <definition>
         <control type="group">
             <height>$PARAM[height]</height>
@@ -1218,7 +1223,7 @@
                 <param name="indicatorbackground" value="$PARAM[indicatorbackground]" />
                 <param name="visible_title_overlay" value="$PARAM[visible_title_overlay]" />
             </include>
-            <include content="def_widgetfocus" condition="$PARAM[focused]">
+            <include content="DefSelectBox" condition="$PARAM[selected]">
                 <param name="id" value="$PARAM[id]"/>
             </include>
         </control>
@@ -1229,7 +1234,7 @@
         <param name="reflections" value="$PARAM[reflections]" default="false"/>
         <param name="height" value="$PARAM[height]" default="325"/>
         <param name="top" value="$PARAM[top]" default="305"/>
-        <param name="focused" default="false"/>
+        <param name="selected" default="false"/>
         <definition>
         <control type="group">
             <height>$PARAM[height]</height>
@@ -1248,7 +1253,7 @@
             <height>$PARAM[height]</height>
             <include content="def_widgetsquare">
             </include>
-            <include content="def_widgetfocus" condition="$PARAM[focused]">
+            <include content="DefSelectBox" condition="$PARAM[selected]">
                 <param name="id" value="$PARAM[id]"/>
             </include>
         </control>
@@ -1259,7 +1264,7 @@
         <param name="reflections" value="$PARAM[reflections]" default="false"/>
         <param name="height" value="$PARAM[height]" default="325"/>
         <param name="top" value="$PARAM[top]" default="305"/>
-        <param name="focused" default="false"/>
+        <param name="selected" default="false"/>
         <definition>
         <control type="group">
             <height>$PARAM[height]</height>
@@ -1279,7 +1284,7 @@
             <include content="def_widgetfanart">
                 <param name="indicatorbackground" value="$PARAM[indicatorbackground]" />
             </include>
-            <include content="def_widgetfocus" condition="$PARAM[focused]">
+            <include content="DefSelectBox" condition="$PARAM[selected]">
                 <param name="id" value="$PARAM[id]"/>
             </include>
         </control>
@@ -1292,7 +1297,7 @@
         <param name="reflections" value="$PARAM[reflections]" default="false"/>
         <param name="small" default="false"/>
         <param name="poster" default="false"/>
-        <param name="focused" default="false"/>
+        <param name="selected" default="false"/>
         <definition>
         <control type="group">
             <height>$PARAM[height]</height>
@@ -1314,7 +1319,7 @@
                 <param name="small" value="$PARAM[small]"/>
                 <param name="poster" value="$PARAM[poster]"/>
             </include>
-            <include content="def_widgetfocus" condition="$PARAM[focused]">
+            <include content="DefSelectBox" condition="$PARAM[selected]">
                 <param name="id" value="$PARAM[id]"/>
             </include>
         </control>
@@ -1324,7 +1329,7 @@
     <include name="include.widget.banner">
         <param name="height" value="$PARAM[height]" default="325"/>
         <param name="reflections" value="$PARAM[reflections]" default="false"/>
-        <param name="focused" default="false"/>
+        <param name="selected" default="false"/>
         <definition>
         <control type="group">
             <height>$PARAM[height]</height>
@@ -1344,7 +1349,7 @@
             <include content="def_widgetbanner">
                 <param name="indicatorbackground" value="$PARAM[indicatorbackground]" />
             </include>
-            <include content="def_widgetfocus" condition="$PARAM[focused]">
+            <include content="DefSelectBox" condition="$PARAM[selected]">
                 <param name="id" value="$PARAM[id]"/>
             </include>
         </control>
@@ -1356,7 +1361,7 @@
         <param name="top" value="$PARAM[top]" default="305"/>
         <param name="reflections" value="$PARAM[reflections]" default="false"/>
         <param name="small" default="false"/>
-        <param name="focused" default="false"/>
+        <param name="selected" default="false"/>
         <definition>
         <control type="group">
             <height>$PARAM[height]</height>
@@ -1377,7 +1382,7 @@
                 <param name="indicatorbackground" value="$PARAM[indicatorbackground]" />
                 <param name="small" value="$PARAM[small]"/>
             </include>
-            <include content="def_widgetfocus" condition="$PARAM[focused]">
+            <include content="DefSelectBox" condition="$PARAM[selected]">
                 <param name="id" value="$PARAM[id]"/>
             </include>
         </control>
@@ -1491,36 +1496,13 @@
         </control>    
     </include>
 
-    <include name="def_widgetfocus">       
-        <control type="group">
-            <control type="image">
-                <left>3</left>
-                <top>3</top>
-                <right>3</right>
-                <bottom>3</bottom>
-                <texture colordiffuse="$VAR[ColorHighlight]" border="20">common/selectbox.png</texture>
-                <visible>Control.HasFocus($PARAM[id])</visible>
-                <include>Animation.SelectBoxHome</include>
-            </control>
-            <control type="image">
-                <left>3</left>
-                <top>3</top>
-                <right>3</right>
-                <bottom>3</bottom>
-                <texture colordiffuse="$VAR[ColorGradient]" border="20">common/gradient-selectbox.png</texture>
-                <visible>Control.HasFocus($PARAM[id])</visible>
-                <include>Animation.SelectBoxHome</include>
-            </control>
-        </control>
-    </include>
-        
     <!-- Includes Widget layouts -->
     <include name="def_widgetposter">
         <param name="indicatorbackground" value="$PARAM[indicatorbackground]" default="false"/>
         <param name="visible_title_overlay" value="$PARAM[visible_title_overlay]" default="false"/>
         <definition>
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <left>10</left>
@@ -1546,7 +1528,7 @@
         <param name="visible_title_overlay" value="$PARAM[visible_title_overlay]" default="false"/>
         <definition>
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <left>10</left>
@@ -1588,7 +1570,7 @@
 
     <include name="def_widgetsquare">
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <left>10</left>
@@ -1616,7 +1598,7 @@
 
     <include name="def_widgetsquare_system">
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <top>10</top>
@@ -1728,7 +1710,7 @@
         <param name="indicatorbackground" value="$PARAM[indicatorbackground]" default="false"/>
         <definition>
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <left>10</left>
@@ -1760,7 +1742,7 @@
         <param name="small" value="$PARAM[small]" default="false"/>
         <definition>
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <left>10</left>
@@ -1819,7 +1801,7 @@
         <param name="indicatorbackground" value="$PARAM[indicatorbackground]" default="false"/>
         <definition>
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <left>10</left>
@@ -1875,7 +1857,7 @@
         <param name="poster" value="$PARAM[poster]" default="false"/>
         <definition>
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <control type="image">
             <left>10</left>
@@ -1975,7 +1957,7 @@
             <top>0</top>
             <right>0</right>
             <bottom>0</bottom>
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <include>Weather_Fanart_Image</include>
         <include content="Weather_Icon_Image">
@@ -2032,7 +2014,7 @@
             <top>0</top>
             <right>0</right>
             <bottom>0</bottom>
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <include>Weather_Fanart_Image</include>
         <include content="Weather_Icon_Image">
@@ -2109,7 +2091,7 @@
 
     <include name="def_weatherfanart">
         <control type="image">
-            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
+            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
         </control>
         <include>Weather_Fanart_Image</include>
         <include content="Weather_Icon_Image">
@@ -2258,27 +2240,6 @@
                     <label>$INFO[ListItem.NextStartTime] - $INFO[ListItem.NextEndTime]    $INFO[ListItem.NextTitle]</label>
                 </control>
             </control>
-        </control>
-    </include>
-
-    <include name="def_widgetpvrfocus">
-        <control type="image">
-            <left>3</left>
-            <top>1</top>
-            <right>-17</right>
-            <bottom>-14</bottom>
-            <texture colordiffuse="$VAR[ColorHighlight]" border="20">common/selectbox.png</texture>
-            <visible>Control.HasFocus($PARAM[shortcutsid])</visible>
-            <include>Animation.SelectBoxHome</include>
-        </control>
-        <control type="image">
-            <left>3</left>
-            <top>1</top>
-            <right>-17</right>
-            <bottom>-14</bottom>
-            <texture colordiffuse="$VAR[ColorGradient]" border="20">common/gradient-selectbox-wide.png</texture>
-            <visible>Control.HasFocus($PARAM[shortcutsid])</visible>
-            <include>Animation.SelectBoxHome</include>
         </control>
     </include>
 

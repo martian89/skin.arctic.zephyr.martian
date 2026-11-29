@@ -5,17 +5,20 @@
     <onunload>ClearProperty(skinshortcuts-Widget,Home)</onunload>
     <controls>
         <include>GlobalOverlay</include>
-        <include content="Dialog_Standard_Layout">
-	        <param name="header_id" value="500"/>
-	        <param name="header_label" value=""/>
-			<param name="width" value="1600" />
-            <param name="height" value="831" />
-
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+	            <param name="width" value="1580" />
+	            <param name="height" value="814" />
+	            <param name="animation" value="false"/>
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="500"/>
+            </include>
             <!-- Left List: Current Shortcuts -->
             <control type="list" id="211">
                 <description>Rules List Control</description>
-                <left>40</left>
-                <bottom>94</bottom>
+                <top>DialogTop</top>
+                <left>DialogPad</left>
                 <width>600</width>
                 <height>621</height>
                 <onup>211</onup>
@@ -101,8 +104,7 @@
                 </focusedlayout>
             </control>
             <control type="grouplist" id="9200">
-                <left>0</left>
-                <top>117</top>
+                <top>DialogTop</top>
                 <width>624</width>
                 <align>right</align>
                 <itemgap>-20</itemgap>
@@ -171,8 +173,8 @@
                 <onright>303</onright>
                 <onup>9100</onup>
                 <ondown>9100</ondown>
-                <right>40</right>
-                <bottom>97</bottom>
+                <right>DialogPad</right>
+                <top>DialogTop</top>
                 <width>905</width>
                 <height>618</height>
                 <orientation>vertical</orientation>
@@ -321,8 +323,8 @@
                 <onright>303</onright>
                 <onup>9400</onup>
                 <ondown>9400</ondown>
-                <right>40</right>
-                <bottom>97</bottom>
+                <right>DialogPad</right>
+                <top>DialogTop</top>
                 <width>905</width>
                 <height>618</height>
                 <orientation>vertical</orientation>
@@ -342,8 +344,8 @@
                     <param name="baseid" value="94" />
                 </include>
             </control>
-            <include>Dialog_Part_CurrentItem</include>
-        </include>
+            <include>Dialog_Standard_ItemCount</include>
+        </control>
 
         <control type="button" id="111">
             <include>HiddenButton</include>

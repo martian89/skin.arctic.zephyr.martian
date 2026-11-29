@@ -1,335 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-	<include name="DialogSelectCommonLayout">
-        <param name="buttons" default="DialogSelectDefaultButtons"/>
-
-        <definition>
-            <include content="Furniture_Scrollbar_Dialog">
-                <param name="id" value="1723"/>
-                <param name="onleft" value="100"/>
-                <param name="onright" value="101"/>
-            </include>
- 
-            <!-- Lines -->
-            <control type="image">
-                <top>115</top>
-                <right>375</right>
-                <height>687</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1723) + !Container.Scrolling">Conditional</animation>
-            </control>
-
-             <!-- Buttons -->           
-            <control type="grouplist" id="101">
-                <top>115</top>              
-                <right>42</right>
-                <width>300</width>
-                <itemgap>DialogButtonsItemgap</itemgap>
-                <orientation>vertical</orientation>
-                <onleft>1723</onleft>
-                <onright>100</onright>
-                <include>$PARAM[buttons]</include>  
-            </control>                
-
-            <include>Dialog_Part_CurrentItem</include>
-        </definition>    
-    </include>
-
-   	<include name="DialogSelectDefaultButtons">
-        <control type="button" id="5">
-            <description>Manual</description>
-            <include>DefDialogButtons</include>
-            <visible>Control.IsEnabled(5) + !String.IsEmpty(Control.GetLabel(5))</visible>
-        </control>
-        <control type="button" id="8">
-            <description>Add/Get More...</description>
-            <include>DefDialogButtons</include>
-            <visible>Control.IsEnabled(8) + !String.IsEmpty(Control.GetLabel(8))</visible>
-        </control>      
-        <control type="button" id="7">
-            <description>Cancel</description>
-            <include>DefDialogButtons</include>
-            <label>222</label>
-            <visible>Control.IsEnabled(7)</visible>
-        </control>		
-	</include>
-
     <include name="DialogSelect">
 
         <include>GlobalOverlay</include>
 
-        <include content="Dialog_Standard_Layout">
-	        <param name="header_id" value="1"/>
-
+         <control type="group">
+            <include>Dialog_Standard_Background</include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="1"/>
+            </include>
 			<control type="group" id="100">
-                <include content="Dialog_List">
-                    <param name="id" value="3" />
-                    <param name="itemlayout_include" value="Dialog_SimpleList_Layout" />
-                    <param name="focused" value="Control.HasFocus(3)" />
-
-                    <left>8</left>
-                    <width>1064</width>
-                    <posy>115</posy>
-                    <height>696</height>
-                    <onleft>101</onleft>
-                    <onright>1723</onright>
-                    <pagecontrol>1723</pagecontrol>
-                </include>
-	
-                <include content="Dialog_List">
+                <include content="Dialog_Standard_List">
+                    <param name="onleft" value="101" />
+                 </include>	
+                <include content="Dialog_Standard_List">
                     <param name="id" value="6" />
+                    <param name="onleft" value="101" />
                     <param name="itemlayout_include" value="Dialog_ThumbnailList_Layout" />
                     <param name="itemlayout_h" value="138"/>
                     <param name="item_h" value="135" />
-                    <param name="focused" value="Control.HasFocus(6)" />
                     <param name="indicators" value="!$EXP[IsSkinshortcuts]" />
                     <param name="default_icon" value="$EXP[IsDefaultIcon_C6]" />
-
-                    <posx>8</posx>
-                    <posy>115</posy>
-                    <width>700</width>
-                    <height>690</height>
-                    <onleft>101</onleft>
-                    <onright>1723</onright>
-                    <pagecontrol>1723</pagecontrol>
                 </include>  
 			</control>
-			
-			<include>DialogSelectCommonLayout</include>
-            
-            <control type="image">
-                <description>Large Icon Image</description>
-                <posx>738</posx>
-                <posy>351</posy>
-                <width>300</width>
-                <height>450</height>
-                <texture fallback="DefaultAddonNone.png">$VAR[Image_ListItem_DialogSelect_C6]</texture>
-                <aspectratio align="center" aligny="bottom">keep</aspectratio>
-                <visible>Control.IsVisible(6) + !$EXP[IsDefaultIcon_C6]</visible>
-            </control>
-            <control type="image">
-                <description>Large Icon Image</description>
-                <posx>738</posx>
-                <posy>351</posy>
-                <width>300</width>
-                <height>450</height>
-                <texture colordiffuse="Black70" fallback="DefaultAddonNone.png">$VAR[Image_ListItem_DialogSelect_C6]</texture>
-                <aspectratio align="center" aligny="bottom">keep</aspectratio>
-                <visible>Control.IsVisible(6) + $EXP[IsDefaultIcon_C6]</visible>
-            </control>
-        </include>
+            <include content="Dialog_Scrollbar">
+                <param name="onleft" value="100"/>
+                <param name="onright" value="101"/>
+            </include>            
+            <!-- Buttons -->           
+            <control type="grouplist" id="101">
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="100" />
+                </include>
+                <include>Dialog_Default_Buttons</include>  
+            </control>                
+            <include>Dialog_Standard_ItemCount</include>
+            <include content="Dialog_Standard_Image">
+                <param name="image" value="$VAR[Image_ListItem_DialogSelect_C6]" />
+                <param name="visible" value="Control.IsVisible(6)" />
+                <param name="default_icon" value="$EXP[IsDefaultIcon_C6]" />
+            </include>
+        </control>
     </include>
 
-	<variable name="DialogSelectGameLabelLeft">
-		<value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>	
-		<value>$INFO[ListItem.Label]</value>	
-	</variable>
-
-	<variable name="DialogSelectGameLabelRight">
-		<value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label]</value>	
-	</variable>
-	
     <include name="DialogSelectGameSaves">
 
         <include>GlobalOverlay</include>
 
-        <include content="Dialog_Standard_Layout">
-			<param name="width" value="1633" />
-			<param name="height" value="858" />
-            <param name="header_id" value="10820"/>
-            <param name="header_label" value="35260" />
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+	            <param name="width" value="1600" />
+	            <param name="height" value="838" />
+            </include>
+            <include content="Dialog_Standard_Header">
+	            <param name="id" value="10820"/>
+	            <param name="label" value="35260" />
+            </include>
             <control type="group" id="100">
-                <control type="panel" id="3">
-                    <left>35</left>
-                    <width>1200</width>
-                    <posy>110</posy>
-                    <height>650</height>
-                    <onleft>101</onleft>
-                    <onright>1723</onright>
-                    <pagecontrol>1723</pagecontrol>
-					<itemlayout width="400" height="325">
-						<control type="image">
-							<left>10</left>
-							<right>10</right>
-							<top>10</top>
-							<height>254</height>
-	                        <texture colordiffuse="ff181818" border="4">common/box.png</texture>
-						</control>
-						<control type="image">
-							<left>10</left>
-							<right>10</right>
-							<top>10</top>
-							<height>254</height>
-							<texture>$INFO[ListItem.Art(screenshot)]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-	                    <control type="image">
-							<left>10</left>
-							<right>10</right>
-							<top>10</top>
-	                        <height>254</height>
-	                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
-	                        <visible>Skin.HasSetting(global.showborders)</visible>
-	                    </control>
-	                    <control type="label">
-	                        <top>274</top>
-	                        <bottom>10</bottom>
-	                        <left>10</left>
-	                        <align>left</align>
-	                        <aligny>top</aligny>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelLeft]</label>
-	                        <textcolor>Black70</textcolor>
-	                    </control>
-	                    <control type="label">
-	                        <top>274</top>
-	                        <bottom>10</bottom>
-	                        <right>10</right>
-	                        <align>right</align>
-	                        <aligny>top</aligny>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelRight]</label>
-	                        <textcolor>Black70</textcolor>
-	                    </control>
-					</itemlayout>
-					<focusedlayout width="400" height="325">
-						<control type="image">
-							<left>10</left>
-							<right>10</right>
-							<top>10</top>
-							<height>254</height>
-	                        <texture colordiffuse="ff181818" border="4">common/box.png</texture>
-						</control>
-						<control type="image">
-							<left>10</left>
-							<right>10</right>
-							<top>10</top>
-							<height>254</height>
-							<texture>$INFO[ListItem.Art(screenshot)]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-	                    <control type="image">
-							<left>10</left>
-							<right>10</right>
-							<top>10</top>
-	                        <height>254</height>
-	                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
-	                        <visible>Skin.HasSetting(global.showborders)</visible>
-	                    </control>
-	                    <control type="image">
-	                        <include>Animation.SelectBoxHome</include>
-	                        <left>5</left>
-	                        <right>5</right>
-	                        <top>5</top>
-	                        <height>264</height>
-	                        <texture border="20" colordiffuse="$VAR[ColorHighlight]">common/selectbox.png</texture>
-	                    </control>
-	                    <control type="image">
-	                        <include>Animation.SelectBoxHome</include>
-	                        <left>5</left>
-	                        <right>5</right>
-	                        <top>5</top>
-	                        <height>264</height>
-	                        <texture border="20" colordiffuse="$VAR[ColorGradient]">common/gradient-selectbox.png</texture>
-	                    </control>
-	                    <control type="label">
-	                        <top>274</top>
-	                        <bottom>10</bottom>
-	                        <left>10</left>
-	                        <align>left</align>
-	                        <aligny>top</aligny>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelLeft]</label>
-	                        <textcolor>Black70</textcolor>
-	                    </control>
-	                    <control type="label">
-	                        <top>274</top>
-	                        <bottom>10</bottom>
-	                        <right>10</right>
-	                        <align>right</align>
-	                        <aligny>top</aligny>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelRight]</label>
-	                        <textcolor>Black70</textcolor>
-	                    </control>
-					</focusedlayout>
-                </control>
-            </control>
-            
-            <include content="Furniture_Scrollbar_Dialog">
-                <param name="id" value="1723"/>
+                <top>DialogTop</top>
+                <left>DialogPad</left>
+                <include content="Dialog_Standard_List">
+                    <param name="control" value="panel"/>
+	                <param name="itemlayout_include" value="Dialog_GameSaves_Layout" />
+	                <param name="itemlayout_h" value="325"/>
+	                <param name="itemlayout_w" value="400"/>
+                    <param name="top" value="-10"/>
+                    <param name="left" value="-10"/>
+	                <param name="width" value="1200"/>
+	                <param name="height" value="650"/>
+	                <param name="onleft" value="101" />
+                </include>                    
+            </control>            
+            <include content="Dialog_Scrollbar">
                 <param name="height" value="643" />
                 <param name="onleft" value="100"/>
                 <param name="onright" value="101"/>
-            </include>
- 
-            <!-- Lines -->
-            <control type="image">
-                <top>115</top>
-                <right>375</right>
-                <height>645</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1723) + !Container.Scrolling">Conditional</animation>
-            </control>
-
-             <!-- Buttons -->           
+            </include> 
+            <!-- Buttons -->           
             <control type="grouplist" id="101">
-                <top>115</top>              
-                <right>42</right>
-                <width>300</width>
-                <itemgap>DialogButtonsItemgap</itemgap>
-                <orientation>vertical</orientation>
-                <onleft>1723</onleft>
-                <onright>100</onright>
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="100" />
+                </include>
 		        <control type="button" id="10825">
-		            <include>DefDialogButtons</include>
+		            <include>Dialog_Standard_Button</include>
 		            <label>$LOCALIZE[35261]</label>
 		        </control>
 		        <control type="button" id="10826">
-		            <include>DefDialogButtons</include>
+		            <include>Dialog_Standard_Button</include>
 		            <label>$LOCALIZE[222]</label>
 		        </control>
             </control>                
-
-            <include>Dialog_Part_CurrentItem</include>
-
+            <include>Dialog_Standard_ItemCount</include>
             <control type="grouplist">
-                <height>50</height>
-                <bottom>30</bottom>
-                <left>40</left>
+                <bottom>0</bottom>
+                <left>DialogPad</left>
                 <right>140</right>
                 <itemgap>10</itemgap>
                 <orientation>horizontal</orientation>
+                <usecontrolcoords>true</usecontrolcoords>
                 <control type="label">
                     <description>Label for Saved with: text</description>
-                    <font>Tiny</font>
-                    <height>50</height>
+                    <include>Dialog_Standard_FooterLabel</include>
                     <width>auto</width>
                     <label>31257</label>
                 </control>
                 <control type="label" id="10823">
                     <description>Emulator name</description>
-                    <font>Tiny</font>
-                    <height>50</height>
+                    <include>Dialog_Standard_FooterLabel</include>
                     <width>auto</width>
                 </control>
             </control>    
-
 			<control type="image" id="10824">
 				<description>Emulator icon</description>
-				<top>445</top>
-				<right>42</right>
+				<top>435</top>
+				<right>DialogPad</right>
 				<height>300</height>
 				<width>300</width>
 				<aspectratio>keep</aspectratio>
 			</control>
-        </include>
+        </control>
     </include>
 
 	<include name="DialogSelectGameBackground1">
@@ -384,159 +173,21 @@
 			<include condition="Skin.HasSetting(osd.usetheme)">DialogSelectGameBackground1</include>
         	<control type="group">
 	            <top>390r</top>
-	            <control type="fixedlist" id="10811">
-	                <top>30</top>
-	                <centerleft>50%</centerleft>
-	                <width>1776</width>
-	                <height>310</height>
-	                <movement>3</movement>
-	                <preloaditems>2</preloaditems>
-	                <orientation>horizontal</orientation>
-	                <itemlayout width="444" height="345">
-	                    <control type="image">
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <texture colordiffuse="ff181818" border="4">common/box.png</texture>
-	                    </control>
-	                    <control type="image">
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <aspectratio>keep</aspectratio>
-							<texture border="4">$INFO[ListItem.Icon]</texture>
-	                    </control>
-	                    <control type="image">
-							<visible>Window.IsActive(ingamesaves)</visible>
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <aspectratio>keep</aspectratio>
-							<texture border="4">$INFO[ListItem.Art(screenshot)]</texture>
-	                    </control>
-	                    <control type="gamewindow">
-							<visible>!Window.IsActive(ingamesaves)</visible>
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
-	                        <stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
-	                        <rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
-	                    </control>
-	                    <control type="image">
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <texture colordiffuse="$VAR[OSDBox2]" border="4" background="true" infill="false">common/box21.png</texture>
-	                        <visible>Skin.HasSetting(global.showborders)</visible>
-	                    </control>
-	                    <control type="label">
-	                        <top>269</top>
-	                        <height>40</height>
-	                        <align>left</align>
-	                        <left>10</left>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelLeft]</label>
-	                        <textcolor>$VAR[OSDPanelWhite70]</textcolor>
-	                    </control>
-	                    <control type="label">
-	                        <top>269</top>
-	                        <height>40</height>
-	                        <align>right</align>
-	                        <right>10</right>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelRight]</label>
-	                        <textcolor>$VAR[OSDPanelWhite70]</textcolor>
-	                    </control>
-	                </itemlayout>
-	                <focusedlayout width="444" height="345">
-	                    <control type="image">
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <texture colordiffuse="ff181818" border="4">common/box.png</texture>
-	                    </control>
-	                    <control type="image">
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <aspectratio>keep</aspectratio>
-							<texture border="4">$INFO[ListItem.Icon]</texture>
-	                    </control>
-	                    <control type="image">
-							<visible>Window.IsActive(ingamesaves)</visible>
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <aspectratio>keep</aspectratio>
-							<texture border="4">$INFO[ListItem.Art(screenshot)]</texture>
-	                    </control>
-	                    <control type="gamewindow">
-							<visible>!Window.IsActive(ingamesaves)</visible>
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
-	                        <stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
-	                        <rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
-	                    </control>
-	                    <control type="image">
-	                        <top>20</top>
-	                        <left>10</left>
-	                        <width>424</width>
-	                        <height>239</height>
-	                        <texture colordiffuse="$VAR[OSDBox2]" border="4" background="true" infill="false">common/box21.png</texture>
-	                        <visible>Skin.HasSetting(global.showborders)</visible>
-	                    </control>
-	                    <control type="image">
-	                        <include>Animation.SelectBoxHome</include>
-	                        <left>5</left>
-	                        <top>15</top>
-	                        <width>434</width>
-	                        <height>249</height>
-	                        <texture border="20" colordiffuse="$VAR[ColorHighlight]">common/selectbox.png</texture>
-	                    </control>
-	                    <control type="image">
-	                        <include>Animation.SelectBoxHome</include>
-	                        <left>5</left>
-	                        <top>15</top>
-	                        <width>434</width>
-	                        <height>249</height>
-	                        <texture border="20" colordiffuse="$VAR[ColorGradient]">common/gradient-selectbox.png</texture>
-	                    </control>
-	                    <control type="label">
-	                        <top>269</top>
-	                        <height>40</height>
-	                        <align>left</align>
-	                        <left>10</left>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelLeft]</label>
-	                        <textcolor>$VAR[OSDPanelWhite70]</textcolor>
-	                    </control>
-	                    <control type="label">
-	                        <top>269</top>
-	                        <height>40</height>
-	                        <align>right</align>
-	                        <right>10</right>
-	                        <font>Tiny</font>
-	                        <textoffsetx>5</textoffsetx>
-	                        <label>$VAR[DialogSelectGameLabelRight]</label>
-	                        <textcolor>$VAR[OSDPanelWhite70]</textcolor>
-	                    </control>
-	                </focusedlayout>
-	            </control>
+                <include content="Dialog_Standard_List">
+                    <param name="id" value="10811"/>
+                    <param name="control" value="fixedlist"/>
+                    <param name="itemlayout_include" value="Dialog_GameSelect_Layout" />
+                    <param name="itemlayout_h" value="345"/>
+                    <param name="itemlayout_w" value="444"/>
+                    <param name="top" value="30"/>
+                    <param name="left" value="72"/>
+                    <param name="width" value="1776"/>
+                    <param name="height" value="310"/>
+                    <centerleft>50%</centerleft>
+                    <movement>3</movement>
+                    <preloaditems>2</preloaditems>
+                    <orientation>horizontal</orientation>
+                </include>                    
 	            <!-- Currently unused -->
 	            <control type="textbox" id="10812">
 	                <description>Description Area</description>
@@ -555,11 +206,14 @@
 
         <include>GlobalOverlay</include>
 
-        <include content="Dialog_Standard_Layout">
-            <param name="header_id" value="1"/> 
-            <param name="width" value="468"/>
-            <param name="height" value="310"/>
-
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+	            <param name="width" value="468"/>
+	            <param name="height" value="300"/>
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="1"/>
+            </include>
             <control id="3" type="list">
                 <onleft>noop</onleft>
                 <onright>noop</onright>
@@ -580,9 +234,9 @@
                 <centerleft>50%</centerleft>
                 <centertop>50%</centertop>
                 <control type="textbox">
-                    <top>110</top>
-                    <left>38</left>
-                    <right>30</right>
+                    <top>DialogTop</top>
+                    <left>DialogPad</left>
+                    <right>DialogPad</right>
                     <height>86</height>
                     <font>Tiny</font>
                     <align>left</align>
@@ -591,7 +245,7 @@
                 <control type="group">
                     <control type="grouplist">
                         <centerleft>50%</centerleft>
-                        <top>210</top>
+                        <top>207</top>
                         <width>340</width>
                         <height>45</height>
                         <orientation>horizontal</orientation>
@@ -643,7 +297,7 @@
                     </control>
                 </control>
             </control>
-        </include>
+        </control>
     </include>
    	
     <variable name="VideoVersionPosterVar">
@@ -664,19 +318,22 @@
 	<include name="DialogSelectVideoVersion">
         <param name="header_id" default="1"/>
         <param name="list_id" default="3"/>
-        <param name="buttons" default="DialogSelectDefaultButtons"/>
+        <param name="buttons" default="Dialog_Default_Buttons"/>
 
 		<definition>
             <include>GlobalOverlay</include>
 
-	        <include content="Dialog_Standard_Layout">
-	            <param name="header_id" value="$PARAM[header_id]"/>
-	            <param name="width" value="1700"/>
-	
+	        <control type="group">
+	            <include content="Dialog_Standard_Background">
+	                <param name="width" value="1700"/>
+	            </include>
+	            <include content="Dialog_Standard_Header">
+	                <param name="id" value="$PARAM[header_id]"/>
+	            </include>	
 	            <!-- Start of dialog specific (nested) content -->
 	            <control type="group">
-	                <top>115</top>
-                    <left>40</left>
+	                <top>DialogTop</top>
+                    <left>DialogPad</left>
 	                <control type="image">
 	                    <width>301</width>
 	                    <description>Large Icon Image</description>
@@ -684,7 +341,7 @@
 	                    <aspectratio align="center" aligny="top">keep</aspectratio>
 	                </control>
                     <control type="image">
-	                    <left>337</left>
+	                    <left>331</left>
 	                    <height>687</height>
 	                    <width>1</width>
 	                    <texture colordiffuse="Black12">common/white.png</texture>
@@ -692,15 +349,11 @@
                     <control type="label">
                         <visible>!Window.IsVisible(DialogSelect.xml)</visible>
                         <visible>Control.HasFocus($PARAM[list_id])</visible>
-                        <height>50</height>
-                        <bottom>30</bottom>
+                        <include>Dialog_Standard_FooterLabel</include>
                         <left>0</left>
                         <right>140</right>
-                        <font>Tiny</font>
-                        <align>left</align>
                         <scroll>true</scroll>
                         <scrollspeed>40</scrollspeed>
-                        <textcolor>Black70</textcolor>
                         <label>$VAR[VideoVersionFileVar]</label>
                         <include>Animation.FadeIn</include>
                         <include>Animation.FadeOut</include>
@@ -709,60 +362,51 @@
 	 	 
 	            <!-- Standard select dialog content -->
 	            <control type="group" id="100">
-                    <top>115</top>              
-                    <right>376</right>
-                    <width>946</width>
-                    <height>690</height>
-
-	                <include content="Dialog_List">
+                    <right>361</right>
+                    <left>362</left>
+	                <include content="Dialog_Standard_List">
 	                    <param name="id" value="$PARAM[list_id]" />
 	                    <param name="itemlayout_include" value="Dialog_MediaInfoList_Layout" />
 	                    <param name="itemlayout_h" value="138"/>
-	                    <param name="itemlayout_w" value="946"/>
+	                    <param name="itemlayout_w" value="977"/>
 	                    <param name="item_h" value="135" />
-	                    <param name="item_w" value="946"/>
-	                    <param name="focused" value="Control.HasFocus($PARAM[list_id])" />
-	                    <param name="altfocus" value="true" />
+	                    <param name="item_w" value="977"/>
+	                    <param name="highlight_unfocused" value="true" />
                         <param name="indicators" value="!Window.IsVisible(DialogSelect.xml)" />
- 
-                        <right>0</right>
-                        <width>100%</width>
-                        <height>100%</height>
-                        <onleft>101</onleft>
-                        <onright>1723</onright>
-                        <pagecontrol>1723</pagecontrol>
+                        <param name="width" value="100%"/>
+                        <param name="height" value="100%"/>
+                        <param name="onleft" value="101" />
                     </include>
-                </control>                
-				
-				<include content="DialogSelectCommonLayout">
-					<param name="buttons" value="$PARAM[buttons]"/>
-				</include>
-			</include>
+                </control>				
+	            <include content="Dialog_Scrollbar">
+	                <param name="onleft" value="100"/>
+	                <param name="onright" value="101"/>
+	            </include>            
+	            <!-- Buttons -->           
+	            <control type="grouplist" id="101">
+	                <include content="Dialog_Standard_Right_Grouplist">
+	                    <param name="onright" value="100" />
+	                </include>
+	                <include>$PARAM[buttons]</include>  
+	            </control>                
+                <include>Dialog_Standard_ItemCount</include>
+			</control>
 		</definition>            
 	</include>
 
 	<include name="DialogSelectViewtype">
-		<include content="DefDialogSelectViewtype">
+		<include content="Dialog_SelectViewtype_Layout">
 			<param name="header_id" value="1" />
 			<param name="image" value="$VAR[Image_ViewSelector_Preview]" />
-			<param name="control_id" value="3" />
 			
-            <include content="Dialog_List">
-                <param name="id" value="3" />
-                <param name="itemlayout_include" value="Dialog_SimpleList_Layout" />
+            <include content="Dialog_Standard_List">
 	            <param name="itemlayout_w" value="520" />
                 <param name="item_w" value="520" />
 	            <param name="misc" value="Tiny" />
-                <param name="focused" value="Control.HasFocus(3)" />
-                <param name="selected" value="String.isEqual(Container.Viewmode,ListItem.Label)" />
-
-				<left>8</left>
-				<height>552</height>
-				<width>512</width>
-				<top>115</top>
-				<onleft>1600</onleft>
-				<onright>1600</onright>
-				<pagecontrol>1600</pagecontrol>
+                <param name="item_selected" value="String.isEqual(Container.Viewmode,ListItem.Label)" />
+                <param name="width" value="512"/>
+                <param name="height" value="552"/>
+                <param name="onleft" value="60" />
 				<scrolltime>0</scrolltime>
 			</include>
 		</include>

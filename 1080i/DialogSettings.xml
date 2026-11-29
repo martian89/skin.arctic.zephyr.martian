@@ -9,20 +9,17 @@
         <control type="group">
             <animation effect="fade" start="100" end="0" time="400" condition="Window.IsVisible(SliderDialog)">Conditional</animation>
 
-            <include content="DefDialogBackground">
-                <param name="width" value="1450"/>
-                <param name="height" value="840"/>
+            <include content="Dialog_Standard_Background">
+                <param name="width" value="1428"/>
+                <param name="height" value="850"/>
             </include>
-            <include content="Dialog_Part_HeaderLabel">
-                <param name="id" value="2" />
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="2"/>
             </include>
-            <include>Dialog_Part_Logo</include>
-            <include>Dialog_Part_Line</include>
-
              <include content="Def_Gradient_Settings_Image">
                 <param name="controlid" value="5"/>
-                <param name="left" value="8"/>
-                <param name="top" value="115"/>
+                <param name="left" value="0"/>
+                <param name="top" value="DialogTop"/>
                 <param name="width" value="1067"/>
                 <param name="height" value="66"/>
                 <param name="slide" value="69"/>
@@ -31,9 +28,8 @@
             <control type="grouplist" id="5">
                 <description>Control Area</description>
                 <usecontrolcoords>true</usecontrolcoords>
-                <left>8</left>
                 <width>1067</width>
-                <top>115</top>
+                <top>DialogTop</top>
                 <height>687</height>
                 <itemgap>3</itemgap>
                 <orientation>vertical</orientation>
@@ -43,43 +39,29 @@
                 <scrolltime>0</scrolltime>
             </control>
 
-            <include content="Furniture_Scrollbar_Dialog">
+            <include content="Dialog_Scrollbar">
                 <param name="id" value="60"/>
                 <param name="onleft" value="5"/>
                 <param name="onright" value="8000"/>
                 <param name="height" value="690"/>                
             </include>
 
-            <!-- Lines -->
-            <control type="image">
-                <top>115</top>
-                <right>375</right>
-                <height>690</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <!-- <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1723) + !Container.Scrolling">Conditional</animation> -->
-            </control>
-
-             <!-- Buttons -->           
+            <!-- Buttons -->           
             <control type="grouplist" id="8000">
-                <top>115</top>              
-                <right>42</right>
-                <width>300</width>
-                <itemgap>DialogButtonsItemgap</itemgap>
-                <orientation>vertical</orientation>
-                <onleft>60</onleft>
-                <onright>5</onright>
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="5" />
+                </include>
                 <control type="button" id="28">
                     <description>OK</description>
-		            <include>DefDialogButtons</include>
+		            <include>Dialog_Standard_Button</include>
                 </control>
                 <control type="button" id="29">
                     <description>Cancel</description>
-		            <include>DefDialogButtons</include>
+		            <include>Dialog_Standard_Button</include>
                 </control>
                 <control type="button" id="30">
                     <description>Defaults</description>
-		            <include>DefDialogButtons</include>
+		            <include>Dialog_Standard_Button</include>
                 </control>
             </control>
             <control type="button" id="7">
@@ -119,7 +101,7 @@
             </control>
 			<control type="gamecontroller" id="100">
 				<top>505</top>
-				<right>42</right>
+				<right>DialogPad</right>
 				<height>300</height>
 				<width>300</width>
 			</control>
