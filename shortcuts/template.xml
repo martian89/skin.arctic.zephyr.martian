@@ -25,16 +25,6 @@
         <property name="isDynamicContent">true</property>
     </propertyGroup>
     
-    <propertyGroup name="widgetLayoutProperties">
-         <property name="widgetAspectCheck" tag="property" attribute="name|widget" value="submenu">Square</property>
-        <property name="widgetAspectCheck" tag="property" attribute="name|widget" value="settings">Square</property>
-        <property name="widgetAspectCheck" tag="property" attribute="name|widget" value="systeminfo">Square</property>
-        <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="Square">Square</property>
-        <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="Landscape">Landscape</property>
-        <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="Thumbnail">Thumbnail</property>
-        <property name="widgetAspectCheck">Poster</property>
-    </propertyGroup>
-    
     <propertyGroup name="moreItemProperties">
 	    <!-- Show More Item -->
         <property name="showMore" tag="property" attribute="name|widgetListType" value="wraplist">false</property>
@@ -69,11 +59,18 @@
     
     <other include="widget-classic">
         <propertyGroup>widgetContentProperties</propertyGroup>
-        <propertyGroup>widgetLayoutProperties</propertyGroup>
         <propertyGroup>moreItemProperties</propertyGroup>
 
         <property name="widgetListType" tag="property" attribute="name|widgetListType" />
         <property name="widgetListType">list</property>
+
+        <property name="widgetAspectCheck" tag="property" attribute="name|widget" value="submenu">Square</property>
+        <property name="widgetAspectCheck" tag="property" attribute="name|widget" value="settings">Square</property>
+        <property name="widgetAspectCheck" tag="property" attribute="name|widget" value="systeminfo">Square</property>
+        <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="Square">Square</property>
+        <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="Landscape">Landscape</property>
+        <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="Thumbnail">Thumbnail</property>
+        <property name="widgetAspectCheck">Poster</property>
 
         <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="Square">7</property>
         <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="Thumbnail">4</property>
@@ -104,67 +101,65 @@
                     <param name="condition" value="!Control.HasFocus(301) + !System.ScreenSaverActive + System.IdleTime(1)" />
                 </include>
                 <itemlayout width="178" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Poster' else 'false']">
-                    <include content="include.widget.poster">
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                    <include content="Layout_Poster">
+                        <param name="id" value="301"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="178" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Poster' else 'false']">
-                    <include content="include.widget.poster">
+                    <include content="Layout_Poster">
                         <param name="id" value="301"/>
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                         <param name="selected" value="true" />
                     </include>
                 </focusedlayout>
                 <itemlayout width="254" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Square' else 'false']">
-                    <include content="include.widget.square">
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                    <include content="Layout_Square">
+                        <param name="id" value="301"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="254" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Square' else 'false']">
-                    <include content="include.widget.square">
+                    <include content="Layout_Square">
                         <param name="id" value="301"/>
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                         <param name="selected" value="true" />
                     </include>
                 </focusedlayout>
                 <itemlayout width="445" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Landscape' else 'false']">
-                    <include content="include.widget.landscape">
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                    <include content="Layout_Landscape">
+                        <param name="id" value="301"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="445" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Landscape' else 'false']">
-                    <include content="include.widget.landscape">
+                    <include content="Layout_Landscape">
                         <param name="id" value="301"/>
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                         <param name="selected" value="true" />
                     </include>
                 </focusedlayout>
                 <itemlayout width="445" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Thumbnail' else 'false']">
-                    <include content="include.widget.thumb">
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                    <include content="Layout_Landscape">
+                        <param name="id" value="301"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
+                        <param name="icon" value="$VAR[ThumbImage]"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="445" height="257" condition="$PYTHON['true' if widgetAspectCheck in 'Thumbnail' else 'false']">
-                    <include content="include.widget.thumb">
+                    <include content="Layout_Landscape">
                         <param name="id" value="301"/>
-                        <param name="height" value="257"/>
-                        <param name="top" value="238"/>
+                        <param name="item_h" value="257"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                         <param name="selected" value="true" />
+                        <param name="icon" value="$VAR[ThumbImage]"/>
                     </include>
                 </focusedlayout>
                 <include content="Widget_ContentDynamic" condition="$SKINSHORTCUTS[isDynamicContent]">
@@ -243,11 +238,15 @@
 
     <other include="widget-vertical">
         <propertyGroup>widgetContentProperties</propertyGroup>
-        <propertyGroup>widgetLayoutProperties</propertyGroup>
         <propertyGroup>moreItemProperties</propertyGroup>
 
         <property name="widgetListType" tag="property" attribute="name|widgetListType" />
         <property name="widgetListType">fixedlist</property>
+
+        <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="Square">List_Square_Row</property>
+        <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="Thumbnail">List_Thumbnail_Row</property>
+        <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="Landscape">List_Landscape_Row</property>
+        <property name="widgetStyle">List_Poster_Row</property>
 
         <property name="autoLimit" tag="property" attribute="name|widget" value="submenu">5</property>
         <property name="autoLimit" tag="property" attribute="name|widget" value="settings">5</property>
@@ -261,7 +260,11 @@
         <property name="isAutoLimit">false</property>
 
         <controls>
-            <control type="$SKINSHORTCUTS[widgetListType]" id="301">
+            <include content="$SKINSHORTCUTS[widgetStyle]">
+                <param name="id" value="301" />
+                <param name="control" value="$SKINSHORTCUTS[widgetListType]" />
+                <param name="movement" value="$PYTHON[int(autoLimit) - 1]" />
+                <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                 <skinshortcuts>visibility</skinshortcuts>
                 <visible>!String.Contains(Container(300).ListItem.Property(widget),weather)</visible>
                 <animation effect="fade" start="100" end="66" time="400" condition="!Control.HasFocus(301) + !Skin.HasSetting(widgets.fade)">Conditional</animation>
@@ -277,22 +280,10 @@
                 <onleft>300</onleft>
                 <onup>300</onup>
                 <ondown>300</ondown>
-                <focusposition>0</focusposition>
-                <preloaditems>2</preloaditems>
-                <orientation>horizontal</orientation>
-                <pagecontrol>60</pagecontrol>
-                <movement>$PYTHON[int(autoLimit) - 1]</movement>
                 <include>ScrolltimeWidgetsList</include>
                 <include content="Widget_AutoScroll" condition="$SKINSHORTCUTS[autoscroll]">
                     <param name="time" value="Skin.String(AutoScrollTime)" />
                     <param name="condition" value="!Control.HasFocus(301) + !System.ScreenSaverActive + System.IdleTime(1)" />
-                </include>
-                <!-- ItemLayout -->
-                <include content="Widget_Layout_Normal">
-                    <param name="shortcutsid" value="301"/>
-                    <param name="Thumbnail" value="$PYTHON['true' if widgetAspectCheck in 'Thumbnail' else 'false']"/>
-                    <param name="Landscape" value="$PYTHON['true' if widgetAspectCheck in 'Landscape' else 'false']"/>
-                    <param name="Square" value="$PYTHON['true' if widgetAspectCheck in 'Square' else 'false']"/>  
                 </include>
                 <include content="Widget_ContentDynamic" condition="$SKINSHORTCUTS[isDynamicContent]">
                    <param name="target" value="$SKINSHORTCUTS[target]" />
@@ -314,7 +305,7 @@
                     <param name="onclick" value="ActivateWindow($SKINSHORTCUTS[target],$SKINSHORTCUTS[content],return)" />
                     <param name="visible" value="Integer.IsEqual(Container(301).NumItems,$SKINSHORTCUTS[limitNumber]) | Integer.IsEqual(Container(301).NumItems,$PYTHON[int(limitNumber) + 1])" />
                 </include>
-            </control>
+            </include>
         </controls>
     </other>
                
@@ -410,14 +401,12 @@
             <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="Square">5</property>
             <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="Thumbnail">3</property>
             <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="Landscape">3</property>
-            <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="LandscapeSmall">4</property>
+            <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="LandscapeSmall">5</property>
             <property name="autoLimit" tag="property" attribute="name|widgetAspect" value="LandscapePosterSmall">3</property>
             <property name="autoLimit">8</property>
 
             <property name="isSubmenu" tag="property" attribute="name|list" value="Submenu">true</property>
             <property name="isSubmenu">false</property>
-            <property name="isSettings" tag="property" attribute="name|list" value="Settings">true</property>
-            <property name="isSettings">false</property>
  
             <property name="isDynamicContent" propertyValue="false">
                 <rule tag="property" attribute="name|list" value="Submenu" />                
@@ -431,28 +420,38 @@
             <property name="isFullscreenWidget" tag="property" attribute="name|widgetFullscreen" value="yes">true</property>
             <property name="isFullscreenWidget">false</property>
 
-            <property name="widgetAspectCheck" tag="property" attribute="name|list" value="Submenu">Square</property>
-            <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="LandscapePosterSmall">LandPoSmall</property>
-            <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" value="LandscapeSmall">LandSmall</property>
-            <property name="widgetAspectCheck" tag="property" attribute="name|widgetAspect" />
-            <property name="widgetAspectCheck">Poster</property>
+            <property name="widgetStyle" propertyValue="List_Weather_Square_Row">
+                <rule tag="property" attribute="name|list" value="WeatherDaily|WeatherHourly" />                
+                <rule tag="property" attribute="name|widgetAspect" value="Square" />                
+                <match>all</match>
+            </property>
+            <property name="widgetStyle" propertyValue="List_Weather_Landscape_Row">
+                <rule tag="property" attribute="name|list" value="WeatherDaily|WeatherHourly" />                
+                <rule tag="property" attribute="name|widgetAspect" value="Landscape" />                
+                <match>all</match>
+            </property>
+            <property name="widgetStyle" tag="property" attribute="name|list" value="WeatherDaily|WeatherHourly">List_Weather_Poster_Row</property>               
+            <property name="widgetStyle" tag="label2" value="epg">List_PVRGuide</property>
+            <property name="widgetStyle" tag="property" attribute="name|list" value="Settings">List_SystemInfo_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|list" value="Systeminfo">List_SystemInfo_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|list" value="Submenu">List_Square_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="Square">List_Square_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="Banner">List_Banner_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="Thumbnail">List_Thumbnail_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="Landscape">List_Landscape_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="LandscapeSmall">List_LandscapeSmall_Row</property>
+            <property name="widgetStyle" tag="property" attribute="name|widgetAspect" value="LandscapePosterSmall">List_LandscapePosterSmall_Row</property>
+            <property name="widgetStyle">List_Poster_Row</property>
 
             <property name="widgetListType" tag="label2" value="epg">list</property>
             <property name="widgetListType" tag="property" attribute="name|widgetListType" />
             <property name="widgetListType">fixedlist</property>
 
-            <property name="widgetInclude" tag="label2" value="epg">Widget_Layout_PVRGuide</property>
-            <property name="widgetInclude" tag="property" attribute="name|list" value="Settings">Widget_Layout_System</property>
-            <property name="widgetInclude" tag="property" attribute="name|list" value="Systeminfo">Widget_Layout_System</property>
-            <property name="widgetInclude" tag="property" attribute="name|list" value="WeatherDaily">Widget_Layout_Weather</property>
-            <property name="widgetInclude" tag="property" attribute="name|list" value="WeatherHourly">Widget_Layout_Weather</property>
-            <property name="widgetInclude">Widget_Layout_Normal</property>
-
-            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="Settings">HomeWidgetsSysteminfo</property>
-            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="Systeminfo">HomeWidgetsSysteminfo</property>
-            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="WeatherDaily">HomeWidgetsWeatherInfo</property>
-            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="WeatherHourly">HomeWidgetsWeatherInfo</property>
-            <property name="fullscreenInfoInclude">HomeWidgetsFullscreenInfo</property>
+            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="Settings">Widget_Settings_Info</property>
+            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="Systeminfo">Widget_System_Info</property>
+            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="WeatherDaily">Widget_Weather_Info</property>
+            <property name="fullscreenInfoInclude" tag="property" attribute="name|list" value="WeatherHourly">Widget_Weather_Info</property>
+            <property name="fullscreenInfoInclude">Widget_Fullscreen_Info</property>
 
             <propertyGroup>moreItemProperties</propertyGroup>
 
@@ -461,52 +460,26 @@
             <property name="layoutHeight">325</property>
             <property name="layoutHeight2" tag="property" attribute="name|widgetFullscreen" value="yes">750</property>
             <property name="layoutHeight2">365</property>
-            <property name="orientation" tag="label2" value="epg">vertical</property>
-            <property name="orientation">horizontal</property>
 
 	        <controls>
-                <!-- InfoSub -->
-                <control type="group" id="$PYTHON[int(mainmenuid) * 10000 + 5600 + int(id)]">
-                    <visible>String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$SKINSHORTCUTS[submenuVisibility])</visible>
-                    <visible>$SKINSHORTCUTS[isFullscreenWidget] | Skin.HasSetting(homemenu.netflix) | Integer.IsEqual(Container(9989).NumItems,1)</visible>
-                    <visible>[Integer.IsGreater(Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).NumItems,0) | Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).IsUpdating]</visible>
-                    <control type="grouplist">
-                        <include content="$SKINSHORTCUTS[fullscreenInfoInclude]" condition="!$SKINSHORTCUTS[isSubmenu]">
-                            <param name="id" value="$PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]"/>
-                            <param name="issettingslayout" value="$SKINSHORTCUTS[isSettings]"/>
-                            <param name="isfullscreenlayout" value="!$SKINSHORTCUTS[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($PYTHON[int(mainmenuid) * 1000 + 301]).NumItems,1)" />
-                            <param name="infoid" value="$PYTHON[int(mainmenuid) * 10000 + 4400 + int(id)]" />
-                         </include>
-                    </control>
-                    <control type="grouplist">
-                        <include content="HomeClearArt" condition="$SKINSHORTCUTS[isDynamicContent] + !Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)">
-                            <param name="id" value="$PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]"/>
-                            <param name="isfullscreenlayout" value="!$SKINSHORTCUTS[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($PYTHON[int(mainmenuid) * 1000 + 301]).NumItems,1)" />
-                        </include>
-                    </control>
-                </control>
-                <control type="$SKINSHORTCUTS[widgetListType]" id="$PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]">
-                    <visible>String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$SKINSHORTCUTS[submenuVisibility])</visible>
-                    <visible>Integer.IsGreater(Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).NumItems,0) | Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).IsUpdating | $SKINSHORTCUTS[isSubmenu]</visible>
-                    <include content="DefMultiWidgetContainer">
-                        <param name="id" value="$PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]"/>
-                        <param name="baseid" value="$PYTHON[int(mainmenuid) * 100 + 31]"/>
-	                    <param name="height" value="$SKINSHORTCUTS[layoutHeight]"/>
-	                    <param name="height2" value="$SKINSHORTCUTS[layoutHeight2]"/>
-	                    <param name="orientation" value="$SKINSHORTCUTS[orientation]"/>
-                        <param name="movement" value="$PYTHON[int(autoLimit) - 1]"/>
-                        <param name="autoscroll" value="$SKINSHORTCUTS[autoscroll]"/>
-                    </include>
-                    <!-- ItemLayout -->
-	                <include content="$SKINSHORTCUTS[widgetInclude]">
-                        <param name="shortcutsid" value="$PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]"/>
-	                    <param name="Banner" value="$PYTHON['true' if widgetAspectCheck in 'Banner' else 'false']"/>
-	                    <param name="Thumbnail" value="$PYTHON['true' if widgetAspectCheck in 'Thumbnail' else 'false']"/>
-	                    <param name="Landscape" value="$PYTHON['true' if widgetAspectCheck in 'Landscape' else 'false']"/>
-	                    <param name="LandscapeSmall" value="$PYTHON['true' if widgetAspectCheck in 'LandSmall' else 'false']"/>
-                        <param name="LandscapePosterSmall" value="$PYTHON['true' if widgetAspectCheck in 'LandPoSmall' else 'false']"/>
-	                    <param name="Square" value="$PYTHON['true' if widgetAspectCheck in 'Square' else 'false']"/>  
-                    </include>
+                <include content="Widget_Layout_MultiWidgets">
+                    <param name="id" value="$PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]"/>
+                    <param name="visible" value="String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$SKINSHORTCUTS[submenuVisibility]) + [Integer.IsGreater(Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).NumItems,0) | Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).IsUpdating | $SKINSHORTCUTS[isSubmenu]]"/>
+                    <param name="control" value="$SKINSHORTCUTS[widgetListType]"/>
+                    <param name="include" value="$SKINSHORTCUTS[widgetStyle]"/>
+                    <param name="baseid" value="$PYTHON[int(mainmenuid) * 100 + 31]"/>
+                    <param name="height" value="$SKINSHORTCUTS[layoutHeight]"/>
+                    <param name="height2" value="$SKINSHORTCUTS[layoutHeight2]"/>
+                    <param name="autoscroll" value="$SKINSHORTCUTS[autoscroll]"/>
+                    <param name="label" value="$SKINSHORTCUTS[label]"/>
+                    <param name="labelid" value="$PYTHON[int(mainmenuid) * 10000 + 7500 + int(id)]" />
+                    <param name="labelinfo" value="!$SKINSHORTCUTS[isFullscreenWidget] + !Integer.IsEqual(Container($PYTHON[int(mainmenuid) * 1000 + 301]).NumItems,1)" />
+                    <param name="groupid" value="$PYTHON[int(mainmenuid) * 10000 + 5600 + int(id)]"/>
+                    <param name="isfullscreenlayout" value="!$SKINSHORTCUTS[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($PYTHON[int(mainmenuid) * 1000 + 301]).NumItems,1)" />
+                    <param name="infoinclude" value="$SKINSHORTCUTS[fullscreenInfoInclude]" />
+                    <param name="infoid" value="$PYTHON[int(mainmenuid) * 10000 + 4400 + int(id)]" />                   
+                    <param name="submenu" value="$SKINSHORTCUTS[isSubmenu]" />                   
+                    <param name="clearart" value="$SKINSHORTCUTS[isDynamicContent] + !Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)" />                   
 	                <include content="Widget_ContentDynamic" condition="$SKINSHORTCUTS[isDynamicContent]">
 	                   <param name="target" value="$SKINSHORTCUTS[target]" />
                        <param name="limit" value="$SKINSHORTCUTS[limit]" />
@@ -526,18 +499,7 @@
                         <param name="onclick" value="ActivateWindow($SKINSHORTCUTS[target],$SKINSHORTCUTS[content],return)" />
                         <param name="visible" value="[Integer.IsEqual(Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).NumItems,$SKINSHORTCUTS[limitNumber]) | Integer.IsEqual(Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).NumItems,$PYTHON[int(limitNumber) + 1])] + !Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).IsUpdating" />
                     </include>
-                </control>
-                <control type="group" id="$PYTHON[int(mainmenuid) * 10000 + 7500 + int(id)]">
-                    <visible>String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$SKINSHORTCUTS[submenuVisibility])</visible>
-                    <visible>Integer.IsGreater(Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).NumItems,0) | Container($PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]).IsUpdating</visible>
-                    <control type="grouplist">
-                        <include content="Widget_Title_Label">
-                            <param name="focusid" value="$PYTHON[int(mainmenuid) * 10000 + 3100 + int(id)]"/>
-                            <param name="label" value="$SKINSHORTCUTS[label]"/>
-                            <param name="showinfo" value="!$SKINSHORTCUTS[isFullscreenWidget] + !Integer.IsEqual(Container($PYTHON[int(mainmenuid) * 1000 + 301]).NumItems,1)" />
-                        </include>
-                    </control>
-                </control>
+                </include>
 	        </controls>
 	    </items>	    
     </submenu>   
@@ -570,30 +532,16 @@
                 
                 <include>Widget_Navigation_Actions</include>
                 
-                <control type="group" id="997500">
-                    <visible>[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background))</visible>
-                    <visible>Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating</visible>
-                    <control type="grouplist">
-                        <include content="Widget_Title_Label">
-                            <param name="focusid" value="993100"/>
-                            <param name="label" value="$LOCALIZE[31105]"/>
-                        </include>
-                    </control>
-                </control>
-                <control type="fixedlist" id="993100">
-                    <visible>[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background))</visible>
-                    <visible>Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating</visible>
-                    <include content="DefMultiWidgetContainer">
-                        <param name="id" value="993100"/>
-                        <param name="baseid" value="9931"/>
-                        <param name="height" value="325"/>
-                        <param name="height2" value="365"/>
-                        <param name="movement" value="7"/>
-                    </include>
-                    <!-- ItemLayout -->
-                    <include content="Widget_Layout_Normal">
-                        <param name="shortcutsid" value="993100"/>
-                    </include>
+                <include content="Widget_Layout_MultiWidgets">
+                    <param name="id" value="993100"/>
+                    <param name="visible" value="[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background)) + [Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating]"/>
+                    <param name="baseid" value="9931"/>
+                    <param name="label" value="$LOCALIZE[31105]"/>
+                    <param name="labelid" value="997500" />
+                    <param name="groupid" value="995600"/>
+                    <param name="isfullscreenlayout" value="!Skin.HasSetting(homemenu.netflix)" />
+                    <param name="infoid" value="994400" />                   
+                    <param name="clearart" value="!Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)" />                   
                     <include content="Widget_ContentDynamic">
                        <param name="target" value="$SKINSHORTCUTS[target]" />
                        <param name="content" value="$SKINSHORTCUTS[content]" />
@@ -606,25 +554,7 @@
                         <param name="onclick" value="ActivateWindow($SKINSHORTCUTS[target],$SKINSHORTCUTS[content],return)" />
                         <param name="visible" value="[Integer.IsEqual(Container(993100).NumItems,$SKINSHORTCUTS[limit]) | Integer.IsEqual(Container(993100).NumItems,$PYTHON[int(limit) + 1])]  + !Container(993100).IsUpdating" />
                     </include>
-                </control>
-                <!-- InfoSub -->
-                <control type="group" id="995600">
-                    <visible>[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background))</visible>
-                    <visible>Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating</visible>
-                    <control type="grouplist">
-                        <include content="HomeWidgetsFullscreenInfo">
-                            <param name="id" value="993100"/>
-                            <param name="isfullscreenlayout" value="!Skin.HasSetting(homemenu.netflix)" />
-                            <param name="infoid" value="994400" />
-                        </include>
-                    </control>
-                    <control type="grouplist">
-                        <include content="HomeClearArt" condition="!Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)">
-                            <param name="id" value="993100"/>
-                            <param name="isfullscreenlayout" value="true" />
-                        </include>
-                    </control>
-                </control>
+                </include>
             </control>        
 
             <control type="group">

@@ -6,7 +6,10 @@
         <control type="group">
             <include>Animation.Common</include>
             <visible>Control.IsVisible(55)</visible>
-            <control type="panel" id="55">
+            <include content="List_Poster_Wall">
+                <param name="id" value="55" />
+                <param name="itemlayout_h" value="335" />
+                <param name="title_overlays" value="Skin.HasSetting(view.title.overlay)"/>
                 <visible>$EXP[Exp_View_55]</visible>
                 <top>206</top>
                 <right>70</right>
@@ -16,30 +19,10 @@
                 <onright>1604</onright>
                 <onup>55</onup>
                 <ondown>55</ondown>
-                <preloaditems>2</preloaditems>
                 <pagecontrol>1604</pagecontrol>
                 <viewtype label="31521">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout height="335" width="222">
-                    <control type="group">
-                        <height>325</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="55"/>
-                            <param name="visible_title_overlay" value="Skin.HasSetting(view.title.overlay)"/>
-                        </include>
-                    </control>
-                </itemlayout>
-                <focusedlayout height="335" width="222">
-                    <control type="group">
-                        <height>325</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="55"/>
-                            <param name="visible_title_overlay" value="Skin.HasSetting(view.title.overlay)"/>
-                            <param name="selected" value="true" />
-                        </include>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar">
                 <param name="id" value="1604" />
             </include>
@@ -51,7 +34,11 @@
         <control type="group">
             <include>Animation.Common</include>
             <visible>Control.IsVisible(55)</visible>
-            <control type="panel" id="55">
+            <include content="List_Poster_Wall">
+                <param name="id" value="55" />
+                <param name="itemlayout_h" value="330" />
+                <param name="itemlayout_w" value="227" />
+                <param name="title_overlays" value="Skin.HasSetting(view.title.overlay)"/>
                 <visible>$EXP[Exp_View_55]</visible>
                 <top>206</top>
                 <right>70</right>
@@ -65,28 +52,7 @@
                 <pagecontrol>1605</pagecontrol>
                 <viewtype label="31521">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout height="330" width="227">
-                    <control type="group">
-                        <height>330</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="55"/>
-                            <param name="visible_title_overlay" value="Skin.HasSetting(view.title.overlay)"/>
-                        </include>
-                    </control>
-                </itemlayout>
-                <focusedlayout height="330" width="227">
-                    <control type="group">
-                        <control type="group">
-                            <height>330</height>
-                            <include content="include.widget.poster">
-                                <param name="id" value="55"/>
-                                <param name="visible_title_overlay" value="Skin.HasSetting(view.title.overlay)"/>
-                                <param name="selected" value="true" />
-                            </include>
-                        </control>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar">
                 <param name="id" value="1605" />
             </include>
@@ -141,11 +107,72 @@
         </control>
     </include>
 
+    <include name="View_55_FocusedLayout">
+        <control type="group">
+            <visible>Skin.HasSetting(55wall.slideinfo) + !ListItem.IsParentFolder</visible>
+            <posx>0</posx>
+            <top>2</top>
+            <visible>Container(55).Column(0) | Container(55).Column(1) | Container(55).Column(2) | Container(55).Column(3)</visible>
+            <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">UnFocus</animation>
+            <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">Hidden</animation>
+            <control type="image">
+                <visible>Control.HasFocus(55)</visible>
+                <top>5</top>
+                <left>10</left>
+                <width>870</width>
+                <height>305</height>
+                <texture colordiffuse="Dark1" border="5">common/box.png</texture>
+                <animation type="Focus">
+                    <effect type="zoom" start="10,0,202,311" end="10,0,868,311" tween="cubic" easing="inout" delay="1000" time="400"/>
+                    <effect type="fade" start="0" end="100" tween="cubic" easing="inout" delay="200" time="150"/>
+                </animation>
+            </control>
+            <include>View_55_Info_Right</include>
+        </control>
+        <control type="group">
+            <posx>-668</posx>
+            <top>2</top>
+            <visible>Skin.HasSetting(55wall.slideinfo) + !ListItem.IsParentFolder</visible>
+            <visible>Container(55).Column(4) | Container(55).Column(5) | Container(55).Column(6) | Container(55).Column(7)</visible>
+            <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">UnFocus</animation>
+            <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">Hidden</animation>
+            <control type="image">
+                <top>5</top>
+                <right>10</right>
+                <width>870</width>
+                <height>328</height>
+                <texture colordiffuse="Dark1" border="5">common/box.png</texture>
+                <animation type="Focus">
+                    <effect type="zoom" start="675,0,202,311" end="0,0,868,311" tween="cubic" easing="inout" delay="1000" time="400"/>
+                    <effect type="fade" start="0" end="100" delay="200" time="150" tween="cubic" easing="inout"/>
+                </animation>
+            </control>
+            <include>View_55_Info_Left</include>
+        </control>
+        <include content="Layout_Poster">
+            <param name="id" value="$PARAM[id]"/>
+            <param name="item_h" value="$PARAM[item_h]" />    
+            <param name="misc" value="$PARAM[misc]"/>
+            <param name="selected" value="$PARAM[selected]" />
+        </include>
+    </include>
+    
     <include name="View_55_Wall">
         <control type="group">
             <include>Animation.Common</include>
             <visible>Control.IsVisible(55)</visible>
-            <control type="panel" id="55">
+            <include content="List_Core">
+                <param name="id" value="55" />
+                <param name="control" value="panel" />
+                <param name="orientation" value="vertical" />
+                <param name="itemlayout_include" value="Layout_Poster" />
+                <param name="itemlayout_h" value="335" />
+                <param name="itemlayout_w" value="222" />
+                <param name="item_h" value="325" />
+	            <param name="focused_itemlayout_include" value="View_55_FocusedLayout" />
+	            <param name="focused_itemlayout_w" value="222" />
+	            <param name="focusedlayout_custom" value="true" />
+                <param name="misc" value="Skin.HasSetting(view.title.overlay)"/>
                 <visible>$EXP[Exp_View_55]</visible>
                 <top>206</top>
                 <right>70</right>
@@ -155,72 +182,10 @@
                 <onright>1606</onright>
                 <onup>55</onup>
                 <ondown>55</ondown>
-                <preloaditems>2</preloaditems>
                 <pagecontrol>1606</pagecontrol>
                 <viewtype label="31521">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout height="335" width="222">
-                    <control type="group">
-                        <height>325</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="55"/>
-                            <param name="visible_title_overlay" value="Skin.HasSetting(view.title.overlay)"/>
-                        </include>
-                    </control>
-                </itemlayout>
-                <focusedlayout height="335" width="222">
-
-                    <control type="group">
-                        <visible>Skin.HasSetting(55wall.slideinfo) + !ListItem.IsParentFolder</visible>
-                        <posx>0</posx>
-                        <top>2</top>
-                        <visible>Container(55).Column(0) | Container(55).Column(1) | Container(55).Column(2) | Container(55).Column(3)</visible>
-                        <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">UnFocus</animation>
-                        <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">Hidden</animation>
-                        <control type="image">
-                            <visible>Control.HasFocus(55)</visible>
-                            <top>5</top>
-                            <left>10</left>
-                            <width>870</width>
-                            <height>305</height>
-                            <texture colordiffuse="Dark1" border="5">common/box.png</texture>
-                            <animation type="Focus">
-                                <effect type="zoom" start="10,0,202,311" end="10,0,868,311" tween="cubic" easing="inout" delay="1000" time="400"/>
-                                <effect type="fade" start="0" end="100" tween="cubic" easing="inout" delay="200" time="150"/>
-                            </animation>
-                        </control>
-                        <include>View_55_Info_Right</include>
-                    </control>
-                    <control type="group">
-                        <posx>-668</posx>
-                        <top>2</top>
-                        <visible>Skin.HasSetting(55wall.slideinfo) + !ListItem.IsParentFolder</visible>
-                        <visible>Container(55).Column(4) | Container(55).Column(5) | Container(55).Column(6) | Container(55).Column(7)</visible>
-                        <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">UnFocus</animation>
-                        <animation effect="fade" start="0" end="0" delay="0" time="50" tween="cubic" easing="inout" reversible="false">Hidden</animation>
-                        <control type="image">
-                            <top>5</top>
-                            <right>10</right>
-                            <width>870</width>
-                            <height>328</height>
-                            <texture colordiffuse="Dark1" border="5">common/box.png</texture>
-                            <animation type="Focus">
-                                <effect type="zoom" start="675,0,202,311" end="0,0,868,311" tween="cubic" easing="inout" delay="1000" time="400"/>
-                                <effect type="fade" start="0" end="100" delay="200" time="150" tween="cubic" easing="inout"/>
-                            </animation>
-                        </control>
-                        <include>View_55_Info_Left</include>
-                    </control>
-                    <control type="group">
-                        <height>325</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="55"/>
-                            <param name="visible_title_overlay" value="Skin.HasSetting(view.title.overlay)"/>
-                            <param name="selected" value="true" />
-                        </include>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar">
                 <param name="id" value="1606" />
             </include>
@@ -246,13 +211,10 @@
                 <include>ScrolltimeViewsList</include>
                 <visible>$EXP[Exp_View_555]</visible>
                 <itemlayout height="337" width="444">
-                    <control type="group">
-                        <height>245</height>
-                        <include content="include.widget.landscape">
-                            <param name="id" value="555"/>
-                            <param name="height" value="245"/>
-                        </include>
-                    </control>
+                    <include content="Layout_Landscape">
+	                    <param name="id" value="555"/>
+	                    <param name="item_h" value="245"/>                    
+                    </include>
                     <control type="label">
                         <font>Tiny</font>
                         <left>15</left>
@@ -295,14 +257,11 @@
                     </control>
                 </itemlayout>
                 <focusedlayout height="337" width="444">
-                    <control type="group">
-                        <height>245</height>
-                        <include content="include.widget.landscape">
-                            <param name="id" value="555"/>
-                            <param name="height" value="245"/>
-                            <param name="selected" value="true" />
-                        </include>
-                    </control>
+                     <include content="Layout_Landscape">
+                        <param name="id" value="555"/>
+                        <param name="item_h" value="245"/>                    
+                        <param name="selected" value="true" />
+                    </include>
                     <control type="label">
                         <font>Tiny</font>
                         <left>15</left>
