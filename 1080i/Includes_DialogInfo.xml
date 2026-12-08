@@ -112,7 +112,7 @@
                 <bottom>10</bottom>
                 <top>10</top>
                 <visible>Skin.HasSetting(global.showborders)</visible>
-                <texture colordiffuse="Box2" border="4" infill="false">common/box21.png</texture>
+                <texture colordiffuse="Box2" border="4" infill="false">common/border.png</texture>
             </control>
             <control type="group">
                 <right>20</right>
@@ -170,7 +170,7 @@
                     <right>30</right>
                     <bottom>10</bottom>
                     <visible>Skin.HasSetting(global.showborders)</visible>
-                    <texture colordiffuse="BoxNotification" border="4" infill="false">common/box21.png</texture>
+                    <texture colordiffuse="BoxNotification" border="4" infill="false">common/border.png</texture>
                 </control>
                 <control type="group">
                     <right>20</right>
@@ -239,7 +239,7 @@
                 <bottom>10</bottom>
                 <top>10</top>
                 <visible>Skin.HasSetting(global.showborders)</visible>
-                <texture colordiffuse="Box2" border="4" infill="false">common/box21.png</texture>
+                <texture colordiffuse="Box2" border="4" infill="false">common/border.png</texture>
             </control>
             <control type="group">
                 <right>20</right>
@@ -283,7 +283,7 @@
                     <right>30</right>
                     <bottom>10</bottom>
                     <visible>Skin.HasSetting(global.showborders)</visible>
-                    <texture colordiffuse="BoxNotification" border="4" infill="false">common/box21.png</texture>
+                    <texture colordiffuse="BoxNotification" border="4" infill="false">common/border.png</texture>
                 </control>
                 <control type="group">
                     <right>20</right>
@@ -659,7 +659,14 @@
 
     <include name="AddonImageList">
         <definition>
-            <control type="list" id="$PARAM[controlid]">
+            <include content="List_Landscape_Row">
+                <param name="id" value="$PARAM[controlid]" />
+                <param name="itemlayout_w" value="359" />
+                <param name="itemlayout_h" value="210" />
+                <param name="item_w" value="359" />
+                <param name="item_h" value="210" />
+                <param name="icon" value="$VAR[FanartImage]" />
+                <param name="reflections" value="false" />
                 <visible>!Container($PARAM[controlid]).IsUpdating</visible>
                 <include>Animation.FadeOutDialogInfo</include>
                 <include>Animation.FadeInDialogInfo</include>
@@ -673,26 +680,7 @@
                 <onback>9000</onback>
                 <ondown>9000</ondown>
                 <include>ScrolltimeDetailsList</include>
-                <orientation>horizontal</orientation>
-                <preloaditems>2</preloaditems>
-                <itemlayout height="210" width="359">
-                    <control type="group">
-                        <include content="include.widget.fanart">
-                            <param name="id" value="$PARAM[controlid]"/>
-                            <param name="height" value="210"/>
-                        </include>
-                    </control>
-                </itemlayout>
-                <focusedlayout height="210" width="359">
-                    <control type="group">
-                        <include content="include.widget.fanart">
-                            <param name="id" value="$PARAM[controlid]"/>
-                            <param name="height" value="210"/>
-                            <param name="selected" value="true" />
-                        </include>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
         </definition>
     </include>
 

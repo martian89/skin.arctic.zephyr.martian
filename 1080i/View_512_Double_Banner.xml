@@ -3,7 +3,12 @@
 <includes>
 
     <include name="DoubleBannerView512">
-        <control type="panel" id="512">
+        <include content="List_Poster_Wall">
+            <param name="id" value="512" />
+            <param name="item_h" value="271" />
+            <param name="item_w" value="184" />
+            <param name="itemlayout_h" value="289" />
+            <param name="itemlayout_w" value="184" />
             <animation effect="slide" start="0,0" end="675,0" time="200" condition="Skin.HasSetting(flip512rightleft)">Conditional</animation>
             <visible>$EXP[Exp_View_512]</visible>
             <top>304</top>
@@ -12,31 +17,10 @@
             <height>580</height>
             <onleft condition="!Skin.HasSetting(global.kioskmode)">9000</onleft>
             <onright>1692</onright>
-            <orientation>vertical</orientation>
-            <preloaditems>2</preloaditems>
             <pagecontrol>1692</pagecontrol>
             <viewtype label="31091">list</viewtype>
             <include>ScrolltimeViewsList</include>
-            <itemlayout height="289" width="184">
-                <control type="group">
-                    <height>271</height>
-                    <include content="include.widget.poster">
-                        <param name="id" value="512"/>
-                        <param name="height" value="271"/>
-                    </include>
-                </control>
-            </itemlayout>
-            <focusedlayout height="289" width="184">
-                <control type="group">
-                    <height>271</height>
-                    <include content="include.widget.poster">
-                        <param name="id" value="512"/>
-                        <param name="height" value="271"/>
-                        <param name="selected" value="true" />
-                    </include>
-                </control>
-            </focusedlayout>
-        </control>
+        </include>
     </include>
 
     <include name="ListView512">
@@ -123,7 +107,7 @@
                         <width>662</width>
                         <height>381</height>
                         <top>14</top>
-                        <texture colordiffuse="Fallback" border="4" background="true">common/diffuse_box.png</texture>
+                        <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
                     </control>
                     <control type="image">
                         <width>662</width>
@@ -131,14 +115,14 @@
                         <top>14</top>
                         <fadetime>PosterFanartFadetime</fadetime>
                         <aspectratio aligny="center" align="center" scalediffuse="false">scale</aspectratio>
-                        <texture diffuse="diffuse/widgetfanart_new.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[FanartImage]</texture>
+                        <texture diffuse="diffuse/widgetfanart.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[FanartImage]</texture>
                     </control>
                     <control type="image">
                         <left>-1</left>
                         <top>13</top>
                         <width>664</width>
                         <height>383</height>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                 </control>
@@ -162,7 +146,7 @@
                         <top>426</top>
                         <width>664</width>
                         <height>127</height>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                     <control type="image">

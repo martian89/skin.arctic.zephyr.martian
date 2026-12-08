@@ -469,9 +469,10 @@
                         <include>Animation.FadeIn</include>
                         <include>Animation.FadeOut</include>
                         <itemlayout width="1122" height="640">
-                             <include content="def_widget_image">
+                             <include content="Layout_Image">
                                 <param name="image" value="$VAR[FanartImage]" />
                                 <param name="diffuse" value="diffuse/home-fanart.png" />
+                                <param name="border" value="false" /> 
                                 <param name="top" value="0" />
                                 <param name="left" value="0" />
                                 <param name="right" value="0" />
@@ -479,9 +480,10 @@
                             </include>        
                         </itemlayout>
                         <focusedlayout width="1122" height="640">
-					         <include content="def_widget_image">
+					         <include content="Layout_Image">
 					            <param name="image" value="$VAR[FanartImage]" />
 					            <param name="diffuse" value="diffuse/home-fanart.png" />
+                                <param name="border" value="false" /> 
 						        <param name="top" value="0" />
 						        <param name="left" value="0" />
 						        <param name="right" value="0" />
@@ -594,10 +596,10 @@
                         <top>0</top>
                         <right>636</right>
                         <bottom>0</bottom>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
-                    <include content="DefSelectBox">
+                    <include content="Def_SelectBox">
                         <param name="id" value="9500" />
                         <param name="top" value="-2" />
                         <param name="left" value="-2" />
@@ -1122,70 +1124,6 @@
         </definition>
     </include>
 
-    <include name="DefSelectBox">  
-        <param name="id" default="3" />
-        <param name="top" default="3" />
-        <param name="left" default="3" />
-        <param name="right" default="3" />
-        <param name="bottom" default="3" />
-        <param name="gradient_texture" default="common/gradient-selectbox.png" />
-        <definition>
-            <control type="group">
-                <control type="image">
-                    <left>$PARAM[left]</left>
-                    <top>$PARAM[top]</top>
-                    <right>$PARAM[right]</right>
-                    <bottom>$PARAM[bottom]</bottom>
-                    <texture colordiffuse="$VAR[ColorHighlight]" border="20">common/selectbox.png</texture>
-                    <visible>Control.HasFocus($PARAM[id])</visible>
-                    <include>Animation.SelectBoxHome</include>
-                </control>
-                <control type="image">
-                    <left>$PARAM[left]</left>
-                    <top>$PARAM[top]</top>
-                    <right>$PARAM[right]</right>
-                    <bottom>$PARAM[bottom]</bottom>
-                    <texture colordiffuse="$VAR[ColorGradient]" border="20">$PARAM[gradient_texture]</texture>
-                    <visible>Control.HasFocus($PARAM[id])</visible>
-                    <visible>!Skin.HasSetting(EnableMonochromeHighlight)</visible>
-                    <include>Animation.SelectBoxHome</include>
-                </control>            
-            </control>
-        </definition>
-    </include>
- 
-    <include name="DefShadow24">
-        <left>-24</left>
-        <right>-24</right>
-        <top>-24</top>
-        <bottom>-24</bottom>
-        <bordersize>24</bordersize>
-        <bordertexture border="32">common/shadow-24.png</bordertexture>
-    </include>
-  
-    <include name="_DefControl">
-        <control type="$PARAM[control]" id="$PARAM[id]">
-            <nested />
-        </control>
-    </include>
-
-    <include name="DefListControl">
-        <param name="id" />
-        <param name="nowrap" default="false" />
-        <definition>
-            <include content="_DefControl" condition="!$PARAM[nowrap]">
-                <param name="id" value="$PARAM[id]" />
-                <param name="control" value="wraplist" />
-                <nested />
-            </include>
-            <include content="_DefControl" condition="$PARAM[nowrap]">
-                <param name="id" value="$PARAM[id]" />
-                <param name="control" value="fixedlist" />
-                <nested />
-            </include>
-        </definition>
-    </include>
-
     <include name="DefSkinAddons">
         <param name="installable" default="true" />
         <definition>
@@ -1258,7 +1196,7 @@
             <height>254</height>
             <top>641</top>
             <left>100</left>
-            <texture diffuse="diffuse/diffuse_cd_full.png">$VAR[Image_DiscArt_Music]</texture>
+            <texture diffuse="diffuse/cd-full.png">$VAR[Image_DiscArt_Music]</texture>
             <animation effect="rotate" center="auto" time="6000" end="-360" condition="true" loop="true">Conditional</animation>
         </control>
         <control type="image">
@@ -1268,7 +1206,7 @@
             <height>254</height>
             <top>641</top>
             <left>100</left>
-            <texture diffuse="diffuse/diffuse_cd.png">$VAR[Image_DiscArt_Music]</texture>
+            <texture diffuse="diffuse/cd.png">$VAR[Image_DiscArt_Music]</texture>
             <animation effect="rotate" center="auto" time="6000" end="-360" condition="true" loop="true">Conditional</animation>
         </control>
     </include>
@@ -1277,7 +1215,7 @@
         <param name="width" value="$PARAM[width]" default="296"/>
         <param name="visible" value="$PARAM[visible]" default="true"/>
         <param name="discart" value="$PARAM[discart]" default="$VAR[Image_DiscArt_Music]"/>
-        <param name="diffuse" value="$PARAM[diffuse]" default="diffuse/diffuse_cd_full.png"/>
+        <param name="diffuse" value="$PARAM[diffuse]" default="diffuse/cd-full.png"/>
         <definition>
         <control type="image">
             <aspectratio scalediffuse="false">scale</aspectratio>
@@ -1378,7 +1316,6 @@
         <param name="right" value="$PARAM[right]" default="1"/>
         <param name="top" value="$PARAM[top]" default="1"/>
         <param name="icon_center" default="32"/>
-        <param name="indicatorbackground" value="$PARAM[indicatorbackground]" default="false"/>
         <definition>
         <control type="group">
             <visible>!Skin.HasSetting(furniture.markers.alternative)</visible>
@@ -1702,6 +1639,47 @@
         <scrollspeed>40</scrollspeed>
     </include>
 
+    <include name="Def_SelectBox">  
+        <param name="id" default="3" />
+        <param name="top" default="3" />
+        <param name="left" default="3" />
+        <param name="right" default="3" />
+        <param name="bottom" default="3" />
+        <param name="gradient_texture" default="common/gradient-selectbox.png" />
+        <definition>
+            <control type="group">
+                <control type="image">
+                    <left>$PARAM[left]</left>
+                    <top>$PARAM[top]</top>
+                    <right>$PARAM[right]</right>
+                    <bottom>$PARAM[bottom]</bottom>
+                    <texture colordiffuse="$VAR[ColorHighlight]" border="20">common/selectbox.png</texture>
+                    <visible>Control.HasFocus($PARAM[id])</visible>
+                    <include>Animation.SelectBoxHome</include>
+                </control>
+                <control type="image">
+                    <left>$PARAM[left]</left>
+                    <top>$PARAM[top]</top>
+                    <right>$PARAM[right]</right>
+                    <bottom>$PARAM[bottom]</bottom>
+                    <texture colordiffuse="$VAR[ColorGradient]" border="20">$PARAM[gradient_texture]</texture>
+                    <visible>Control.HasFocus($PARAM[id])</visible>
+                    <visible>!Skin.HasSetting(EnableMonochromeHighlight)</visible>
+                    <include>Animation.SelectBoxHome</include>
+                </control>            
+            </control>
+        </definition>
+    </include>
+ 
+    <include name="Def_Shadow24">
+        <left>-24</left>
+        <right>-24</right>
+        <top>-24</top>
+        <bottom>-24</bottom>
+        <bordersize>24</bordersize>
+        <bordertexture border="32">common/shadow-24.png</bordertexture>
+    </include>
+  
     <include name="Defs_CustomOverlay_Label">
         <width>780</width>
         <height>21</height>

@@ -55,10 +55,10 @@
 	<!-- Presets (lookup tables) -->
 	<presets>
 		<preset name="widgetLayout">
-			<values condition="widgetAspect=Square OR widgetPath IN Submenu,Settings,Systeminfo" top="238" width="254" height="257" include="include.widget.square"/>
-			<values condition="widgetAspect=Landscape" top="238" width="445" height="257" include="include.widget.landscape"/>
-			<values condition="widgetAspect=Thumbnail" top="238" width="445" height="257" include="include.widget.thumb"/>
-			<values top="238" width="178" height="257" include="include.widget.poster"/>
+			<values condition="widgetAspect=Square OR widgetPath IN Submenu,Settings,Systeminfo" width="254" height="257" include="Layout_Square"/>
+			<values condition="widgetAspect=Landscape" width="445" height="257" include="Layout_Landscape"/>
+			<values condition="widgetAspect=Thumbnail" width="445" height="257" include="Layout_Thumbnail"/>
+			<values width="178" height="257" include="Layout_Poster"/>
 		</preset>
 	</presets>
     
@@ -151,16 +151,15 @@
                 </include>
                 <itemlayout width="$PROPERTY[width]" height="$PROPERTY[height]">
                     <include content="$PROPERTY[include]">
-                        <param name="height" value="$PROPERTY[height]"/>
-                        <param name="top" value="$PROPERTY[top]"/>
+                        <param name="id" value="301"/>
+                        <param name="item_h" value="$PROPERTY[height]"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="$PROPERTY[width]" height="$PROPERTY[height]">
                     <include content="$PROPERTY[include]">
                         <param name="id" value="301"/>
-                        <param name="height" value="$PROPERTY[height]"/>
-                        <param name="top" value="$PROPERTY[top]"/>
+                        <param name="item_h" value="$PROPERTY[height]"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                         <param name="selected" value="true" />
                     </include>
@@ -248,9 +247,11 @@
         <property name="widgetListType" from="widgetListType" condition="widgetListType" />
         <property name="widgetListType">fixedlist</property>
 
-		<property name="widgetAspect" condition="widgetPath IN Submenu,Settings,Systeminfo">Square</property>
-		<property name="widgetAspect" from="widgetAspect" condition="widgetAspect" />		
-		<property name="widgetAspect">Poster</property>		
+		<property name="widgetStyle" condition="widgetPath IN Submenu,Settings,Systeminfo">List_Square_Row</property>
+		<property name="widgetStyle" condition="widgetAspect=Square">List_Square_Row</property>		
+        <property name="widgetStyle" condition="widgetAspect=Thumbnail">List_Thumbnail_Row</property>     
+        <property name="widgetStyle" condition="widgetAspect=Landscape">List_Landscape_Row</property>     
+		<property name="widgetStyle">List_Poster_Row</property>		
 		
         <property name="autoLimit" condition="widgetAspect=Square">5</property>
         <property name="autoLimit" condition="widgetAspect=Thumbnail">3</property>
@@ -261,7 +262,11 @@
         <property name="isAutoLimit">false</property>
 
         <controls>
-            <control type="$PROPERTY[widgetListType]" id="301">
+            <include content="$SKINSHORTCUTS[widgetStyle]">
+                <param name="id" value="301" />
+                <param name="control" value="$PROPERTY[widgetListType]" />
+                <param name="movement" value="$MATH[autoLimit - 1]" />
+                <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                 <skinshortcuts>visibility</skinshortcuts>
                 <visible>!String.Contains(Container(300).ListItem.Property(widget),weather)</visible>
                 <animation effect="fade" start="100" end="66" time="400" condition="!Control.HasFocus(301) + !Skin.HasSetting(widgets.fade)">Conditional</animation>
@@ -277,22 +282,12 @@
                 <onleft>300</onleft>
                 <onup>300</onup>
                 <ondown>300</ondown>
-                <focusposition>0</focusposition>
-                <preloaditems>2</preloaditems>
-                <orientation>horizontal</orientation>
                 <pagecontrol>60</pagecontrol>
-                <movement>$MATH[autoLimit - 1]</movement>
                 <include>ScrolltimeWidgetsList</include>
                 <include content="Widget_AutoScroll" condition="$PROPERTY[autoscroll]">
                     <param name="time" value="Skin.String(AutoScrollTime)" />
                     <param name="condition" value="!Control.HasFocus(301) + !System.ScreenSaverActive + System.IdleTime(1)" />
                 </include>
-				<include content="Widget_Layout_Normal">
-					<param name="shortcutsid" value="301" />
-					<param name="Thumbnail" value="$IF[widgetAspect=Thumbnail THEN true ELSE false]" />
-					<param name="Landscape" value="$IF[widgetAspect=Landscape THEN true ELSE false]" />
-					<param name="Square" value="$IF[widgetAspect=Square THEN true ELSE false]" />
-				</include>
                 <include content="Widget_ContentDynamic" condition="$PROPERTY[isDynamicContent]">
                    <param name="target" value="$PROPERTY[target]" />
                    <param name="limit" value="$PROPERTY[limit]" />
@@ -312,7 +307,7 @@
                     <param name="onclick" value="ActivateWindow($PROPERTY[target],$PROPERTY[content],return)" />
                     <param name="visible" value="[Integer.IsEqual(Container(301).NumItems,$PROPERTY[limitNumber]) | Integer.IsEqual(Container(301).NumItems,$MATH[limitNumber + 1])] + !Container(301).IsUpdating" />
                 </include>
-            </control>
+            </include>
         </controls>
     </template>
 
@@ -405,14 +400,23 @@
         <property name="isFullscreenWidget" condition="widgetFullscreen">true</property>
         <property name="isFullscreenWidget">false</property>
 
-        <property name="widgetInclude" condition="widgetTarget IN tvguide,radioguide">Widget_Layout_PVRGuide</property>
-        <property name="widgetInclude" condition="widgetPath IN Settings,Systeminfo">Widget_Layout_System</property>
-        <property name="widgetInclude" condition="widgetPath IN WeatherDaily,WeatherHourly">Widget_Layout_Weather</property>
-        <property name="widgetInclude">Widget_Layout_Normal</property>
+        <property name="widgetStyle" condition="widgetTarget IN tvguide,radioguide">List_PVRGuide</property>
+        <property name="widgetStyle" condition="widgetPath IN Settings,Systeminfo">List_SystemInfo_Row</property>
+        <property name="widgetStyle" condition="widgetPath IN WeatherDaily,WeatherHourly AND widgetStyle=Square">List_Weather_Square_Row</property>
+        <property name="widgetStyle" condition="widgetPath IN WeatherDaily,WeatherHourly AND widgetStyle=Landscape">List_Weather_Landscape_Row</property>
+        <property name="widgetStyle" condition="widgetPath IN WeatherDaily,WeatherHourly">List_Weather_Poster_Row</property>
+        <property name="widgetStyle" condition="widgetStyle=Square">List_Square_Row</property>
+        <property name="widgetStyle" condition="widgetStyle=Banner">List_Banner_Row</property>
+        <property name="widgetStyle" condition="widgetStyle=Thumbnail">List_Thumbnail_Row</property>
+        <property name="widgetStyle" condition="widgetStyle=Landscape">List_Landscape_Row</property>
+        <property name="widgetStyle" condition="widgetStyle=LandscapeSmall">List_LandscapeSmall_Row</property>
+        <property name="widgetStyle" condition="widgetStyle=LandscapeSmallPoster">List_LandscapeSmallPoster_Row</property>
+        <property name="widgetStyle">List_Poster_Row</property>
 
-        <property name="fullscreenInfoInclude" condition="widgetPath IN Settings,Systeminfo">HomeWidgetsSysteminfo</property>
-        <property name="fullscreenInfoInclude" condition="widgetPath IN WeatherDaily,WeatherHourly">HomeWidgetsWeatherInfo</property>
-        <property name="fullscreenInfoInclude">HomeWidgetsFullscreenInfo</property>
+        <property name="fullscreenInfoInclude" condition="widgetPath=Settings">Widget_Settings_Info</property>
+        <property name="fullscreenInfoInclude" condition="widgetPath=Systeminfo">Widget_System_Info</property>
+        <property name="fullscreenInfoInclude" condition="widgetPath IN WeatherDaily,WeatherHourly">Widget_Weather_Info</property>
+        <property name="fullscreenInfoInclude">Widget_Fullscreen_Info</property>
 
         <property name="widgetListType" from="widgetListType" condition="widgetListType"/>
         <property name="widgetListType">fixedlist</property>
@@ -428,39 +432,24 @@
 	    <property name="orientation">horizontal</property>
 	
 		<controls>
-			<control type="group" id="$MATH[$PARENT[index] * 10000 + 7500 + $PROPERTY[id]]">
-				<visible>String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$PARENT[submenuVisibility])</visible>
-				<visible>Integer.IsGreater(Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).NumItems,0) | Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).IsUpdating</visible>
-				<control type="grouplist">
-					<include content="Widget_Title_Label">
-						<param name="focusid" value="$MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]" />
-						<param name="label" value="$PROPERTY[label]" />
-						<param name="showinfo" value="!$PROPERTY[isFullscreenWidget] + !Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
-					</include>
-				</control>
-			</control>
-			<control type="$PROPERTY[widgetListType]" id="$MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]">
-				<visible>String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$PARENT[submenuVisibility])</visible>
-				<visible>Integer.IsGreater(Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).NumItems,0) | Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).IsUpdating | $PROPERTY[isSubmenu]</visible>
-				<include content="DefMultiWidgetContainer">
-					<param name="id" value="$MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]" />
-					<param name="baseid" value="$MATH[$PARENT[index] * 100 + 31]" />
-					<param name="height" value="$PROPERTY[layoutHeight]" />
-					<param name="height2" value="$PROPERTY[layoutHeight2]" />
-					<param name="orientation" value="$PROPERTY[orientation]" />
-					<param name="movement" value="$PROPERTY[movement]" />
-					<param name="autoscroll" value="$PROPERTY[autoscroll]" />
-				</include>
-				<!-- ItemLayout -->
-				<include content="$PROPERTY[widgetInclude]">
-					<param name="shortcutsid" value="$MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]" />
-					<param name="Banner" value="$IF[widgetStyle=Banner THEN true ELSE false]" />
-					<param name="Thumbnail" value="$IF[widgetStyle=Thumbnail THEN true ELSE false]" />
-					<param name="Landscape" value="$IF[widgetStyle=Landscape THEN true ELSE false]" />
-					<param name="LandscapeSmall" value="$IF[widgetStyle=LandscapeSmall THEN true ELSE false]" />
-					<param name="LandscapePosterSmall" value="$IF[widgetStyle=LandscapePosterSmall THEN true ELSE false]" />
-					<param name="Square" value="$IF[widgetStyle=Square | isSubmenu THEN true ELSE false]" />
-				</include>
+            <include content="Widget_Layout_MultiWidgets">
+                <param name="id" value="$MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]"/>
+                <param name="visible" value="String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$PARENT[submenuVisibility]) + [Integer.IsGreater(Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).NumItems,0) | Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).IsUpdating | $PROPERTY[isSubmenu]]"/>
+                <param name="control" value="$PROPERTY[widgetListType]"/>
+                <param name="include" value="$PROPERTY[widgetStyle]"/>
+                <param name="baseid" value="$MATH[$PARENT[index] * 100 + 31]"/>
+                <param name="height" value="$PROPERTY[layoutHeight]"/>
+                <param name="height2" value="$PROPERTY[layoutHeight2]"/>
+                <param name="autoscroll" value="$PROPERTY[autoscroll]"/>
+                <param name="label" value="$PROPERTY[label]"/>
+                <param name="labelid" value="$MATH[$PARENT[index] * 10000 + 7500 + $PROPERTY[id]]" />
+                <param name="labelinfo" value="!$PROPERTY[isFullscreenWidget] + !Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
+                <param name="groupid" value="$MATH[$PARENT[index] * 10000 + 5600 + $PROPERTY[id]]"/>
+                <param name="isfullscreenlayout" value="!$PROPERTY[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
+                <param name="infoinclude" value="$PROPERTY[fullscreenInfoInclude]" />
+                <param name="infoid" value="$MATH[$PARENT[index] * 10000 + 4400 + $PROPERTY[id]]" />                   
+                <param name="submenu" value="$PROPERTY[isSubmenu]" />                   
+                <param name="clearart" value="$PROPERTY[isDynamicContent] + !Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)" />                   
 				<include content="Widget_ContentDynamic" condition="$PROPERTY[isDynamicContent]">
 					<param name="target" value="$PROPERTY[target]" />
 					<param name="limit" value="$PROPERTY[limit]" />
@@ -480,27 +469,7 @@
                     <param name="onclick" value="ActivateWindow($PROPERTY[target],$PROPERTY[content],return)" />
                     <param name="visible" value="[Integer.IsEqual(Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).NumItems,$PROPERTY[limitNumber]) | Integer.IsEqual(Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).NumItems,$MATH[limitNumber + 1])] + !Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).IsUpdating" />"
                 </include>
-			</control>
-			<!-- InfoSub -->
-			<control type="group" id="$MATH[$PARENT[index] * 10000 + 5600 + $PROPERTY[id]]">
-				<visible>String.IsEqual(Container(300).ListItem.Property(submenuVisibility),$PARENT[submenuVisibility])</visible>
-				<visible>$PROPERTY[isFullscreenWidget] | Skin.HasSetting(homemenu.netflix) | String.IsEmpty(Container(300).ListItem.Property(submenuPath.2))</visible>
-				<visible>[Integer.IsGreater(Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).NumItems,0) | Container($MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]).IsUpdating]</visible>
-				<control type="grouplist">
-					<include content="$PROPERTY[fullscreenInfoInclude]" condition="!$PROPERTY[isSubmenu]">
-						<param name="id" value="$MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]" />
-						<param name="issettingslayout" value="$PROPERTY[isSettings]" />
-						<param name="isfullscreenlayout" value="!$PROPERTY[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
-						<param name="infoid" value="$MATH[$PARENT[index] * 10000 + 4400 + $PROPERTY[id]]" />
-					</include>
-				</control>
-				<control type="grouplist">
-					<include content="HomeClearArt" condition="$PROPERTY[isDynamicContent] + !Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)">
-						<param name="id" value="$MATH[$PARENT[index] * 10000 + 3100 + $PROPERTY[id]]" />
-						<param name="isfullscreenlayout" value="!$PROPERTY[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
-					</include>
-				</control>
-			</control>
+			</include>
 		</controls>
 		<variableGroup content="widgetItemVars" />
 	</template>
@@ -559,30 +528,16 @@
                 
                 <include>Widget_Navigation_Actions</include>
                 
-                <control type="group" id="997500">
-                    <visible>[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background))</visible>
-                    <visible>Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating</visible>
-                    <control type="grouplist">
-                        <include content="Widget_Title_Label">
-                            <param name="focusid" value="993100"/>
-                            <param name="label" value="$LOCALIZE[31105]"/>
-                        </include>
-                    </control>
-                </control>
-                <control type="fixedlist" id="993100">
-                    <visible>[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background))</visible>
-                    <visible>Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating</visible>
-                    <include content="DefMultiWidgetContainer">
-                        <param name="id" value="993100"/>
-                        <param name="baseid" value="9931"/>
-                        <param name="height" value="325"/>
-                        <param name="height2" value="365"/>
-                        <param name="movement" value="7"/>
-                    </include>
-                    <!-- ItemLayout -->
-                    <include content="Widget_Layout_Normal">
-                        <param name="shortcutsid" value="993100"/>
-                    </include>
+                <include content="Widget_Layout_MultiWidgets">
+                    <param name="id" value="993100"/>
+                    <param name="visible" value="[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background)) + [Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating]"/>
+                    <param name="baseid" value="9931"/>
+                    <param name="label" value="$LOCALIZE[31105]"/>
+                    <param name="labelid" value="997500" />
+                    <param name="groupid" value="995600"/>
+                    <param name="isfullscreenlayout" value="!Skin.HasSetting(homemenu.netflix)" />
+                    <param name="infoid" value="994400" />                   
+                    <param name="clearart" value="!Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)" />                   
                     <include content="Widget_ContentDynamic">
                        <param name="target" value="$PROPERTY[target]" />
                        <param name="content" value="$PROPERTY[content]" />
@@ -595,25 +550,7 @@
                         <param name="onclick" value="ActivateWindow($PROPERTY[target],$PROPERTY[content],return)" />
                         <param name="visible" value="[Integer.IsEqual(Container(993100).NumItems,$PROPERTY[limit]) | Integer.IsEqual(Container(993100).NumItems,$MATH[limit + 1])]  + !Container(993100).IsUpdating" />
                     </include>
-                </control>
-                <!-- InfoSub -->
-                <control type="group" id="995600">
-                    <visible>[String.IsEmpty(Skin.String(home.slideshowpath)) | String.IsEqual(Skin.String(home.slideshowpath),none)] + String.IsEmpty(Container(300).ListItem.Property(Background))</visible>
-                    <visible>Integer.IsGreater(Container(993100).NumItems,0) | Container(993100).IsUpdating</visible>
-                    <control type="grouplist">
-                        <include content="HomeWidgetsFullscreenInfo">
-                            <param name="id" value="993100"/>
-                            <param name="isfullscreenlayout" value="!Skin.HasSetting(homemenu.netflix)" />
-                            <param name="infoid" value="994400" />
-                        </include>
-                    </control>
-                    <control type="grouplist">
-                        <include content="HomeClearArt" condition="!Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.multiwidgets.hideclearart)">
-                            <param name="id" value="993100"/>
-                            <param name="isfullscreenlayout" value="true" />
-                        </include>
-                    </control>
-                </control>
+                </include>
            </control>        
 
             <control type="group">

@@ -7,7 +7,22 @@
         <control type="group">
             <include>Animation.Common</include>
             <visible>Control.IsVisible(503)</visible>
-            <control type="fixedlist" id="503">
+	        <include content="List_Core">
+	            <param name="id" value="503" />
+	            <param name="control" value="fixedlist" />
+	            <param name="icon" value="$VAR[PosterImage]" />
+	            <param name="focusposition" value="1" />
+	            <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
+	            <param name="item_h" value="448" />
+                <param name="item_w" value="448" />
+	            <param name="itemlayout_include" value="View_503_Itemlayout" />
+	            <param name="itemlayout_w" value="270" />
+                <param name="offset_x" value="-8" />
+                <param name="offset_y" value="-8" />
+	            <param name="focused_itemlayout_include" value="View_503_Focusedlayout" />
+	            <param name="focused_itemlayout_w" value="300" />
+                <param name="focused_item_w" value="448" />
+	            <param name="focusedlayout_custom" value="true" />
                 <visible>$EXP[Exp_View_503]</visible>
                 <posy>239</posy>
                 <posx>-190</posx>
@@ -16,65 +31,10 @@
                 <ondown>1636</ondown>
                 <onleft>503</onleft>
                 <onright>503</onright>
-                <focusposition>1</focusposition>
-                <preloaditems>0</preloaditems>
                 <pagecontrol>1636</pagecontrol>
-                <orientation>horizontal</orientation>
                 <viewtype label="538">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout width="270">
-                    <control type="group">
-                        <animation effect="Conditional" condition="true">
-                            <effect type="zoom" end="60" time="0" center="213,452"/>
-                        </animation>
-                        <control type="image">
-                            <centertop>PosterW</centertop>
-                            <width>PosterW</width>
-                            <height>48</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture>diffuse/shadowspot.png</texture>
-                        </control>
-                        <control type="group">
-                            <height>448</height>
-                            <left>-8</left>
-                            <top>-8</top>
-                            <width>448</width>
-                            <include content="include.widget.poster">
-                                <param name="id" value="503"/>
-                                <param name="height" value="448"/>
-                                <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                                <param name="top" value="430"/>
-                            </include>
-                        </control>
-                    </control>
-                </itemlayout>
-                <focusedlayout width="300">
-                    <control type="group">
-                        <posy>120</posy>
-                        <animation condition="Container(503).OnNext | Container(503).OnPrevious" effect="zoom" start="60" end="100" delay="0" time="350" tween="sine" easing="out" center="213,276">Focus</animation>
-                        <animation condition="Container(503).OnNext | Container(503).OnPrevious" effect="zoom" start="100" end="60" delay="0" time="250" tween="sine" easing="out" center="213,276">UnFocus</animation>
-                        <control type="image">
-                            <centertop>PosterW</centertop>
-                            <width>PosterW</width>
-                            <height>48</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture>diffuse/shadowspot.png</texture>
-                        </control>
-                        <control type="group">
-                            <height>448</height>
-                            <left>-8</left>
-                            <top>-8</top>
-                            <width>448</width>
-                            <include content="include.widget.poster">
-                                <param name="id" value="503"/>
-                                <param name="height" value="448"/>
-                                <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                                <param name="top" value="430"/>
-                            </include>
-                        </control>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar_Horizontal">
                 <param name="id" value="1636" />
                 <param name="bottom" value="266"/>
@@ -120,5 +80,47 @@
                 </control>
             </control>
         </control>
+    </include>
+
+    <include name="View_503_Itemlayout">
+	    <control type="group">
+	        <animation effect="Conditional" condition="true">
+	            <effect type="zoom" end="60" time="0" center="213,452"/>
+	        </animation>
+	        <control type="image">
+	            <centertop>PosterW</centertop>
+	            <width>PosterW</width>
+	            <height>48</height>
+	            <aspectratio>stretch</aspectratio>
+	            <texture>diffuse/shadowspot.png</texture>
+	        </control>
+            <include content="Layout_Poster">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="item_h" value="$PARAM[item_h]"/>
+                <param name="item_w" value="$PARAM[item_w]"/>
+                <param name="reflections" value="$PARAM[reflections]"/>
+            </include>
+	    </control>
+    </include>
+
+    <include name="View_503_Focusedlayout">
+	    <control type="group">
+	        <posy>120</posy>
+	        <animation condition="Container(503).OnNext | Container(503).OnPrevious" effect="zoom" start="60" end="100" delay="0" time="350" tween="sine" easing="out" center="213,276">Focus</animation>
+	        <animation condition="Container(503).OnNext | Container(503).OnPrevious" effect="zoom" start="100" end="60" delay="0" time="250" tween="sine" easing="out" center="213,276">UnFocus</animation>
+	        <control type="image">
+	            <centertop>PosterW</centertop>
+	            <width>PosterW</width>
+	            <height>48</height>
+	            <aspectratio>stretch</aspectratio>
+	            <texture>diffuse/shadowspot.png</texture>
+	        </control>
+            <include content="Layout_Poster">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="item_h" value="$PARAM[item_h]"/>
+                <param name="item_w" value="$PARAM[item_w]"/>
+                <param name="reflections" value="$PARAM[reflections]"/>
+            </include>
+	    </control>
     </include>
 </includes>

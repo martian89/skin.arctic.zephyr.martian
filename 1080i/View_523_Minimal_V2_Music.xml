@@ -3,45 +3,22 @@
 <includes>
 
     <include name="523Content">
-       <visible>$EXP[Exp_View_523]</visible>
-        <top>546</top>
-        <left>0</left>
-        <right>0</right>
-        <height>365</height>
-        <onup condition="!Skin.HasSetting(global.kioskmode)">9000</onup>
-        <ondown>1644</ondown>
-        <orientation>horizontal</orientation>
-        <preloaditems>2</preloaditems>
-        <pagecontrol>1644</pagecontrol>
-        <focusposition>0</focusposition>
-        <movement>4</movement>
-        <viewtype label="$LOCALIZE[31072]">list</viewtype>
-        <include>ScrolltimeViewsList</include>
-        <itemlayout height="325" width="325">
-            <control type="group">
-                <width>325</width>
-                <left>70</left>
-	            <include content="include.widget.square">
-	                <param name="id" value="523"/>
-	                <param name="distance" value="10"/>
-	                <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-	                <param name="aspectratio" value="scale"/>
-	            </include>
-            </control>
-        </itemlayout>
-        <focusedlayout height="325" width="325">
-            <control type="group">
-                <width>325</width>
-                <left>70</left>
-	            <include content="include.widget.square">
-	                <param name="id" value="523"/>
-	                <param name="distance" value="10"/>
-	                <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-	                <param name="aspectratio" value="scale"/>
-                    <param name="selected" value="true" />
-	            </include>
-            </control>
-        </focusedlayout>
+        <include content="List_Square_Row">
+            <param name="id" value="523" />
+            <param name="offset_x" value="70" />
+            <param name="control" value="$PARAM[control]" />
+            <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
+	        <visible>$EXP[Exp_View_523]</visible>
+	        <top>546</top>
+	        <left>0</left>
+	        <right>0</right>
+	        <height>365</height>
+	        <onup condition="!Skin.HasSetting(global.kioskmode)">9000</onup>
+	        <ondown>1644</ondown>
+	        <pagecontrol>1644</pagecontrol>
+	        <viewtype label="$LOCALIZE[31072]">list</viewtype>
+	        <include>ScrolltimeViewsList</include>
+	   </include>        
     </include>
 
     <include name="View_523_Minimal_V2_Music">
@@ -58,10 +35,11 @@
                 <include>HiddenListControl</include>
                 <content>$INFO[Container(523).ListItem.DBID,musicdb://artists/,/]</content>
             </control>
-            <include content="DefListControl">
-                <param name="id" value="523" />
-                <param name="nowrap" value="Skin.HasSetting(view.netflix.nowrap)" />
-                <include>523Content</include>
+            <include content="523Content" condition="Skin.HasSetting(view.netflix.nowrap)">
+                <param name="control" value="fixedlist" />
+            </include>
+            <include content="523Content" condition="!Skin.HasSetting(view.netflix.nowrap)">
+                <param name="control" value="wraplist" />
             </include>
         </control>
     </include>

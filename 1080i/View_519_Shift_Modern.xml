@@ -15,7 +15,9 @@
                 <font>MediumBold</font>
                 <label fallback="19055">$INFO[ListItem.Label]</label>
             </control>
-            <control type="list" id="519">
+	        <include content="List_Poster_Row">
+	            <param name="id" value="519" />
+	            <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                 <visible>$EXP[Exp_View_519]</visible>
                 <top>180</top>
                 <left>70</left>
@@ -23,31 +25,10 @@
                 <height>395</height>
                 <onup condition="!Skin.HasSetting(global.kioskmode)">9000</onup>
                 <ondown>1734</ondown>
-                <orientation>horizontal</orientation>
-                <preloaditems>2</preloaditems>
                 <pagecontrol>1734</pagecontrol>
                 <viewtype label="31369">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout height="395" width="222">
-                    <control type="group">
-                        <height>325</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="55"/>
-                            <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                        </include>
-                    </control>
-                </itemlayout>
-                <focusedlayout height="395" width="222">
-                    <control type="group">
-                        <height>325</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="519"/>
-                            <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                            <param name="selected" value="true" />
-                        </include>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar_Horizontal">
                 <param name="id" value="1734" />
                 <param name="bottom" value="560"/>
