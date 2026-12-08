@@ -200,6 +200,34 @@
         </definition>
     </include>
 
+    <include name="Layout_Thumbnail">
+        <param name="item_h" default="325"/>
+        <param name="selected" default="false"/>
+        <param name="icon" default="$VAR[ThumbImage]"/>
+        <param name="indicators" default="true" />
+        <param name="diffuse" default="diffuse/widgetfanart.png" />
+        <definition>
+            <control type="group">
+                <width>$PARAM[item_w]</width>
+                <height>$PARAM[item_h]</height>
+                <include>Layout_Image_Shadow</include>
+                <include>Layout_Image_Backing</include>
+                <include content="Layout_Image">
+                    <param name="image" value="$PARAM[icon]" />
+                    <param name="diffuse" value="$PARAM[diffuse]" />
+                </include>        
+                <include condition="$PARAM[indicators] + !Skin.HasSetting(hide.markers)">IndicatorPoster</include> 
+                <include content="Layout_Image_Reflection" condition="$PARAM[reflections]">
+                    <param name="image" value="$PARAM[icon]" />
+                    <param name="item_h" value="$PARAM[item_h]" />
+                </include>
+                <include content="Def_SelectBox" condition="$PARAM[selected]">
+                    <param name="id" value="$PARAM[id]"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+
     <include name="Layout_Landscape">
         <param name="item_h" default="325"/>
         <param name="selected" default="false"/>
