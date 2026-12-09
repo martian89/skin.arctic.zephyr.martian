@@ -136,6 +136,7 @@
             <width>300</width>
             <itemgap>DialogButtonsItemgap</itemgap>
             <orientation>vertical</orientation>
+            <usecontrolcoords>true</usecontrolcoords>
             <onleft>$PARAM[onleft]</onleft>
             <onright>$PARAM[onright]</onright>
         </definition>        
@@ -282,6 +283,7 @@
 		<param name="border_offset_y" default="11" />
 		<param name="colordiffuse" default="Black70" />
 		<param name="selected" default="true" />
+		<param name="icon" default="$INFO[ListItem.Icon]" />
 		<param name="default_icon" default="false" />
 		<definition>
 		    <control type="image">
@@ -355,6 +357,7 @@
     </include>
     
 	<include name="Dialog_List_Layout_Labels">
+        <param name="offset_x" default="168"/>
         <param name="item_h" default="135"/>
         <param name="indicators" />      
         <param name="textcolor" />
@@ -364,7 +367,7 @@
 		<definition>
 	        <control type="label">
 	            <posy>-18</posy>
-	            <left>168</left>
+	            <left>$PARAM[offset_x]</left>
 	            <include content="def_right" condition="$PARAM[indicators]">
 	                <param name="right" value="84" />
 	            </include>
@@ -378,7 +381,7 @@
 	        </control>
 	        <control type="label">
 	            <posy>18</posy>
-	            <left>168</left>
+	            <left>$PARAM[offset_x]</left>
 	            <include content="def_right" condition="$PARAM[indicators]">
 	                <param name="right" value="84" />
 	            </include>
@@ -654,7 +657,7 @@
 	        </control>
         </definition>
     </include>
-        
+
     <include name="Dialog_Settings_ButtonGradient">
         <radioposx>665</radioposx>
         <left>0</left>

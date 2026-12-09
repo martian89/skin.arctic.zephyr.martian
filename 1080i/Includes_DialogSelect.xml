@@ -49,26 +49,26 @@
 
         <control type="group">
             <include content="Dialog_Standard_Background">
-	            <param name="width" value="1600" />
-	            <param name="height" value="820" />
+                <param name="width" value="1600" />
+                <param name="height" value="810" />
             </include>
             <include content="Dialog_Standard_Header">
-	            <param name="id" value="10820"/>
-	            <param name="label" value="35260" />
+                <param name="id" value="10820"/>
+                <param name="label" value="35260" />
             </include>
             <control type="group" id="100">
                 <top>DialogTop</top>
                 <left>DialogPad</left>
                 <include content="Dialog_Standard_List">
                     <param name="control" value="panel"/>
-	                <param name="itemlayout_include" value="Dialog_GameSaves_Layout" />
-	                <param name="itemlayout_h" value="325"/>
-	                <param name="itemlayout_w" value="400"/>
+                    <param name="itemlayout_include" value="Dialog_GameSaves_Layout" />
+                    <param name="itemlayout_h" value="325"/>
+                    <param name="itemlayout_w" value="400"/>
                     <param name="top" value="-10"/>
                     <param name="left" value="-10"/>
-	                <param name="width" value="1200"/>
-	                <param name="height" value="650"/>
-	                <param name="onleft" value="101" />
+                    <param name="width" value="1200"/>
+                    <param name="height" value="650"/>
+                    <param name="onleft" value="101" />
                 </include>                    
             </control>            
             <include content="Dialog_Scrollbar">
@@ -81,43 +81,48 @@
                 <include content="Dialog_Standard_Right_Grouplist">
                     <param name="onright" value="100" />
                 </include>
-		        <control type="button" id="10825">
-		            <include>Dialog_Standard_Button</include>
-		            <label>$LOCALIZE[35261]</label>
-		        </control>
-		        <control type="button" id="10826">
-		            <include>Dialog_Standard_Button</include>
-		            <label>$LOCALIZE[222]</label>
-		        </control>
+                <control type="button" id="10825">
+                    <include>Dialog_Standard_Button</include>
+                    <label>$LOCALIZE[35261]</label>
+                </control>
+                <control type="button" id="10826">
+                    <include>Dialog_Standard_Button</include>
+                    <label>$LOCALIZE[222]</label>
+                </control>
             </control>                
             <include>Dialog_Standard_ItemCount</include>
-            <control type="grouplist">
-                <bottom>0</bottom>
+            <control type="label" id="10822">
+                <include>Dialog_Standard_FooterLabel</include>
+                <include>Animation.FadeIn</include>
+                <include>Animation.FadeOut</include>
+                <visible>Control.HasFocus(3)</visible>
                 <left>DialogPad</left>
-                <right>140</right>
+                <right>170</right>
+            </control>
+            <control type="grouplist">
+                <top>425</top>
+                <right>DialogPad</right>
+                <width>300</width>
                 <itemgap>10</itemgap>
-                <orientation>horizontal</orientation>
-                <usecontrolcoords>true</usecontrolcoords>
-                <control type="label">
-                    <description>Label for Saved with: text</description>
-                    <include>Dialog_Standard_FooterLabel</include>
-                    <width>auto</width>
-                    <label>31257</label>
+                <control type="grouplist">
+                    <itemgap>0</itemgap>
+                    <height>70</height>
+                    <control type="label" id="10823">
+                        <description>Emulator name</description>
+                        <height>34</height>
+                        <align>center</align>
+                        <font>TinyBold</font>
+                        <textcolor>Black70</textcolor>
+                    </control>
                 </control>
-                <control type="label" id="10823">
-                    <description>Emulator name</description>
-                    <include>Dialog_Standard_FooterLabel</include>
-                    <width>auto</width>
+                <control type="image" id="10824">
+                    <description>Emulator icon</description>
+                    <right>DialogPad</right>
+                    <height>220</height>
+                    <width>300</width>
+                    <aspectratio>keep</aspectratio>
                 </control>
-            </control>    
-			<control type="image" id="10824">
-				<description>Emulator icon</description>
-				<top>435</top>
-				<right>DialogPad</right>
-				<height>300</height>
-				<width>300</width>
-				<aspectratio>keep</aspectratio>
-			</control>
+            </control>
         </control>
     </include>
 
