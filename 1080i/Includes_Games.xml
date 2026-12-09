@@ -194,7 +194,7 @@
                 <param name="id" value="2"/>
             </include>
             <include content="Dialog_Standard_List">
-                <param name="itemlayout_include" value="Dialog_GamePorts_Layout" />
+                <param name="itemlayout_include" value="GamePorts_List_Layout" />
                 <param name="itemlayout_h" value="138"/>
                 <param name="itemlayout_w" value="1069"/>
                 <param name="item_h" value="135"/>
@@ -222,6 +222,52 @@
             <include>Dialog_Standard_ItemCount</include>
 		</control>
 	</include>	
+
+    <include name="GamePorts_List_Layout">
+        <param name="textcolor" />
+        <param name="selected" />
+        <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
+            <control type="label">
+                <posx>30</posx>
+                <width>416</width>
+                <height>135</height>
+                <font>SmallBold</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <right>170</right>
+                <width>416</width>
+                <height>135</height>
+                <font>Small</font>
+                <align>right</align>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+            <control type="gamecontroller">
+                <top>12</top>
+                <right>30</right>
+                <width>111</width>
+                <height>111</height>
+                <texture fallback="DefaultAddonNone.png">$INFO[ListItem.Icon]</texture>
+                <portaddress>$INFO[ListItem.FilenameAndPath]</portaddress>
+            </control>
+            <control type="image">
+                <top>11</top>
+                <right>29</right>
+                <width>113</width>
+                <height>113</height>
+                <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+                <visible>Skin.HasSetting(global.showborders) + Skin.HasSetting(global.hidecirles)</visible>
+            </control>
+        </definition>
+    </include>
 
 	<include name="GameDialogAgents">
 
