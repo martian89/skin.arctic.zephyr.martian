@@ -65,7 +65,7 @@
             <visible allowhiddenfocus="true">ControlGroup(9000).HasFocus()</visible>
             <top>184</top>
             <centerleft>50%</centerleft>
-            <height>690</height>
+            <height>760</height>
             <width>700</width>
             <include>Animation.ZoomIn</include>
             <include>Animation.FadeOut</include>
@@ -74,7 +74,7 @@
                 <top>0</top>
                 <left>0</left>
                 <right>0</right>
-                <bottom>140</bottom>
+                <bottom>210</bottom>
                 <texture border="16" colordiffuse="White100">common/rounded-shadow8.png</texture>
                 <visible>Integer.IsEqual(Container(9000).NumItems,6)</visible>
             </control>
@@ -83,7 +83,7 @@
                 <top>0</top>
                 <left>0</left>
                 <right>0</right>
-                <bottom>70</bottom>
+                <bottom>140</bottom>
                 <texture border="16" colordiffuse="White100">common/rounded-shadow8.png</texture>
                 <visible>Integer.IsEqual(Container(9000).NumItems,7)</visible>
             </control>
@@ -92,9 +92,27 @@
                 <top>0</top>
                 <left>0</left>
                 <right>0</right>
+                <bottom>70</bottom>
+                <texture border="16" colordiffuse="White100">common/rounded-shadow8.png</texture>
+                <visible>Integer.IsEqual(Container(9000).NumItems,8)</visible>
+            </control>
+            <control type="image">
+                <description>background image</description>
+                <top>0</top>
+                <left>0</left>
+                <right>0</right>
                 <bottom>0</bottom>
                 <texture border="16" colordiffuse="White100">common/rounded-shadow8.png</texture>
-                <visible>Integer.IsGreater(Container(9000).NumItems,7)</visible>
+                <visible>Integer.IsEqual(Container(9000).NumItems,9)</visible>
+            </control>
+            <control type="image">
+                <description>background image</description>
+                <top>0</top>
+                <left>0</left>
+                <right>0</right>
+                <bottom>0</bottom>
+                <texture border="16" colordiffuse="White100">common/rounded-shadow8.png</texture>
+                <visible>Integer.IsGreater(Container(9000).NumItems,9)</visible>
             </control>
 			<include>Def9000Arrows</include>
 			<include content="Def9000Header">
@@ -145,8 +163,7 @@
                     <include>DefContextButtonGradient</include>
                     <onclick>ActivateWindow(GameAgents)</onclick>
                 </control>
-                <!-- 
-                <control type="button" id="105">
+               <control type="button" id="105">
                     <description>Always show Achievements; its dialog explains sign-in requirements and missing achievement sets.</description>
                     <align>left</align>
 					<width>100%</width>
@@ -163,8 +180,17 @@
                     <visible>RetroPlayer.HasCheats</visible>
                     <onclick>ActivateWindow(GameCheats)</onclick>
                 </control>
-                -->
                 <control type="button" id="107">
+                    <description>Manuals are shown by script.game.manuals, which is offered for install or enabling on first use. Every condition is read before any action runs, so the manual still opens in the same press once the add-on is installed or enabled.</description>
+                    <align>left</align>
+                    <width>100%</width>
+                    <label>$LOCALIZE[35310]</label>
+                    <include>DefContextButtonGradient</include>
+                    <onclick condition="!System.HasAddon(script.game.manuals)">InstallAddon(script.game.manuals)</onclick>
+                    <onclick condition="System.HasAddon(script.game.manuals) + !System.AddonIsEnabled(script.game.manuals)">EnableAddon(script.game.manuals)</onclick>
+                    <onclick>RunScript(script.game.manuals,game=$ESCINFO[Player.FilenameAndPath],title=$ESCINFO[RetroPlayer.Title])</onclick>
+                </control>
+                <control type="button" id="108">
                     <description>Reset button</description>
                     <align>left</align>
                     <width>100%</width>
@@ -172,7 +198,7 @@
                     <include>DefContextButtonGradient</include>
                     <onclick>PlayerControl(Reset)</onclick>
                 </control>
-                <control type="button" id="108">
+                <control type="button" id="109">
                     <description>Stop button</description>
                     <align>left</align>
                     <width>100%</width>
@@ -181,7 +207,7 @@
                     <include>DefContextButtonGradient</include>
                     <onclick>Stop</onclick>
                 </control>
-                <control type="button" id="109">
+                <control type="button" id="110">
                     <description>Settings</description>
                     <align>left</align>
                     <width>100%</width>

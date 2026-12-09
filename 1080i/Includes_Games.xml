@@ -740,5 +740,646 @@
 			</control>
 		</control>	
 	</include>
-		
+
+    <include name="GameDialogCheats">
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+                <param name="width" value="1180" />
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="1083900"/>
+            </include>
+            <include content="Def_Gradient_Settings_Image">
+                <param name="controlid" value="1083901"/>
+                <param name="left" value="0"/>
+                <param name="top" value="DialogTop"/>
+                <param name="width" value="820"/>
+                <param name="height" value="69"/>
+                <param name="slide" value="69"/>
+                <param name="overlayfix" value="true"/>
+            </include>
+            <control type="grouplist" id="1083901">
+                <top>DialogTop</top>
+                <left>0</left>
+                <width>820</width>
+                <height>690</height>
+                <pagecontrol>1083906</pagecontrol>
+                <onleft>1083908</onleft>
+                <onright>1083906</onright>
+                <onup>1083901</onup>
+                <ondown>1083901</ondown>
+                <itemgap>0</itemgap>
+                <scrolltime>0</scrolltime>
+            </control>
+            <control type="button" id="1083903">
+                <description>Default Button</description>
+            </control>
+            <control type="radiobutton" id="1083904">
+                <description>Default RadioButton</description>
+                <width>820</width>
+                <height>69</height>
+                <textwidth>710</textwidth>
+                <radioposx>763</radioposx>
+                <include>Dialog_Settings_ButtonGradient</include>
+            </control>
+            <include content="Dialog_Scrollbar">
+                <param name="id" value="1083906" />
+                <param name="onleft" value="1083901"/>
+                <param name="onright" value="1083908"/>
+            </include>            
+            <control type="grouplist" id="1083908">
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onleft" value="1083906" />
+                    <param name="onright" value="1083901" />
+                </include>
+                <control type="button" id="1083905">
+                    <include>Dialog_Standard_Button</include>
+                </control>
+                <control type="button" id="1083907">
+                    <include>Dialog_Standard_Button</include>
+                </control>
+                <control type="textbox" id="1083899">
+                    <top>20</top>
+                    <right>0</right>
+                    <width>300</width>
+                    <height>370</height>
+                    <font>Mini</font>
+                    <textcolor>Black30</textcolor>
+                    <autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+                    <visible>Control.IsVisible(1083907) + !String.IsEmpty(Control.GetLabel(1083899))</visible>
+                </control>
+                <control type="label" id="1083898">
+                    <visible>false</visible>
+                </control>
+                <control type="textbox" id="1083902">
+                    <visible>false</visible>
+                </control>
+            </control>                
+            <control type="label">
+                <include>Dialog_Standard_FooterLabel</include>
+                <left>DialogPad</left>
+                <right>DialogPad</right>
+                <label>$INFO[Control.GetLabel(1083898)]$INFO[Control.GetLabel(1083902),  •  ,]$INFO[Container(1083901).NumItems, (, $LOCALIZE[31669])]</label>
+            </control>
+        </control>
+    </include>
+
+    <!-- The corner indicators shown over a running game: the achievements being
+         attempted, up to three of them, how far along a measured one is, and the
+         live value of a leaderboard attempt.
+
+         This has to stay a dialog: over a game with its own DRM plane the GUI
+         layer is not composited unless one is up. -->
+    <include name="GameDialogIndicators">
+        <control type="grouplist">
+            <description>
+                An indicator that is not showing takes no room, so the rest close
+                up on their own.
+            </description>
+            <right>72</right>
+            <top>70</top>
+            <width>500</width>
+            <height>auto</height>
+            <orientation>vertical</orientation>
+            <itemgap>0</itemgap>
+            <align>right</align>
+            <animation effect="slide" end="0,100" time="150" condition="Window.IsVisible(DialogNotification.xml) | Window.IsVisible(DialogExtendedProgressBar.xml) | [Window.IsVisible(DialogVolumeBar.xml) + !Player.Muted]">Conditional</animation>
+
+            <include content="GameIndicators_Notification">
+                <param name="visible" value="!String.IsEmpty(RetroPlayer.AchievementsChallengeTitle(1))" />
+                <param name="icon" value="$INFO[RetroPlayer.AchievementsChallengeBadge(1)]" />
+                <param name="mainlabel" value="$INFO[RetroPlayer.AchievementsChallengeTitle(1)]" />
+                <param name="minilabel" value="$LOCALIZE[15312]" />
+            </include>
+            <include content="GameIndicators_Notification">
+                <param name="visible" value="!String.IsEmpty(RetroPlayer.AchievementsChallengeTitle(2))" />
+                <param name="icon" value="$INFO[RetroPlayer.AchievementsChallengeBadge(2)]" />
+                <param name="mainlabel" value="$INFO[RetroPlayer.AchievementsChallengeTitle(2)]" />
+                <param name="minilabel" value="$LOCALIZE[15312]" />
+            </include>
+            <include content="GameIndicators_Notification">
+                <param name="visible" value="!String.IsEmpty(RetroPlayer.AchievementsChallengeTitle(3))" />
+                <param name="icon" value="$INFO[RetroPlayer.AchievementsChallengeBadge(3)]" />
+                <param name="mainlabel" value="$INFO[RetroPlayer.AchievementsChallengeTitle(3)]" />
+                <param name="minilabel" value="$LOCALIZE[15312]" />
+            </include>
+            <include content="GameIndicators_Notification">
+                <param name="visible" value="!String.IsEmpty(RetroPlayer.AchievementsIndicatorTitle)" />
+                <param name="icon" value="$INFO[RetroPlayer.AchievementsIndicatorBadge]" />
+                <param name="mainlabel" value="$INFO[RetroPlayer.AchievementsIndicatorTitle]" />
+                <param name="minilabel" value="$INFO[RetroPlayer.AchievementsIndicatorProgress]" />
+                <param name="progress" value="RetroPlayer.AchievementsIndicatorPercent" />
+                <param name="hasprogress" value="true" />
+            </include>
+            <include content="GameIndicators_Notification">
+                <param name="visible" value="!String.IsEmpty(RetroPlayer.LeaderboardTracker)" />
+                <param name="mainlabel" value="$INFO[RetroPlayer.LeaderboardTracker]" />
+                <param name="minilabel" value="$LOCALIZE[35331]" />
+                <param name="icon" value="$INFO[Player.Icon]" />
+            </include>
+        </control>
+    </include>
+
+    <include name="GameIndicators_Notification">
+        <param name="mainlabel" default="19055" />
+        <param name="minilabel" default="19055" />
+        <param name="icon" default="DefaultAddonNone.png" />
+        <param name="hasprogress" default="false" />
+        <param name="progress" default="RetroPlayer.AchievementsIndicatorPercent"/>
+        <param name="visible" default="false" />
+        <definition>
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <width>100%</width>
+                <height>100</height>
+                <include>Animation.FadeIn.Slide</include>
+                <include>Animation.FadeOut</include>
+                <control type="image">
+                    <left>7</left>
+                    <top>7</top>
+                    <right>7</right>
+                    <bottom>7</bottom>
+                    <texture colordiffuse="$VAR[OSDBoxNotification]" border="4" background="true" infill="false">common/border.png</texture>
+                    <visible>Skin.HasSetting(global.showborders)</visible>
+                </control>
+                <control type="image">
+                    <description>background image</description>
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>100%</width>
+                    <height>100%</height>
+                    <colordiffuse>$VAR[OSDPanel]</colordiffuse>
+                    <animation effect="fade" start="100" end="90" condition="Skin.HasSetting(osd.usetheme)">Conditional</animation>
+                    <texture diffuse="diffuse/wall-fanart.png" border="16">common/rounded-shadow8.png</texture>
+                </control>
+                <control type="image">
+                    <left>20</left>
+                    <centertop>50%</centertop>
+                    <width>64</width>
+                    <height>64</height>
+                    <aspectratio align="center">keep</aspectratio>
+                    <texture>$PARAM[icon]</texture>
+                </control>
+                <control type="label">
+                    <left>104</left>
+                    <include content="def_right" condition="$PARAM[hasprogress]">
+                        <param name="right" value="120" />
+                    </include>
+                    <right>20</right>
+                    <top>22</top>
+                    <height>24</height>
+                    <font>TinyBold</font>
+                    <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                    <label fallback="19055">$PARAM[mainlabel]</label>
+                </control>
+                <control type="label">
+                    <width>100</width>
+                    <right>20</right>
+                    <top>22</top>
+                    <height>24</height>
+                    <font>TinyBold</font>
+                    <align>right</align>
+                    <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                    <label>$PARAM[minilabel]</label>
+                    <visible>$PARAM[hasprogress]</visible>
+                </control>
+                <control type="label">
+                    <left>104</left>
+                    <right>20</right>
+                    <bottom>22</bottom>
+                    <height>24</height>
+                    <font>Tiny</font>
+                    <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                    <label>$PARAM[minilabel]</label>
+                    <visible>!$PARAM[hasprogress]</visible>
+                </control>
+                <control type="progress">
+                    <description>
+                        Driven by the percentage Kodi sends alongside the text, rather
+                        than parsing "13/180" back into numbers.
+                    </description>
+                    <left>104</left>
+                    <right>20</right>
+                    <bottom>22</bottom>
+                    <height>12</height>
+                    <info>$PARAM[progress]</info>
+                    <visible>$PARAM[hasprogress]</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+    	   	
+	<include name="GameDialogAchievements">
+        <param name="width" default="1400" />
+        <param name="height" default="890" />
+        <definition>
+            <control type="group">
+                <visible>!Window.IsVisible(gameleaderboards) + !Window.IsVisible(gameleaderboardentries)</visible>
+                <include content="Dialog_Standard_Background">
+                    <param name="width" value="$PARAM[width]" />
+                    <param name="height" value="$PARAM[height]" />
+                </include>
+                <include content="Dialog_Standard_Header">
+                    <param name="id" value="108339"/>
+                    <param name="label" value="$LOCALIZE[35287]$INFO[Window.Property(Achievements.GameTitle), - ,]" />
+                </include>
+    			<control type="group">
+    				<visible>[!RetroPlayer.AchievementsLoggedIn | !Player.HasGame]</visible>
+    				<top>DialogTop</top>
+    				<left>DialogPad</left>
+    				<right>DialogPad</right>
+    				<control type="label">
+    					<height>30</height>
+    					<align>center</align>
+                        <font>Tiny</font>
+    					<label>$LOCALIZE[35367]</label>
+    				</control>
+    				<control type="image">
+    					<top>60</top>
+    					<width>PosterH</width>
+    					<height>PosterH</height>
+    					<centerleft>50%</centerleft>
+    					<aspectratio>keep</aspectratio>
+    					<texture>special://xbmc/media/qr/games/retroachievements.png</texture>
+    				</control>
+    				<control type="label">
+                        <include>Dialog_Standard_FooterLabel</include>
+                        <left>DialogPad</left>
+                        <right>DialogPad</right>
+    					<align>center</align>
+    					<label>$LOCALIZE[35368]</label>
+                        <scroll>true</scroll>
+                        <scrollspeed>40</scrollspeed>
+    				</control>
+    			</control>
+    			<control type="group">
+    				<visible>RetroPlayer.AchievementsLoggedIn + Player.HasGame</visible>
+                    <include content="Dialog_Standard_List">
+                        <param name="onleft" value="108334" />
+                        <param name="itemlayout_include" value="GameAchievements_List_Layout" />
+                        <param name="itemlayout_h" value="138"/>
+                        <param name="itemlayout_w" value="1000"/>
+                        <param name="item_h" value="135" />
+                        <param name="width" value="1000" />
+                        <param name="indicators" value="false" />
+                    </include>  
+    	            <include content="Dialog_Scrollbar">
+    	                <param name="onleft" value="3"/>
+    	                <param name="onright" value="108334"/>
+    	                <param name="right" value="400" />
+    	            </include>            
+    	            <include content="Def_Gradient_Settings_Image_Right">
+    	                <param name="controlid" value="108334"/>
+    	                <param name="right" value="0" />
+    	                <param name="top" value="DialogTop"/>
+    	                <param name="width" value="400"/>
+    	                <param name="overlayfix" value="true"/>
+    	            </include>
+    	             <!-- Buttons -->           
+    	            <control type="grouplist" id="108334">
+                        <right>0</right>
+                        <width>400</width>
+                        <itemgap>0</itemgap>
+                        <include content="Dialog_Standard_Right_Grouplist">
+                            <param name="onright" value="3" />
+                        </include>
+    			        <control type="button" id="108345">
+    			            <textcolor>Black70</textcolor>
+    			            <include>DefSettingsButtonGradient</include>
+    						<label>$INFO[Window.Property(Achievements.SetTitle)]</label>
+    						<visible>!String.IsEmpty(Window.Property(Achievements.HasSets))</visible>
+    			        </control>
+    					<control type="radiobutton" id="108346">
+    			            <textcolor>Black70</textcolor>
+    				        <textureradiofocus colordiffuse="Black70">buttons/radio-on.png</textureradiofocus>
+    				        <textureradionofocus colordiffuse="Black30">buttons/radio-off.png</textureradionofocus>
+    				        <radioposx>343</radioposx>
+    			            <include>DefSettingsButtonGradient</include>
+    						<label>$LOCALIZE[305]</label>
+    						<selected>!String.IsEmpty(Window.Property(Achievements.SetEnabled))</selected>
+    						<visible>!String.IsEmpty(Window.Property(Achievements.SetToggleable))</visible>
+    					</control>
+    					<control type="button" id="108333">
+    			            <textcolor>Black70</textcolor>
+    			            <include>DefSettingsButtonGradient</include>
+    						<label>$LOCALIZE[35331]</label>
+    						<onclick>ActivateWindow(gameleaderboards)</onclick>
+    					</control>
+    					<control type="label" id="108336">
+    				        <textoffsetx>30</textoffsetx>
+    				        <font>Button</font>
+    				        <textcolor>Black30</textcolor>
+    						<width>380</width>
+    				        <height>70</height>
+    						<font>Small</font>
+    						<label>$LOCALIZE[5]</label>
+    					</control>
+    					<control type="radiobutton" id="108340">
+    			            <textcolor>Black70</textcolor>
+    				        <textureradiofocus colordiffuse="Black70">buttons/radio-on.png</textureradiofocus>
+    				        <textureradionofocus colordiffuse="Black30">buttons/radio-off.png</textureradionofocus>
+    				        <radioposx>343</radioposx>
+    			            <include>DefSettingsButtonGradient</include>
+    						<label>$LOCALIZE[35700]</label>
+    						<selected>System.GetBool(gamesachievements.hardcore)</selected>
+    					</control>
+    					<control type="radiobutton" id="108331">
+    			            <textcolor>Black70</textcolor>
+    				        <textureradiofocus colordiffuse="Black70">buttons/radio-on.png</textureradiofocus>
+    				        <textureradionofocus colordiffuse="Black30">buttons/radio-off.png</textureradionofocus>
+    				        <radioposx>343</radioposx>
+    			            <include>DefSettingsButtonGradient</include>
+    						<label>$LOCALIZE[35303]</label>
+    						<selected>System.GetBool(gamesachievements.encore)</selected>
+    					</control>
+    					<control type="radiobutton" id="108332">
+    			            <textcolor>Black70</textcolor>
+    				        <textureradiofocus colordiffuse="Black70">buttons/radio-on.png</textureradiofocus>
+    				        <textureradionofocus colordiffuse="Black30">buttons/radio-off.png</textureradionofocus>
+    				        <radioposx>343</radioposx>
+    			            <include>DefSettingsButtonGradient</include>
+    						<label>$LOCALIZE[35365]</label>
+    						<selected>System.GetBool(gamesachievements.challengeindicator)</selected>
+    					</control>
+    	            </control>                
+                    <control type="label">
+                        <include>Dialog_Standard_FooterLabel</include>
+                        <left>DialogPad</left>
+                        <right>170</right>
+                        <label>$INFO[Window.Property(Achievements.Progress)]$INFO[Window.Property(Achievements.Beaten),  •  ,]</label>
+                    </control>
+                    <include>Dialog_Standard_ItemCount</include>
+    			</control>
+    		</control>
+        </definition>
+	</include>		
+
+    <variable name="GameAchievements_Attempting_Label">
+        <value condition="!String.IsEmpty(ListItem.Property(achievement.attempting))">$LOCALIZE[35718]</value>
+    </variable>
+
+    <variable name="GameAchievements_Missable_Label">
+        <value condition="!String.IsEmpty(ListItem.Property(achievement.missable))">$LOCALIZE[35710]</value>
+    </variable>
+
+    <variable name="GameAchievements_Border_Texture">
+        <value condition="Skin.HasSetting(global.hidecirles)">common/border-square.png</value>
+        <value>common/border-circle.png</value>
+    </variable>
+
+    <include name="GameAchievements_List_Layout">
+        <param name="textcolor" />
+        <param name="selected" />
+        <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
+            <control type="group">
+                <animation effect="fade" start="100" end="40" time="0" condition="String.IsEmpty(Window.Property(Achievements.SetEnabled))">Conditional</animation>
+                <control type="group">
+                    <left>20</left>
+                    <width>80</width>
+                    <height>$PARAM[item_h]</height>
+                    <control type="image">
+                        <top>18</top>
+                        <height>60</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture>$VAR[Image_GameAchievementEarned]</texture>
+                        <colordiffuse>$PARAM[textcolor]</colordiffuse>
+                    </control>
+                    <control type="label">
+                        <top>74</top>
+                        <height>30</height>
+                        <textcolor>$PARAM[textcolor]</textcolor>
+                        <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                        <disabledcolor>$PARAM[textcolor]</disabledcolor>
+                        <font>Mini</font>
+                        <height>$PARAM[item_h]</height>
+                        <label>$INFO[ListItem.Property(achievement.raritystars)]</label>
+                        <align>center</align>
+                    </control>
+                </control>
+                <control type="group">
+                    <left>80</left>
+                    <include content="Dialog_List_Layout_Icon">
+                        <param name="selected" value="$PARAM[selected]"/>
+                    </include> 
+                    <control type="image">
+                        <description>RetroAchievements frames a badge earned in hardcore in gold</description>
+                        <visible>!String.IsEmpty(ListItem.Property(achievement.hardcore))</visible>
+                        <top>12</top>
+                        <left>30</left>
+                        <width>111</width>
+                        <height>111</height>
+                        <texture colordiffuse="Gold">$VAR[GameAchievements_Border_Texture]</texture>
+                    </control>
+                    <include content="Dialog_List_Layout_FourLabels">
+                        <param name="label" value="$INFO[ListItem.Label]$INFO[ListItem.Property(achievement.measuredprogress), (,)]"/>
+                        <param name="label3" value="$INFO[ListItem.Property(achievement.points)]"/>
+                        <param name="label4" value="$VAR[GameAchievements_Attempting_Label,, - ]$INFO[ListItem.Property(achievement.unlockeddate),, - ]$INFO[ListItem.Property(achievement.raritycategory)]$VAR[GameAchievements_Missable_Label, - ,]"/>
+                        <param name="textcolor" value="$PARAM[textcolor]"/>
+                    </include>
+                </control>        
+            </control>
+        </definition>
+    </include>
+        
+	<include name="GameDialogLeaderboards">
+        <control type="group">
+            <visible>!Window.IsVisible(gameleaderboardentries)</visible>
+            <include content="Dialog_Standard_Background">
+                <param name="width" value="1400" />
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="2"/>
+                <param name="label" value="$LOCALIZE[35331]$INFO[Window.Property(Leaderboards.GameTitle), - ,]" />
+            </include>
+            <control type="group">
+                <top>DialogTop</top>
+                <width>1040</width>
+                <height>690</height>
+                <control type="group">
+                    <visible>String.IsEqual(Window.Property(Leaderboards.Status),$LOCALIZE[35342])</visible>
+                    <centertop>35%</centertop>
+                    <centerleft>50%</centerleft>
+                    <width>450</width>
+                    <height>100</height>
+                    <include content="BusySpinner">
+                        <param name="color" value="Black70" />
+                    </include>
+                </control>
+                <control type="label">
+                    <centertop>50%</centertop>
+                    <height>40</height>
+                    <align>center</align>
+                    <label>$INFO[Window.Property(Leaderboards.Status)]</label>
+                </control>
+                <visible>!String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+            </control>
+            <include content="Dialog_Standard_List">
+                <param name="itemlayout_include" value="GameLeaderboards_List_Layout" />
+                <param name="itemlayout_h" value="138"/>
+                <param name="itemlayout_w" value="1040"/>
+                <param name="item_h" value="135" />
+                <param name="width" value="1040" />
+                <param name="indicators" value="false" />
+                <param name="onleft" value="101"/>
+                <visible>String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+            </include>  
+            <include content="Dialog_Scrollbar">
+                <param name="onleft" value="3"/>
+                <param name="onright" value="101"/>
+            </include>            
+            <control type="grouplist" id="101">
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="3" />
+                </include>
+                <control type="button" id="102">
+                    <include>Dialog_Standard_Button</include>
+                    <label>15067</label>
+                    <onclick>Back</onclick>
+                </control>
+            </control>                
+            <include>Dialog_Standard_ItemCount</include>
+        </control>
+    </include>
+
+    <include name="GameLeaderboards_List_Layout">
+        <param name="textcolor" />
+        <param name="selected" />
+        <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
+            <include content="Dialog_List_Layout_Labels">
+                <param name="offset_x" value="30" />
+                <param name="label" value="$INFO[ListItem.Property(TopScore)]" />
+                <param name="label2" value="$INFO[ListItem.Property(Format)]" />
+                <param name="label2_visible" value="true" />
+                <param name="selected" value="$PARAM[selected]" />
+                <param name="textcolor" value="$PARAM[textcolor]"/>
+            </include>
+            <include content="Dialog_List_Layout_FourLabels">
+                <param name="offset_x" value="250" />
+                <param name="label3" value="$INFO[ListItem.Property(TotalEntries)]"/>
+                <param name="label4" value="$INFO[ListItem.Property(PlayerStanding)]$INFO[ListItem.Property(PlayerScore), · ,]"/>
+                <param name="textcolor" value="$PARAM[textcolor]"/>
+            </include>
+        </definition>
+    </include>
+
+    <include name="GameDialogLeaderboardEntries">
+        <control type="group">
+            <include content="Dialog_Standard_Background">
+                <param name="width" value="1180" />
+            </include>
+            <include content="Dialog_Standard_Header">
+                <param name="id" value="2"/>
+                <param name="label" value="$INFO[Window.Property(Leaderboards.Title)]" />
+            </include>
+            <control type="group">
+                <top>DialogTop</top>
+                <width>1040</width>
+                <height>690</height>
+                <control type="group">
+                    <visible>String.IsEqual(Window.Property(Leaderboards.Status),$LOCALIZE[35342])</visible>
+                    <centertop>35%</centertop>
+                    <centerleft>50%</centerleft>
+                    <width>450</width>
+                    <height>100</height>
+                    <include content="BusySpinner">
+                        <param name="color" value="Black70" />
+                    </include>
+                </control>
+                <control type="label">
+                    <centertop>50%</centertop>
+                    <height>40</height>
+                    <align>center</align>
+                    <label>$INFO[Window.Property(Leaderboards.Status)]</label>
+                </control>
+                <visible>!String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+            </control>
+            <include content="Dialog_Standard_List">
+                <param name="itemlayout_include" value="GameLeaderboardEntries_List_Layout" />
+                <param name="itemlayout_h" value="138"/>
+                <param name="itemlayout_w" value="820"/>
+                <param name="item_h" value="135" />
+                <param name="width" value="820" />
+                <param name="indicators" value="false" />
+                <param name="onleft" value="101"/>
+                <visible>String.IsEmpty(Window.Property(Leaderboards.Status))</visible>
+            </include>  
+            <include content="Dialog_Scrollbar">
+                <param name="onleft" value="3"/>
+                <param name="onright" value="101"/>
+            </include>            
+            <control type="grouplist" id="101">
+                <include content="Dialog_Standard_Right_Grouplist">
+                    <param name="onright" value="3" />
+                </include>
+                <control type="button" id="102">
+                    <include>Dialog_Standard_Button</include>
+                    <label>15067</label>
+                    <onclick>Back</onclick>
+                </control>
+            </control>                
+            <control type="label">
+                <include>Dialog_Standard_FooterLabel</include>
+                <left>DialogPad</left>
+                <right>170</right>
+                <scroll>true</scroll>
+                <scrollspeed>40</scrollspeed>
+                <label>$INFO[Window.Property(Leaderboards.Description)]</label>
+            </control>
+            <include>Dialog_Standard_ItemCount</include>
+        </control>
+    </include>
+
+    <include name="GameLeaderboardEntries_List_Layout">
+        <param name="textcolor" />
+        <param name="selected" />
+        <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
+            <control type="group">            
+                <left>15</left>
+                <width>80</width>
+                <height>$PARAM[item_h]</height>
+                <control type="image">
+                    <texture colordiffuse="$VAR[ColorMedals]">special://skin/extras/icons/trophy.png</texture>
+                    <bordersize>-10</bordersize>
+                    <aspectratio>keep</aspectratio>
+                    <visible>!String.IsEmpty(ListItem.Property(medal))</visible>
+                </control>
+                <control type="label">
+                    <textcolor>$PARAM[textcolor]</textcolor>
+                    <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                    <disabledcolor>$PARAM[textcolor]</disabledcolor>
+                    <font>SmallBold</font>
+                    <height>$PARAM[item_h]</height>
+                    <label>$INFO[ListItem.Property(RankLabel)]</label>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <visible>String.IsEmpty(ListItem.Property(medal))</visible>
+                </control>
+            </control>
+            <control type="group">            
+                <left>80</left>
+                <right>0</right>
+                <height>$PARAM[item_h]</height>
+                <include content="Dialog_List_Layout_Icon">
+                    <param name="selected" value="$PARAM[selected]"/>
+                </include> 
+                <include content="Dialog_List_Layout_FourLabels">
+                    <param name="label4" value="$INFO[ListItem.Property(Date)]"/>
+                    <param name="label3" value="$INFO[ListItem.Property(DateRelative)]"/>
+                    <param name="textcolor" value="$PARAM[textcolor]"/>
+                </include>
+            </control>
+        </definition>
+    </include>
 </includes>

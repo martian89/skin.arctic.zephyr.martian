@@ -136,6 +136,7 @@
             <width>300</width>
             <itemgap>DialogButtonsItemgap</itemgap>
             <orientation>vertical</orientation>
+            <usecontrolcoords>true</usecontrolcoords>
             <onleft>$PARAM[onleft]</onleft>
             <onright>$PARAM[onright]</onright>
         </definition>        
@@ -282,6 +283,7 @@
 		<param name="border_offset_y" default="11" />
 		<param name="colordiffuse" default="Black70" />
 		<param name="selected" default="true" />
+		<param name="icon" default="$INFO[ListItem.Icon]" />
 		<param name="default_icon" default="false" />
 		<definition>
 		    <control type="image">
@@ -393,7 +395,59 @@
 	        </control>
 		</definition>
     </include>
-    
+
+    <include name="Dialog_List_Layout_FourLabels">
+        <param name="offset_x" default="168"/>
+        <param name="item_h" default="135"/>
+        <param name="textcolor" />
+        <param name="label">$INFO[ListItem.Label]</param>
+        <param name="label2">$INFO[ListItem.Label2]</param>
+        <definition>
+            <control type="label">
+                <posy>-18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <font>SmallBold</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$PARAM[label]</label>
+            </control>
+            <control type="label">
+                <posy>18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <font>Mini</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label fallback="19055">$PARAM[label2]</label>
+            </control>
+            <control type="label">
+                <posy>-18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <align>right</align>
+                <font>SmallBold</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$PARAM[label3]</label>
+            </control>
+            <control type="label">
+                <posy>18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <align>right</align>
+                <font>Mini</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$PARAM[label4]</label>
+            </control>
+        </definition>
+    </include>
+        
     <include name="Dialog_SimpleList_Layout">
         <param name="misc" default="SmallBold"/>
         <param name="textcolor" />
@@ -706,7 +760,7 @@
 	        </control>
         </definition>
     </include>
-        
+
     <include name="Dialog_Settings_ButtonGradient">
         <radioposx>665</radioposx>
         <left>0</left>
