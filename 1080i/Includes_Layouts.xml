@@ -2,7 +2,7 @@
 <!-- Foundation -->
 <includes>
 
-    <include name="Layout_Image">
+    <include name="Layout_Image_Icon">
         <param name="image" default="$VAR[PosterImage]" />
         <param name="fallback" default="$VAR[Image_Fallback_Icon]" />
         <param name="top" default="10" />
@@ -10,29 +10,79 @@
         <param name="right" default="10" />
         <param name="bottom" default="10" />
         <param name="aspectratio" default="scale" />
-        <param name="icon_aspectratio" default="keep" />
-        <param name="genre_bordersize" default="82" />
+        <param name="is_main_artwork" default="true" />    
+        <param name="icon_default_aspectratio" default="keep" />
+        <param name="icon_default_bordersize" default="0" />
+        <param name="is_pvr" default="$EXP[ItemIsPVRItem]" />    
+        <param name="icon_pvr_bordersize" default="20,60,20,60" />
+        <param name="icon_genre_bordersize" default="82" />
+        <param name="icon_other_bordersize" default="0" />
         <param name="flipy" default="false"/>        
         <param name="border" default="Skin.HasSetting(global.showborders)"/>        
-        <param name="visible" default="true" />    
+        <param name="border_color" default="Border" />    
         <param name="colordiffuse"/>    
         <param name="diffuse" />    
         <definition>
-            <control type="image">
-                <left>$PARAM[left]</left>
-                <top>$PARAM[top]</top>
-                <right>$PARAM[right]</right>
-                <bottom>$PARAM[bottom]</bottom>
-                <fadetime>$PARAM[fadetime]</fadetime>
-                <aspectratio scalediffuse="false">$PARAM[aspectratio]</aspectratio>
-                <texture flipy="$PARAM[flipy]" colordiffuse="$PARAM[colordiffuse]" diffuse="$PARAM[diffuse]" background="true" fallback="$PARAM[fallback]">$PARAM[image]</texture>
-                <include condition="$PARAM[border]">_Layout_Image_Border_Texture</include>
-                <visible>!$EXP[HasImage_ListItem_IconResource]</visible>
-                <visible>$PARAM[visible]</visible>
-            </control>
             <control type="group">
-                <visible>$EXP[HasImage_ListItem_IconResource]</visible>
-                <visible>$PARAM[visible]</visible>
+                <visible>!$EXP[UseIconResource]</visible>
+                <control type="image">
+                    <left>$PARAM[left]</left>
+                    <top>$PARAM[top]</top>
+                    <right>$PARAM[right]</right>
+                    <bottom>$PARAM[bottom]</bottom>
+                    <fadetime>$PARAM[fadetime]</fadetime>
+                    <aspectratio scalediffuse="false">$PARAM[aspectratio]</aspectratio>
+                    <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" fallback="$PARAM[fallback]" background="true">$PARAM[image]</texture>
+                    <include content="_Layout_Image_Border_Texture" condition="$PARAM[border]">
+                        <param name="colordiffuse" value="$PARAM[border_color]" />
+                    </include>
+                    <visible>$PARAM[is_main_artwork]</visible>
+                 </control>
+                <control type="group">
+                    <visible>!$PARAM[is_main_artwork]</visible>
+	                <control type="image">
+	                    <left>$PARAM[left]</left>
+	                    <top>$PARAM[top]</top>
+	                    <right>$PARAM[right]</right>
+	                    <bottom>$PARAM[bottom]</bottom>
+	                    <fadetime>$PARAM[fadetime]</fadetime>
+                        <bordersize>$PARAM[icon_default_bordersize]</bordersize>
+	                    <aspectratio scalediffuse="false">$PARAM[icon_default_aspectratio]</aspectratio>
+	                    <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" colordiffuse="$PARAM[colordiffuse]" background="true" fallback="$VAR[Image_Fallback_Icon]">$PARAM[image]</texture>
+	                    <visible>!$PARAM[is_pvr]</visible>
+	                </control>
+                    <control type="image">
+                        <left>$PARAM[left]</left>
+                        <top>$PARAM[top]</top>
+                        <right>$PARAM[right]</right>
+                        <bottom>$PARAM[bottom]</bottom>
+                        <fadetime>$PARAM[fadetime]</fadetime>
+                        <bordersize>$PARAM[icon_pvr_bordersize]</bordersize>
+                        <aspectratio scalediffuse="false">keep</aspectratio>
+                        <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" background="true" fallback="$VAR[Image_Fallback_Icon]">$PARAM[image]</texture>
+                        <visible>$PARAM[is_pvr]</visible>
+                    </control>
+	                <include content="Layout_Image_Border" condition="$PARAM[border]">
+	                    <param name="top" value="$PARAM[top]" />
+	                    <param name="left" value="$PARAM[left]" />
+	                    <param name="right" value="$PARAM[right]" />
+	                    <param name="bottom" value="$PARAM[bottom]" />
+                        <param name="colordiffuse" value="$PARAM[border_color]" />
+	                </include>
+                </control>
+            </control>   
+            <control type="group">
+                <visible>$EXP[UseIconResource]</visible>
+                <control type="image">
+                    <left>$PARAM[left]</left>
+                    <top>$PARAM[top]</top>
+                    <right>$PARAM[right]</right>
+                    <bottom>$PARAM[bottom]</bottom>
+                    <fadetime>$PARAM[fadetime]</fadetime>
+                    <aspectratio scalediffuse="false">keep</aspectratio>
+                    <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[Image_ListItem_IconResource]</texture>
+                    <visible>!$EXP[IsDefaultGenreIcon] + !$EXP[IsDefaultStudioIcon] + !$EXP[IsDefaultCountryIcon]</visible>
+                </control>
                 <control type="image">
                     <left>$PARAM[left]</left>
                     <top>$PARAM[top]</top>
@@ -40,20 +90,20 @@
                     <bottom>$PARAM[bottom]</bottom>
                     <fadetime>$PARAM[fadetime]</fadetime>
                     <animation effect="fade" end="80" start="100" time="0" condition="$EXP[IsDefaultCountryIcon]">Conditional</animation>                
-                    <aspectratio scalediffuse="false">$PARAM[icon_aspectratio]</aspectratio>
-                    <texture flipy="$PARAM[flipy]" colordiffuse="$PARAM[colordiffuse]" diffuse="$PARAM[diffuse]" background="true" fallback="DefaultFolder.png">$VAR[Image_ListItem_IconResource]</texture>
-                    <visible>!$EXP[IsDefaultGenreIcon]</visible>
+                    <aspectratio scalediffuse="false">keep</aspectratio>
+                    <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" colordiffuse="$PARAM[colordiffuse]" background="true" fallback="DefaultFolder.png">$VAR[Image_ListItem_IconResource]</texture>
+                    <visible>$EXP[IsDefaultStudioIcon] | $EXP[IsDefaultCountryIcon]</visible>
                 </control>
                 <control type="image">
-			        <left>$PARAM[left]</left>
-			        <top>$PARAM[top]</top>
-			        <right>$PARAM[right]</right>
-			        <bottom>$PARAM[bottom]</bottom>
+                    <left>$PARAM[left]</left>
+                    <top>$PARAM[top]</top>
+                    <right>$PARAM[right]</right>
+                    <bottom>$PARAM[bottom]</bottom>
                     <fadetime>$PARAM[fadetime]</fadetime>
-                    <bordersize>$PARAM[genre_bordersize]</bordersize>
+                    <bordersize>$PARAM[icon_genre_bordersize]</bordersize>
                     <animation effect="fade" end="80" start="100" time="0" condition="true">Conditional</animation>                
                     <aspectratio scalediffuse="false">keep</aspectratio>
-                    <texture colordiffuse="$PARAM[colordiffuse]" diffuse="$PARAM[diffuse]" background="true" fallback="resource://resource.images.moviegenreicons.transparent/Drama.png">$VAR[Image_ListItem_IconResource]</texture>
+                    <texture colordiffuse="$PARAM[colordiffuse]" background="true" fallback="resource://resource.images.moviegenreicons.transparent/Drama.png">$VAR[Image_ListItem_IconResource]</texture>
                     <visible>$EXP[IsDefaultGenreIcon]</visible>
                     <visible>!$PARAM[flipy]</visible>
                 </control>
@@ -62,6 +112,7 @@
                     <param name="left" value="$PARAM[left]" />
                     <param name="right" value="$PARAM[right]" />
                     <param name="bottom" value="$PARAM[bottom]" />
+                    <param name="colordiffuse" value="$PARAM[border_color]" />
                 </include>
             </control>
         </definition>
@@ -69,7 +120,7 @@
 
     <include name="_Layout_Image_Border_Texture">
         <bordersize>1</bordersize>
-        <bordertexture border="4" colordiffuse="BoxWidget" infill="false">common/border.png</bordertexture>
+        <bordertexture border="4" colordiffuse="$PARAM[colordiffuse]" infill="false">common/border.png</bordertexture>
     </include>
         
     <include name="Layout_Image_Border">
@@ -77,48 +128,56 @@
         <param name="left" default="10" />
         <param name="right" default="10" />
         <param name="bottom" default="10" />
+        <param name="colordiffuse" default="Border" />
         <definition>
             <control type="image">
                 <top>$PARAM[top]</top>
                 <left>$PARAM[left]</left>
                 <right>$PARAM[right]</right>
                 <bottom>$PARAM[bottom]</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="$PARAM[colordiffuse]" border="4" background="true" infill="false">common/border.png</texture>
             </control>  
         </definition>  
     </include>    
     
     <include name="Layout_Image_Reflection">
-	    <control type="group">
-	        <top>20r</top>
-	        <height>$PARAM[item_h]</height>
-	        <control type="image">
-	            <left>10</left>
-	            <top>10</top>
-	            <right>10</right>
-	            <bottom>10</bottom>
-	            <aspectratio scalediffuse="false">scale</aspectratio>
-	            <texture flipy="true" diffuse="diffuse/widgetposter-ref.png" background="true">$PARAM[image]</texture>
-	        </control>
-	    </control>    
+        <param name="top" default="10" />
+        <param name="left" default="10" />
+        <param name="right" default="10" />
+        <param name="bottom" default="10" />
+        <definition>
+		    <control type="group">
+		        <top>20r</top>
+		        <height>$PARAM[item_h]</height>
+		        <control type="image">
+	                <top>$PARAM[top]</top>
+	                <left>$PARAM[left]</left>
+	                <right>$PARAM[right]</right>
+	                <bottom>$PARAM[bottom]</bottom>
+		            <aspectratio scalediffuse="false">scale</aspectratio>
+		            <texture flipy="true" diffuse="diffuse/widgetposter-ref.png" background="true">$PARAM[image]</texture>
+		        </control>
+		    </control>
+	    </definition>   
     </include>
 
-    <include name="Layout_Image_Shadow">
-	    <control type="image">
-	        <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
-	    </control>    
+    <include name="Layout_Image_Background">
+        <param name="texture" default="common/box.png" />
+        <param name="colordiffuse" default="Fallback" />
+        <definition>
+            <control type="image">
+                <include>Def_Shadow_10</include>
+                <texture colordiffuse="$PARAM[colordiffuse]" border="6" background="true">$PARAM[texture]</texture>
+            </control>
+	    </definition>
+    </include>
+
+    <include name="Layout_Shadow_10">
+        <control type="image">
+            <texture border="12" background="true" infill="false">common/shadow-10.png</texture>
+        </control>    
     </include>    
     
-    <include name="Layout_Image_Backing">
-	    <control type="image">
-	        <left>10</left>
-	        <top>10</top>
-	        <right>10</right>
-	        <bottom>10</bottom>
-	        <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-	    </control>
-    </include>
-
     <include name="Layout_Poster_Label">
 	    <control type="textbox">
 	        <top>1r</top>
@@ -142,17 +201,20 @@
         <param name="diffuse" default="diffuse/widgetposter.png" />
         <param name="indicators" default="true" />
         <param name="detailed" default="false" />
+        <param name="genre_bordersize" default="54" />
+        <param name="pvr_bordersize" default="10" />
         <definition>
 	        <control type="group">
                 <width>$PARAM[item_w]</width>
 	            <height>$PARAM[item_h]</height>
-	            <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
-		        <include content="Layout_Image">
+                <include>Layout_Image_Background</include>
+		        <include content="Layout_Image_Icon">
                     <param name="image" value="$PARAM[icon]" />
 		            <param name="diffuse" value="$PARAM[diffuse]" />
-		            <param name="genre_bordersize" value="54" />
                     <param name="border" value="!$PARAM[misc] + Skin.HasSetting(global.showborders)" />
+                    <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+                    <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+                    <param name="icon_pvr_bordersize" value="$PARAM[pvr_bordersize]" />
 		        </include>        
 		        <include condition="$PARAM[misc]">Alternative_Title_Overlay</include>
                 <include condition="$PARAM[misc] + Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
@@ -179,12 +241,13 @@
             <control type="group">
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
-                <include content="Layout_Image">
+                <include>Layout_Image_Background</include>
+                <include content="Layout_Image_Icon">
                     <param name="image" value="$PARAM[icon]" />
                     <param name="diffuse" value="$PARAM[diffuse]" />
                     <param name="aspectratio" value="keep" />
+                    <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+                    <param name="icon_pvr_bordersize" value="$PARAM[pvr_bordersize]" />
                     <param name="border" value="false" />
                 </include>        
                 <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
@@ -210,11 +273,13 @@
             <control type="group">
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
-                <include content="Layout_Image">
+                <include>Layout_Image_Background</include>
+                <include content="Layout_Image_Icon">
                     <param name="image" value="$PARAM[icon]" />
                     <param name="diffuse" value="$PARAM[diffuse]" />
+                    <param name="is_main_artwork" value="$EXP[HasArtThumbnail]" />
+                    <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+                    <param name="icon_pvr_bordersize" value="$PARAM[pvr_bordersize]" />
                 </include>        
                 <include condition="$PARAM[indicators] + !Skin.HasSetting(hide.markers)">IndicatorPoster</include> 
                 <include content="Layout_Image_Reflection" condition="$PARAM[reflections]">
@@ -238,11 +303,13 @@
             <control type="group">
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
-                <include content="Layout_Image">
+                <include>Layout_Image_Background</include>
+                <include content="Layout_Image_Icon">
                     <param name="image" value="$PARAM[icon]" />
                     <param name="diffuse" value="$PARAM[diffuse]" />
+                    <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+                    <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+                    <param name="icon_pvr_bordersize" value="$PARAM[pvr_bordersize]" />
                 </include>        
                 <include condition="$PARAM[indicators] + !Skin.HasSetting(hide.markers)">IndicatorPoster</include> 
                 <include content="Layout_Image_Reflection" condition="$PARAM[reflections]">
@@ -261,17 +328,20 @@
         <param name="selected" default="false"/>
         <param name="icon" default="$VAR[LandscapeImage]"/>
         <param name="indicators" default="true" />
+        <param name="genre_bordersize" default="58" />
+        <param name="pvr_bordersize" default="10,30,10,30" />
         <definition>
             <control type="group">
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
-                <include content="Layout_Image">
+                <include>Layout_Image_Background</include>
+                <include content="Layout_Image_Icon">
                     <param name="image" value="$PARAM[icon]" />
                     <param name="diffuse" value="diffuse/widgetfanart-top.png" />
-                    <param name="genre_bordersize" value="54" />
                     <param name="bottom" value="101" />
                     <param name="border" value="false" />
+                    <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+                    <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+                    <param name="icon_pvr_bordersize" value="$PARAM[pvr_bordersize]" />
                 </include>        
 		        <control type="label">
 		            <bottom>40</bottom>
@@ -307,38 +377,42 @@
         <param name="selected" default="false"/>
         <param name="icon" default="$VAR[LandscapeImage]"/>
         <param name="indicators" default="true" />
+        <param name="genre_bordersize" default="58" />
+        <param name="pvr_bordersize" default="10,30,10,30" />
         <definition>
             <control type="group">
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
+                <include>Layout_Image_Background</include>
                 <control type="group">
-                    <visible>!$EXP[HasImage_ListItem_IconResource]</visible>
-	                <include content="Layout_Image">
+                    <visible>$EXP[HasArtPoster]</visible>
+	                <include content="Layout_Image_Icon">
 	                    <param name="image" value="$VAR[PosterImage]" />
 	                    <param name="diffuse" value="diffuse/widgetposter-topleft.png" />
 	                    <param name="right" value="390" />
 	                    <param name="bottom" value="101" />
 	                    <param name="border" value="false" />
 	                </include>        
-	                <include content="Layout_Image">
+	                <include content="Layout_Image_Icon">
 	                    <param name="image" value="$PARAM[icon]" />
 	                    <param name="diffuse" value="diffuse/widgetfanart-topright.png" />
 	                    <param name="left" value="152" />
 	                    <param name="bottom" value="101" />
 	                    <param name="border" value="false" />
-	                </include>        
-                </control>
+	                    <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+	                </include>
+	            </control>    
                 <control type="group">
-                    <visible>$EXP[HasImage_ListItem_IconResource]</visible>
-	                <include content="Layout_Image">
-	                    <param name="image" value="$PARAM[icon]" />
-	                    <param name="diffuse" value="diffuse/widgetfanart-top.png" />
-	                    <param name="genre_bordersize" value="54" />
-	                    <param name="bottom" value="101" />
-	                    <param name="border" value="false" />
-	                </include>        
-                </control>
+                    <visible>!$EXP[HasArtPoster]</visible>
+                    <include content="Layout_Image_Icon">
+                        <param name="image" value="$PARAM[icon]" />
+                        <param name="diffuse" value="diffuse/widgetfanart-top.png" />
+                        <param name="bottom" value="101" />
+                        <param name="border" value="false" />
+                        <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+                        <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+                        <param name="icon_pvr_bordersize" value="$PARAM[pvr_bordersize]" />
+                    </include>
+                </control>   
                 <control type="label">
                     <bottom>40</bottom>
                     <left>35</left>
@@ -378,8 +452,7 @@
         <definition>
             <control type="group">
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
+                <include>Layout_Image_Background</include>
 		        <control type="image">
 		            <left>10</left>
 		            <top>10</top>
@@ -419,8 +492,7 @@
         <definition>
             <control type="group">
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
-                <include>Layout_Image_Backing</include>
+                <include>Layout_Image_Background</include>
                 <control type="group">
                     <left>0</left>
                     <right>$PARAM[misc]</right>
@@ -567,9 +639,15 @@
         <definition>
             <control type="group">
                 <height>$PARAM[item_h]</height>
-                <include>Layout_Image_Shadow</include>
+                <include>Layout_Shadow_10</include>
                 <control type="group">
-                    <include>Layout_Image_Backing</include>
+		            <control type="image">
+	                    <top>10</top>
+	                    <left>10</left>
+	                    <right>10</right>
+	                    <bottom>10</bottom>
+		                <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
+		            </control>
                     <animation effect="fade" start="100" end="95" condition="true">Conditional</animation>
                 </control>    
 		        <control type="image">
@@ -669,7 +747,7 @@
     </include>
 
     <include name="Layout_Weather_Poster">
-        <include>Layout_Image_Shadow</include>
+        <include>Layout_Shadow_10</include>
         <include>Weather_Fanart_Image</include>
         <include content="Weather_Icon_Image">
             <param name="top" value="85" />
@@ -716,7 +794,7 @@
     </include>
 
     <include name="Layout_Weather_Square">
-        <include>Layout_Image_Shadow</include>
+        <include>Layout_Shadow_10</include>
         <include>Weather_Fanart_Image</include>
         <include content="Weather_Icon_Image">
             <param name="top" value="90" />
@@ -787,7 +865,7 @@
     </include>
 
     <include name="Layout_Weather_Landscape">
-        <include>Layout_Image_Shadow</include>
+        <include>Layout_Shadow_10</include>
         <include>Weather_Fanart_Image</include>
         <include content="Weather_Icon_Image">
             <param name="top" value="65" />

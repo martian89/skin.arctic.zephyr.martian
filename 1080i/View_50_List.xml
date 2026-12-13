@@ -124,16 +124,27 @@
             <include>Animation.PosterSlide</include>
             <left>SidePad</left>
             <top>PosterPad</top>
+            <width>PosterW</width>
+            <height>PosterH</height>
             <animation effect="fade" end="5" start="100" time="250" condition="[Window.IsVisible(script-wikipedia.xml) + !Skin.HasSetting(hidebutton.video.wiki)]">Conditional</animation>
-            <control type="image">
+            <control type="group">
                 <top>PosterH</top>
                 <width>PosterW</width>
-                <height>PosterH</height>
-                <fadetime>PosterFanartFadetime</fadetime>
-                <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-                <texture flipy="true" diffuse="diffuse/widgetposter-ref.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-                <visible>Skin.HasSetting(show.reflections)</visible>
-            </control>
+                <height>PosterH</height>            
+                <include content="Layout_Image_Icon" condition="Skin.HasSetting(show.reflections)">
+                    <param name="image" value="$VAR[PosterImage]" />
+                    <param name="aspectratio" value="scale" />
+                    <param name="left" value="0" /> 
+                    <param name="top" value="0" /> 
+                    <param name="right" value="0" /> 
+                    <param name="bottom" value="0" /> 
+                    <param name="border" value="false" /> 
+                    <param name="fadetime" value="PosterFanartFadetime" />
+                    <param name="diffuse" value="diffuse/widgetposter-ref.png" />
+                    <param name="flipy" value="true" />
+                    <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+                </include>
+            </control>    
             <control type="image">
                 <centertop>PosterH</centertop>
                 <width>PosterW</width>
@@ -153,17 +164,22 @@
                 <height>PosterH</height>
                 <texture border="5" colordiffuse="Fallback">common/box.png</texture>
             </control>
+            <include content="Layout_Image_Icon">
+                <param name="image" value="$VAR[PosterImage]" />
+                <param name="aspectratio" value="scale" />
+                <param name="left" value="0" /> 
+                <param name="top" value="0" /> 
+                <param name="right" value="0" /> 
+                <param name="bottom" value="0" /> 
+                <param name="border" value="false" /> 
+                <param name="fadetime" value="PosterFanartFadetime" />
+                <param name="diffuse" value="diffuse/listposter.png" />
+                <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+            </include>
             <control type="image">
                 <width>PosterW</width>
                 <height>PosterH</height>
-                <fadetime>PosterFanartFadetime</fadetime>
-                <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-                <texture diffuse="diffuse/listposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-            </control>
-            <control type="image">
-                <width>PosterW</width>
-                <height>PosterH</height>
-                <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
         </control>
@@ -184,7 +200,7 @@
 	            <top>PosterH</top>
 	            <width>PosterH</width>
 	            <height>PosterH</height>            
-	            <include content="Layout_Image" condition="Skin.HasSetting(show.reflections)">
+	            <include content="Layout_Image_Icon" condition="Skin.HasSetting(show.reflections)">
 	                <param name="image" value="$VAR[PosterImageSquare]" />
 	                <param name="aspectratio" value="$PARAM[aspectratio]" />
 	                <param name="left" value="0" /> 
@@ -195,7 +211,7 @@
 	                <param name="fadetime" value="PosterFanartFadetime" />
 	                <param name="diffuse" value="diffuse/widgetposter-ref.png" />
 	                <param name="flipy" value="true" />
-	                <param name="genre_bordersize" value="160" />
+	                <param name="icon_genre_bordersize" value="160" />
 	            </include>
 	        </control>    
             <control type="image">
@@ -215,7 +231,7 @@
             <control type="image">
                 <texture border="5" colordiffuse="Fallback">common/box.png</texture>
             </control>
-            <include content="Layout_Image">
+            <include content="Layout_Image_Icon">
                 <param name="image" value="$VAR[PosterImageSquare]" />
                 <param name="aspectratio" value="$PARAM[aspectratio]" />
                 <param name="top" value="0" /> 
@@ -226,7 +242,7 @@
                 <param name="border" value="false" /> 
                 <param name="fadetime" value="PosterFanartFadetime" />
                 <param name="diffuse" value="diffuse/listposter.png" />
-                <param name="genre_bordersize" value="160" />
+                <param name="icon_genre_bordersize" value="160" />
             </include>
             <control type="image">
                 <width>PosterH</width>
@@ -244,7 +260,7 @@
                 <visible>String.IsEqual(Window.Property(RotateCover),1) + !String.IsEmpty(ListItem.Art(back))</visible>
             </control>
             <control type="image">
-                <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
         </control>
@@ -318,18 +334,7 @@
                     <param name="id" value="1679" />
                 </include>
             </control>
-            <control type="group">
-                <visible>!String.IsEmpty(ListItem.DBType)</visible>
-	            <include content="View_50_SidePoster_Square">
-	                <param name="aspectratio" value="keep" />
-	            </include>
-            </control>
-            <control type="group">
-                <visible>String.IsEmpty(ListItem.DBType)</visible>
-                <include content="View_50_SidePoster_Square">
-                    <param name="aspectratio" value="scale" />
-                </include>
-            </control>
+            <include>View_50_SidePoster_Square</include>
         </control>
     </include>
 

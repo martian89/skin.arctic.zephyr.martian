@@ -55,10 +55,10 @@
 	<!-- Presets (lookup tables) -->
 	<presets>
 		<preset name="widgetLayout">
-			<values condition="widgetAspect=Square OR widgetPath IN Submenu,Settings,Systeminfo" width="254" height="257" include="Layout_Square"/>
-			<values condition="widgetAspect=Landscape" width="445" height="257" include="Layout_Landscape"/>
-			<values condition="widgetAspect=Thumbnail" width="445" height="257" include="Layout_Thumbnail"/>
-			<values width="178" height="257" include="Layout_Poster"/>
+			<values condition="widgetAspect=Square OR widgetPath IN Submenu,Settings,Systeminfo" width="254" height="257" genre_bordersize="54" pvr_bordersize="5" include="Layout_Square"/>
+			<values condition="widgetAspect=Landscape" width="445" height="257" genre_bordersize="54" pvr_bordersize="32" include="Layout_Landscape"/>
+			<values condition="widgetAspect=Thumbnail" width="445" height="257" genre_bordersize="54" pvr_bordersize="32"  include="Layout_Thumbnail"/>
+			<values width="178" height="257" genre_bordersize="35" pvr_bordersize="5" include="Layout_Poster"/>
 		</preset>
 	</presets>
     
@@ -153,6 +153,8 @@
                     <include content="$PROPERTY[include]">
                         <param name="id" value="301"/>
                         <param name="item_h" value="$PROPERTY[height]"/>
+                        <param name="genre_bordersize" value="$PROPERTY[genre_bordersize]"/>
+                        <param name="pvr_bordersize" value="$PROPERTY[pvr_bordersize]"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                     </include>
                 </itemlayout>
@@ -160,6 +162,8 @@
                     <include content="$PROPERTY[include]">
                         <param name="id" value="301"/>
                         <param name="item_h" value="$PROPERTY[height]"/>
+                        <param name="genre_bordersize" value="$PROPERTY[genre_bordersize]"/>
+                        <param name="pvr_bordersize" value="$PROPERTY[pvr_bordersize]"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
                         <param name="selected" value="true" />
                     </include>
@@ -444,6 +448,7 @@
                 <param name="label" value="$PROPERTY[label]"/>
                 <param name="labelid" value="$MATH[$PARENT[index] * 10000 + 7500 + $PROPERTY[id]]" />
                 <param name="labelinfo" value="!$PROPERTY[isFullscreenWidget] + !Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
+                <param name="fullscreeninfo" value="$PROPERTY[isFullscreenWidget] | Skin.HasSetting(homemenu.netflix) | Integer.IsEqual(Container(9989).NumItems,1)" />
                 <param name="groupid" value="$MATH[$PARENT[index] * 10000 + 5600 + $PROPERTY[id]]"/>
                 <param name="isfullscreenlayout" value="!$PROPERTY[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
                 <param name="infoinclude" value="$PROPERTY[fullscreenInfoInclude]" />

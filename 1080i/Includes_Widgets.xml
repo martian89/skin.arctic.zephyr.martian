@@ -12,7 +12,8 @@
         <param name="include" default="List_Poster_Row" />
         <param name="infoinclude" default="Widget_Fullscreen_Info" />
         <param name="infoid" />
-        <param name="isfullscreenlayout" default="true" />
+        <param name="fullscreeninfo" default="true" />
+        <param name="isfullscreenlayout" default="false" />
         <param name="submenu" default="false" />
         <param name="label" />
         <param name="labelid" />
@@ -59,7 +60,7 @@
 
             <!-- Infosub -->
             <control type="group" id="$PARAM[groupid]">    
-                <visible>$PARAM[visible]</visible>                
+                <visible>$PARAM[visible] + $PARAM[fullscreeninfo]</visible>                
 	            <!-- Fullscreeninfo -->
 	            <control type="grouplist">
 	                <include content="$PARAM[infoinclude]" condition="!$PARAM[submenu]">
@@ -88,6 +89,7 @@
             <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
 
             <include condition="!Skin.HasSetting(widgets.fade)">Animation.Vertical.Widgets.Container</include>            
+            <animation effect="fade" start="0" end="0" time="0" condition="Skin.HasSetting(homemenu.clean.flix)">Conditional</animation>
 	        <visible>$PARAM[visible]</visible>                
 	        
 	        <include content="def_top" condition="Skin.HasSetting(homemenu.clean.flix)">

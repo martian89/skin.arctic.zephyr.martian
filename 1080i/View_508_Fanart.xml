@@ -195,18 +195,21 @@
     </include>
     
     <include name="View_508_Layout">
-        <control type="image">
-            <top>0</top>
-            <right>0</right>
-            <width>1160</width>
-            <height>100%</height>
-            <aspectratio scalediffuse="false">scale</aspectratio>
-            <texture background="true" diffuse="diffuse/lovefilmthumb.png" fallback="$VAR[Image_Fallback_Icon]">$VAR[FanartImage]</texture>
-        </control>
-                <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
-                    <param name="right" value="-8" />
-                    <param name="top" value="-8" />
-                </include>
+        <include content="Layout_Image_Icon">
+            <param name="image" value="$VAR[FanartImage]" />
+            <param name="aspectratio" value="scale" />
+            <param name="left" value="600" /> 
+            <param name="top" value="0" /> 
+            <param name="right" value="0" /> 
+            <param name="bottom" value="0" /> 
+            <param name="border" value="false" />
+            <param name="diffuse" value="diffuse/lovefilmthumb.png" />
+            <param name="is_main_artwork" value="$EXP[HasArtFanart]" />
+        </include>
+        <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
+            <param name="right" value="-8" />
+            <param name="top" value="-8" />
+        </include>
         <control type="group">
             <visible>Skin.HasSetting(508.noscrolling)</visible>
             <left>29</left>
@@ -223,7 +226,7 @@
                 <top>PosterPad</top>
                 <left>SidePad</left>
                 <right>SidePad</right>
-                <height>640</height>
+                <height>PosterH</height>
                 <control type="image">
                     <left>-8</left>
                     <right>-8</right>
@@ -258,14 +261,14 @@
                     <top>-1</top>
                     <right>-1</right>
                     <bottom>-1</bottom>
-                    <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+                    <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
-				<include content="Furniture_Scrollbar">
-				    <param name="id" value="1600" />
-				    <param name="height" value="648"/>
-				</include>
             </control>
+            <include content="Furniture_Scrollbar">
+                <param name="id" value="1600" />
+                <param name="height" value="PosterH"/>
+            </include>
             <control type="group">
                 <control type="group">
                     <visible>!Skin.HasSetting(508.noscrolling)</visible>

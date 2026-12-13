@@ -243,14 +243,6 @@
                 <height>100%</height>
                 <texture border="5" colordiffuse="Panel">common/box.png</texture>
             </control>
-            <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <right>0</right>
-                <bottom>0</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/border.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
             <include content="Weather_Fanart_Image">
                 <param name="bordertopbottom" value="0" />
                 <param name="borderleftright" value="0" />
@@ -293,6 +285,12 @@
                 <textcolor>PanelWhite100</textcolor>
                 <label fallback="10006">$INFO[Weather.Conditions,,[CR]]$VAR[Weather_FeelsLike,$LOCALIZE[402] ,[CR]]$INFO[Window(Weather).Property(Current.Humidity),, $LOCALIZE[406][CR]]$INFO[Window(Weather).Property(Current.Wind)]</label>
             </control>
+            <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                <param name="top" value="0" />
+                <param name="left" value="0" />
+                <param name="right" value="0" />
+                <param name="bottom" value="0" />
+            </include>
         </control>
         <include content="weatherlist.daily.item.include">
             <param name="left" value="297" />
@@ -335,14 +333,6 @@
                 <width>100%</width>
                 <height>100%</height>
                 <texture border="5" colordiffuse="Panel">common/box.png</texture>
-            </control>
-            <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <right>0</right>
-                <bottom>0</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/border.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <include content="Weather_Fanart_Image">
                 <param name="bordertopbottom" value="0" />
@@ -395,6 +385,12 @@
                 <textcolor>PanelWhite100</textcolor>
                 <label>$INFO[Window(Weather).Property(Daily.$PARAM[day].Outlook)]</label>
             </control>
+            <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                <param name="top" value="0" />
+                <param name="left" value="0" />
+                <param name="right" value="0" />
+                <param name="bottom" value="0" />
+            </include>
         </control>
         </definition>
     </include>
@@ -596,50 +592,30 @@
             <param name="force_fallback" value="String.IsEmpty(Window(Weather).Property(Hourly.$PARAM[weatherfanartcode].FanartCode))" />
             <param name="FanartCode" value="$INFO[Window(Weather).Property(Hourly.$PARAM[weatherfanartcode].FanartCode)]" />
         </include>        
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <right>0</right>
-            <bottom>0</bottom>
-            <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/border.png</texture>
-            <visible>Skin.HasSetting(global.showborders)</visible>
-        </control>
+        <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+            <param name="top" value="0" />
+            <param name="left" value="0" />
+            <param name="right" value="0" />
+            <param name="bottom" value="0" />
+        </include>
     </include>
 
     <include name="weatherlist.weathermap">
         <control type="image">
             <width>1760</width>
-            <height>640</height>
-            <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
-            <visible>Skin.HasSetting(global.showborders)</visible>
-        </control>
-        <control type="image">
-            <left>1</left>
-            <top>1</top>
-            <right>1</right>
-            <bottom>1</bottom>
-            <width>1758</width>
-            <height>638</height>
+            <height>PosterH</height>
             <texture border="5" colordiffuse="Panel">common/box.png</texture>
         </control>
         <control type="image">
-            <left>1</left>
-            <top>1</top>
-            <right>1</right>
-            <bottom>1</bottom>
-            <width>1758</width>
-            <height>638</height>
-            <texture background="true">$INFO[Window.Property(Map.$PARAM[MapId].Area)]</texture>
+            <width>1760</width>
+            <height>PosterH</height>
+            <texture background="true" diffuse="diffuse/lovefilmthumb.png">$INFO[Window.Property(Map.$PARAM[MapId].Area)]</texture>
             <aspectratio>scale</aspectratio>
         </control>
         <control type="image">
-            <left>1</left>
-            <top>1</top>
-            <right>1</right>
-            <bottom>1</bottom>
-            <width>1758</width>
-            <height>638</height>
-            <texture background="true">$INFO[Window.Property(Map.$PARAM[MapId].Layer)]</texture>
+            <width>1760</width>
+            <height>PosterH</height>
+            <texture background="true" diffuse="diffuse/lovefilmthumb.png">$INFO[Window.Property(Map.$PARAM[MapId].Layer)]</texture>
             <aspectratio>scale</aspectratio>
             <colordiffuse>B0FFFFFF</colordiffuse>
             <animation type="Conditional" condition="true" reversible="false">
@@ -671,6 +647,12 @@
             <right>100</right>
             <texture>$INFO[Window.Property(Map.$PARAM[MapId].Legend)]</texture>
             <aspectratio align="right" aligny="bottom">keep</aspectratio>
+        </control>
+        <control type="image">
+            <width>1760</width>
+            <height>PosterH</height>
+            <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
+            <visible>Skin.HasSetting(global.showborders)</visible>
         </control>
     </include>
 
@@ -710,13 +692,9 @@
             <control type="group">
                 <visible>$PARAM[visible] | [!String.IsEmpty(Window.Property(Play.map$PARAM[MapId])) + Integer.isEqual(Control.GetLabel(99), $PARAM[LayerId])]</visible>
                 <control type="image">
-                    <left>1</left>
-                    <top>1</top>
-                    <right>1</right>
-                    <bottom>1</bottom>
-                    <width>1758</width>
-                    <height>638</height>
-                    <texture background="true">$INFO[Window.Property(Map.$PARAM[MapId].Layer.$PARAM[LayerId])]</texture>
+		            <width>1760</width>
+		            <height>PosterH</height>
+                    <texture diffuse="diffuse/lovefilmthumb.png" background="true">$INFO[Window.Property(Map.$PARAM[MapId].Layer.$PARAM[LayerId])]</texture>
                     <aspectratio>scale</aspectratio>
                     <colordiffuse>B0FFFFFF</colordiffuse>
                     <animation type="Conditional" condition="true" reversible="false">
@@ -739,7 +717,7 @@
 						<left>7</left>
 			            <bottom>7</bottom>
 			            <right>7</right>
-			            <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+			            <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
 		                <visible>Skin.HasSetting(global.showborders)</visible>
 			        </control>
 	                <control type="image">

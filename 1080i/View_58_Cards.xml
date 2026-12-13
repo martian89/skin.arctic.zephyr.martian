@@ -31,14 +31,15 @@
                             <bottom>10</bottom>
                             <texture colordiffuse="Dark4" border="5">common/box.png</texture>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <width>207</width>
-                            <height>310</height>
-                            <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture diffuse="diffuse/cardposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-                        </control>
+	                    <include content="Layout_Image_Icon">
+	                        <param name="image" value="$VAR[PosterImage]" />
+	                        <param name="aspectratio" value="scale" />
+	                        <param name="right" value="673" />
+                            <param name="border" value="false" />	                        
+	                        <param name="diffuse" value="diffuse/cardposter.png" />
+                            <param name="colordiffuse" value="Dark1" />
+	                        <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+	                    </include>
                         <control type="label">
                             <left>246</left>
                             <right>90</right>
@@ -79,7 +80,7 @@
                             <top>10</top>
                             <right>10</right>
                             <bottom>10</bottom>
-                            <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+                            <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                             <visible>Skin.HasSetting(global.showborders)</visible>
                         </control>
                         <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
@@ -94,14 +95,15 @@
                             <bottom>10</bottom>
                             <texture colordiffuse="Dark4" border="5">common/box.png</texture>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <width>400</width>
-                            <height>310</height>
-                            <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture diffuse="diffuse/cardthumb.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[LandscapeImage]</texture>
-                        </control>
+                        <include content="Layout_Image_Icon">
+                            <param name="image" value="$VAR[LandscapeImage]" />
+                            <param name="aspectratio" value="scale" />
+                            <param name="right" value="480" />
+                            <param name="border" value="false" />                           
+                            <param name="diffuse" value="diffuse/cardthumb.png" />
+                            <param name="colordiffuse" value="Dark1" />
+                            <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+                        </include>
                         <control type="label">
                             <left>440</left>
                             <right>90</right>
@@ -141,7 +143,7 @@
                             <top>10</top>
                             <right>10</right>
                             <bottom>10</bottom>
-                            <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+                            <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                             <visible>Skin.HasSetting(global.showborders)</visible>
                         </control>
                         <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
@@ -156,14 +158,15 @@
                             <bottom>10</bottom>
                             <texture colordiffuse="Dark1" border="5">common/box.png</texture>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <width>207</width>
-                            <height>310</height>
-                            <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture diffuse="diffuse/cardposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-                        </control>
+                        <include content="Layout_Image_Icon">
+                            <param name="image" value="$VAR[PosterImage]" />
+                            <param name="aspectratio" value="scale" />
+                            <param name="right" value="673" />
+                            <param name="border" value="false" />                           
+                            <param name="diffuse" value="diffuse/cardposter.png" />
+                            <param name="colordiffuse" value="Light1" />
+                            <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+                        </include>
                         <control type="label">
                             <left>246</left>
                             <right>90</right>
@@ -198,14 +201,9 @@
                             <selectedcolor>Light2</selectedcolor>
                             <label fallback="19055">$VAR[LabelYear]$VAR[LabelDuration,  •  ,]$VAR[RatingLabel,  •  ,]</label>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
+                        <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                            <param name="colordiffuse" value="Border" />
+                        </include>
                         <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
                             <param name="icon_center" value="52" />
                         </include>
@@ -218,14 +216,15 @@
                             <bottom>10</bottom>
                             <texture colordiffuse="Dark1" border="5">common/box.png</texture>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <width>400</width>
-                            <height>310</height>
-                            <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture diffuse="diffuse/cardthumb.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[LandscapeImage]</texture>
-                        </control>
+                        <include content="Layout_Image_Icon">
+                            <param name="image" value="$VAR[LandscapeImage]" />
+                            <param name="aspectratio" value="scale" />
+                            <param name="right" value="480" />
+                            <param name="border" value="false" />                           
+                            <param name="diffuse" value="diffuse/cardthumb.png" />
+                            <param name="colordiffuse" value="Light1" />
+                            <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+                        </include>
                         <control type="label">
                             <left>440</left>
                             <right>90</right>
@@ -260,14 +259,9 @@
                             <selectedcolor>Light2</selectedcolor>
                             <label fallback="19055">$VAR[LabelYear]$VAR[LabelDuration,  •  ,]$VAR[RatingLabel,  •  ,]</label>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
+                        <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                            <param name="colordiffuse" value="Border" />
+                        </include>
                         <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
                             <param name="icon_center" value="52" />
                         </include>
