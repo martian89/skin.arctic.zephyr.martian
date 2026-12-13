@@ -659,7 +659,7 @@
                 <visible>Player.HasVideo + !ControlGroup(301).HasFocus()</visible>
             </control>
             <control type="image">
-                <texture border="4" colordiffuse="Box2" infill="false">common/border.png</texture>
+                <texture border="4" colordiffuse="Border" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
         </control>
@@ -683,20 +683,9 @@
             </include>
             <visible>$PARAM[visible]</visible>
             <visible>Player.HasVideo + !VideoPlayer.Content(livetv) + !VideoPlayer.Content(musicvideos)</visible>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture border="10" infill="false">common/nofocus-shadow36.png</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="Fallback" diffuse="diffuse/wall.png">common/white.png</texture>
-            </control>
+            <include content="Layout_Image_Background">
+                <param name="diffuse" value="diffuse/wall.png" />
+            </include>
             <control type="image">
                 <left>10</left>
                 <top>10</top>
@@ -705,14 +694,7 @@
                 <aspectratio scalediffuse="false">scale</aspectratio>
                 <texture diffuse="diffuse/wall.png" background="true" fallback="DefaultMovies.png">$VAR[PlayerPoster]</texture>
             </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/border.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
+            <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
         </control>
         </definition>
     </include>
@@ -736,20 +718,9 @@
             </include>
             <visible>$PARAM[visible]</visible>
             <visible>Player.HasAudio | VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)</visible>
-            <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <right>0</right>
-                <bottom>0</bottom>
-                <texture border="10" infill="false">common/nofocus-shadow36.png</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="Fallback" diffuse="diffuse/wall.png">common/white.png</texture>
-            </control>
+            <include content="Layout_Image_Background">
+                <param name="diffuse" value="diffuse/wall.png" />
+            </include>
             <control type="image">
                 <left>10</left>
                 <top>10</top>
@@ -758,14 +729,7 @@
                 <aspectratio scalediffuse="false">keep</aspectratio>
                 <texture diffuse="diffuse/wall.png" background="true" fallback="$PARAM[fallback_image]">$VAR[PlayerPoster]</texture>
             </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/border.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
+            <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
         </control>
         </definition>
     </include>

@@ -14,7 +14,7 @@
             <include condition="$PARAM[animation]">Animation.ZoomIn</include>
             <include condition="$PARAM[animation]">Animation.FadeOut</include>
             <control type="image">
-                <include condition="!Skin.HasSetting(DisableShadows)">Def_Shadow24</include>
+                <include condition="!Skin.HasSetting(DisableShadows)">Def_Shadow_24</include>
                 <texture colordiffuse="White100" border="16">common/box.png</texture>
             </control>
         </definition>
@@ -57,7 +57,7 @@
     <include name="Dialog_Standard_Image">
         <param name="image"/>      
         <param name="visible" default="true" />      
-        <param name="default_icon" default="false" />      
+        <param name="is_defaulticon" default="false" />      
         <param name="top" default="347" />      
         <param name="flipx" default="false" />
 
@@ -69,7 +69,7 @@
                 <height>450</height>
                 <texture fallback="DefaultAddonNone.png" flipx="true">$PARAM[image]</texture>
                 <aspectratio align="center" aligny="bottom">keep</aspectratio>
-                <visible>$PARAM[visible] + $PARAM[flipx] + !$PARAM[default_icon]</visible>
+                <visible>$PARAM[visible] + $PARAM[flipx] + !$PARAM[is_defaulticon]</visible>
             </control>
             <control type="image">
                 <right>DialogPad</right>
@@ -78,7 +78,7 @@
                 <height>450</height>
                 <texture colordiffuse="Black70" flipx="true" fallback="DefaultAddonNone.png">$PARAM[image]</texture>
                 <aspectratio align="center" aligny="bottom">keep</aspectratio>
-                <visible>$PARAM[visible] + $PARAM[flipx] + $PARAM[default_icon]</visible>
+                <visible>$PARAM[visible] + $PARAM[flipx] + $PARAM[is_defaulticon]</visible>
             </control>
             <control type="image">
                 <right>DialogPad</right>
@@ -87,7 +87,7 @@
                 <height>450</height>
                 <texture fallback="DefaultAddonNone.png">$PARAM[image]</texture>
                 <aspectratio align="center" aligny="bottom">keep</aspectratio>
-                <visible>$PARAM[visible] + !$PARAM[flipx] + !$PARAM[default_icon]</visible>
+                <visible>$PARAM[visible] + !$PARAM[flipx] + !$PARAM[is_defaulticon]</visible>
             </control>
             <control type="image">
                 <right>DialogPad</right>
@@ -96,7 +96,7 @@
                 <height>450</height>
                 <texture colordiffuse="Black70" fallback="DefaultAddonNone.png">$PARAM[image]</texture>
                 <aspectratio align="center" aligny="bottom">keep</aspectratio>
-                <visible>$PARAM[visible] + !$PARAM[flipx] + $PARAM[default_icon]</visible>
+                <visible>$PARAM[visible] + !$PARAM[flipx] + $PARAM[is_defaulticon]</visible>
             </control>
         </definition>    
     </include>
@@ -220,7 +220,7 @@
         <param name="itemlayout_h" default="69"/>
         <param name="indicators" default="true" />      
         <param name="item_selected" default="ListItem.IsSelected" />
-        <param name="default_icon" default="false" />      
+        <param name="is_defaulticon" default="false" />      
         <param name="textcolor" default="Black70" />      
         <param name="altfocus" default="false" />
         <definition>
@@ -235,7 +235,7 @@
                 <param name="item_h" value="$PARAM[item_h]" />
                 <param name="indicators" value="$PARAM[indicators]" />      
                 <param name="item_selected" value="$PARAM[item_selected]"  />
-                <param name="default_icon" value="$PARAM[default_icon]"  />      
+                <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
                 <param name="textcolor" value="$PARAM[textcolor]" />      
                 <param name="misc" value="$PARAM[misc]"/>
                 <param name="altfocus" value="$PARAM[altfocus]"/>
@@ -284,7 +284,7 @@
 		<param name="colordiffuse" default="Black70" />
 		<param name="selected" default="true" />
 		<param name="icon" default="$INFO[ListItem.Icon]" />
-		<param name="default_icon" default="false" />
+		<param name="is_defaulticon" default="false" />
 		<definition>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -293,7 +293,7 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">scale</aspectratio>
 		        <texture diffuse="diffuse/dialogselect.png" fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>!Skin.HasSetting(global.hidecirles) + [$PARAM[selected] | !$PARAM[default_icon]]</visible>
+		        <visible>!Skin.HasSetting(global.hidecirles) + [$PARAM[selected] | !$PARAM[is_defaulticon]]</visible>
 		    </control>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -302,7 +302,7 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">scale</aspectratio>
 		        <texture colordiffuse="$PARAM[colordiffuse]" diffuse="diffuse/dialogselect.png" fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>!Skin.HasSetting(global.hidecirles) + !$PARAM[selected] + $PARAM[default_icon]</visible>
+		        <visible>!Skin.HasSetting(global.hidecirles) + !$PARAM[selected] + $PARAM[is_defaulticon]</visible>
 		    </control>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -311,7 +311,7 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">keep</aspectratio>
 		        <texture fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>Skin.HasSetting(global.hidecirles) + [$PARAM[selected] | !$PARAM[default_icon]]</visible>
+		        <visible>Skin.HasSetting(global.hidecirles) + [$PARAM[selected] | !$PARAM[is_defaulticon]]</visible>
 		    </control>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -320,14 +320,14 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">keep</aspectratio>
 		        <texture colordiffuse="$PARAM[colordiffuse]" fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>Skin.HasSetting(global.hidecirles) + !$PARAM[selected] + $PARAM[default_icon]</visible>
+		        <visible>Skin.HasSetting(global.hidecirles) + !$PARAM[selected] + $PARAM[is_defaulticon]</visible>
 		    </control>
 		    <control type="image">
 		        <top>$PARAM[border_offset_y]</top>
 		        <left>$PARAM[border_offset_x]</left>
 		        <width>$PARAM[border_width]</width>
 		        <height>$PARAM[border_width]</height>
-		        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
+		        <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
 		        <visible>Skin.HasSetting(global.showborders) + Skin.HasSetting(global.hidecirles)</visible>
 		    </control>	
 		</definition>
@@ -427,7 +427,7 @@
     
     <include name="Dialog_ThumbnailList_Layout">
     	<param name="icon" default="$VAR[Image_ListItem_DialogSelect]"/>
-    	<param name="default_icon" default="false" />
+    	<param name="is_defaulticon" default="false" />
         <param name="textcolor" />
     	<param name="indicators" />
     	<param name="item_selected" default="ListItem.IsSelected" />
@@ -437,7 +437,7 @@
                 <param name="item_h" value="$PARAM[item_h]" />
             </include>
 			<include content="Dialog_List_Layout_Icon">
-		        <param name="default_icon" value="$PARAM[default_icon]"  />      
+		        <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
 		        <param name="selected" value="$PARAM[selected]"/>
 				<param name="icon" value="$PARAM[icon]" />
 			</include>	
@@ -565,7 +565,7 @@
             <height>$PARAM[height]</height>
             <width>$PARAM[width]</width>
             <control type="image">
-                <include condition="!Skin.HasSetting(DisableShadows)">Def_Shadow24</include>
+                <include condition="!Skin.HasSetting(DisableShadows)">Def_Shadow_24</include>
                 <texture colordiffuse="White100" border="16">common/box.png</texture>
             </control>
         </definition>
@@ -699,16 +699,9 @@
                     <left>$PARAM[image_offset_x]</left>
                     <control type="group">
                         <height>$PARAM[image_h]</height>
-                        <control type="image">
-                            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
-                        </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="Black12" border="4" background="true">common/box.png</texture>
-                        </control>
+                        <include content="Layout_Image_Background">
+                            <param name="colordiffuse" value="Black12" />
+                        </include>
                         <control type="image">
                             <left>10</left>
                             <top>10</top>
@@ -726,14 +719,7 @@
                             <texture colordiffuse="D9333333">common/black-back.png</texture>
                             <visible>$PARAM[title_overlay]</visible>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/border.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
+                        <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
                     </control>
                     <control type="group">
                         <include content="def_top" condition="$PARAM[title_overlay]">
@@ -757,16 +743,9 @@
                     <left>$PARAM[image_offset_x]</left>
                     <control type="group">
                         <height>$PARAM[image_h]</height>
-                        <control type="image">
-                            <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
-                        </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="Black12" border="4" background="true">common/box.png</texture>
-                        </control>
+                        <include content="Layout_Image_Background">
+                            <param name="colordiffuse" value="Black12" />
+                        </include>
                         <control type="image">
                             <left>10</left>
                             <top>10</top>
@@ -784,14 +763,7 @@
                             <texture colordiffuse="D9333333">common/black-back.png</texture>
                             <visible>$PARAM[title_overlay]</visible>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/border.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
+                        <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
                         <include content="Def_SelectBox">
                             <param name="id" value="$PARAM[control_id]"/>
                         </include>

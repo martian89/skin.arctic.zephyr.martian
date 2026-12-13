@@ -189,35 +189,16 @@
                 <visible>[!Skin.HasSetting(56media.low) + Control.IsVisible(56)] | !Control.IsVisible(56)</visible>
                 <control type="group">
                     <visible>$PARAM[visible]</visible>
-                    <control type="image">
-                        <width>100%</width>
-                        <height>100%</height>
-                        <texture border="10" infill="false">common/nofocus-shadow36.png</texture>
-                    </control>
-                    <control type="image">
-                        <left>10</left>
-                        <top>10</top>
-                        <right>10</right>
-                        <bottom>10</bottom>
-                        <texture colordiffuse="Fallback" border="4" background="true">diffuse/pvrinfo.png</texture>
-                    </control>
-                    <control type="image">
-                        <left>10</left>
-                        <top>10</top>
-                        <right>10</right>
-                        <bottom>10</bottom>
-                        <fadetime>PosterFanartFadetime</fadetime>
-                        <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-                        <texture diffuse="diffuse/pvrinfo.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[LandscapeImage_Parent]</texture>
-                    </control>
-                    <control type="image">
-                        <left>10</left>
-                        <top>10</top>
-                        <right>10</right>
-                        <bottom>10</bottom>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/border.png</texture>
-                        <visible>Skin.HasSetting(global.showborders)</visible>
-                    </control>
+                    <include content="Layout_Image_Background">
+                        <param name="texture" value="diffuse/pvrinfo.png" />
+                    </include>
+		            <include content="Layout_Image_Icon">
+		                <param name="image" value="$VAR[LandscapeImage_Parent]" />
+		                <param name="aspectratio" value="scale" />
+		                <param name="fadetime" value="PosterFanartFadetime" />
+		                <param name="diffuse" value="diffuse/pvrinfo.png" />
+		                <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+		            </include>
                 </control>
             </control>
             <control type="group">

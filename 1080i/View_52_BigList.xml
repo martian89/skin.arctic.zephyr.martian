@@ -69,7 +69,7 @@
                         <right>9</right>
                         <top>0</top>
                         <bottom>9</bottom>
-                        <texture border="4" colordiffuse="Box2" infill="false">common/border.png</texture>
+                        <texture border="4" colordiffuse="Border" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                 </itemlayout>
@@ -87,7 +87,7 @@
                         <right>9</right>
                         <top>0</top>
                         <bottom>9</bottom>
-                        <texture border="4" colordiffuse="Box2" infill="false">common/border.png</texture>
+                        <texture border="4" colordiffuse="Border" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                 </focusedlayout>
@@ -225,33 +225,20 @@
             <left>0</left>
             <width>120</width>
             <height>120</height>
-	        <include content="Layout_Image">
+	        <include content="Layout_Image_Icon" condition="!Skin.HasSetting(global.hidecirles)">
 	            <param name="border" value="false" /> 
 	            <param name="aspectratio" value="scale" /> 
-	            <param name="icon_aspectratio" value="scale" /> 
 	            <param name="diffuse" value="common/circle.png" />
-	            <param name="genre_bordersize" value="24" />
-	            <param name="visible">!Skin.HasSetting(global.hidecirles) + !String.IsEqual(ListItem.DBType,studio) + !$EXP[IsDefaultIcon]</param>
+	            <param name="icon_genre_bordersize" value="24" />
+                <param name="colordiffuse" value="$PARAM[icon_color]" />
+                <param name="is_main_artwork" value="$EXP[HasArtworkPoster]" />
 	        </include>        
-	        <include content="Layout_Image">
+            <include content="Layout_Image_Icon" condition="Skin.HasSetting(global.hidecirles)">
 	            <param name="border" value="false" /> 
 	            <param name="aspectratio" value="keep" /> 
-	            <param name="genre_bordersize" value="24" />
+	            <param name="icon_genre_bordersize" value="24" />
 	            <param name="colordiffuse" value="$PARAM[icon_color]" />
-	            <param name="visible">!Skin.HasSetting(global.hidecirles) + $EXP[IsDefaultIcon]</param>
-	        </include>        
-	        <include content="Layout_Image">
-	            <param name="border" value="false" /> 
-	            <param name="aspectratio" value="keep" /> 
-	            <param name="genre_bordersize" value="24" />
-	            <param name="colordiffuse" value="$PARAM[icon_color]" />
-	            <param name="visible">Skin.HasSetting(global.hidecirles) + $EXP[IsDefaultIcon]</param>
-	        </include>
-	        <include content="Layout_Image">
-	            <param name="border" value="false" /> 
-	            <param name="aspectratio" value="keep" /> 
-	            <param name="genre_bordersize" value="24" />
-	            <param name="visible">[Skin.HasSetting(global.hidecirles) | String.IsEqual(ListItem.DBType,studio)] + !$EXP[IsDefaultIcon]</param>
+                <param name="is_main_artwork" value="$EXP[HasArtworkPoster]" />
 	        </include>
         </control>
     </include>

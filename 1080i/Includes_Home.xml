@@ -33,7 +33,7 @@
                     <width>100%</width>
                     <height>1</height>
                     <top>239</top>
-                    <texture flipy="true" colordiffuse="BoxHomerow">common/sch2.png</texture>
+                    <texture flipy="true" colordiffuse="BorderHomerow">common/sch2.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
             </control>
@@ -79,7 +79,7 @@
                 <top>7</top>
                 <right>7</right>
                 <bottom>7</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <control type="group">
@@ -160,7 +160,7 @@
                 <top>7</top>
                 <right>7</right>
                 <bottom>7</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <control type="group">
@@ -229,7 +229,7 @@
                 <right>8</right>
                 <height>85</height>
                 <bottom>0</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <control type="image">
@@ -350,7 +350,7 @@
                 <top>7</top>
                 <width>435</width>
                 <height>102</height>
-                <texture colordiffuse="BoxNotification" border="4" infill="false">common/border.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <include>BusySpinner</include>
@@ -397,7 +397,7 @@
                     <right>9</right>
                     <top>4</top>
                     <height>326</height>
-                    <texture colordiffuse="BoxWidget" border="4" infill="false">common/border.png</texture>
+                    <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="image">
@@ -501,7 +501,7 @@
                     <right>9</right>
                     <top>4</top>
                     <height>326</height>
-                    <texture colordiffuse="BoxWidget" border="4" infill="false">common/border.png</texture>
+                    <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="image">
@@ -606,7 +606,7 @@
                     <right>9</right>
                     <top>4</top>
                     <height>326</height>
-                    <texture colordiffuse="BoxWidget" border="4" infill="false">common/border.png</texture>
+                    <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="image">
@@ -723,7 +723,7 @@
                         <width>100%</width>
                         <height>1</height>
                         <bottom>220</bottom>
-                        <texture flipy="true" colordiffuse="BoxHomerow">common/sch2.png</texture>
+                        <texture flipy="true" colordiffuse="BorderHomerow">common/sch2.png</texture>
                     </control>
                 </control>
             </control>
@@ -1169,7 +1169,7 @@
                 <top>10</top>
                 <right>10</right>
                 <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
         </control>		
@@ -1216,7 +1216,7 @@
                         <width>100%</width>
                         <height>1</height>
                         <bottom>220</bottom>
-                        <texture flipy="true" colordiffuse="BoxHomerow">common/sch2.png</texture>
+                        <texture flipy="true" colordiffuse="BorderHomerow">common/sch2.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                 </control>
@@ -1805,20 +1805,9 @@
         <control type="group">
             <width>666</width>
             <height>100%</height>
-            <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <right>0</right>
-                <bottom>0</bottom>
-                <texture border="11" background="true" infill="false">common/nofocus-shadow36.png</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture border="5" colordiffuse="Panel">common/box.png</texture>
-            </control>
+            <include content="Layout_Image_Background">
+                <param name="colordiffuse" value="Panel" />
+            </include>
             <include content="Weather_Fanart_Image">
                 <param name="FanartCode" value="$INFO[Window(Weather).Property(Daily.$PARAM[day].FanartCode)]"/>
                 <param name="bordertopbottom" value="9"/>
@@ -1867,14 +1856,7 @@
                 <textcolor>PanelWhite100</textcolor>
                 <label>$INFO[Window(Weather).Property(Daily.$PARAM[day].Outlook)]</label>
             </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/border.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
+            <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
         </control>		
 	</include>
 	
