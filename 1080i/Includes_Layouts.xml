@@ -449,18 +449,17 @@
         <param name="icon" default="$VAR[BannerImage]"/>
         <param name="diffuse" default="diffuse/widgetbanner.png" />
         <param name="indicators" default="true" />
+        <param name="default_bordersize" default="-40" />
         <definition>
             <control type="group">
                 <height>$PARAM[item_h]</height>
                 <include>Layout_Image_Background</include>
-		        <control type="image">
-		            <left>10</left>
-		            <top>10</top>
-		            <right>10</right>
-		            <bottom>10</bottom>
-		            <aspectratio scalediffuse="false">scale</aspectratio>
-		            <texture diffuse="$PARAM[diffuse]" background="true" fallback="$VAR[Image_Fallback_Icon]">$PARAM[icon]</texture>
-		        </control>
+	            <include content="Layout_Image_Icon">
+	                <param name="image" value="$PARAM[icon]" />
+	                <param name="diffuse" value="$PARAM[diffuse]" />
+	                <param name="is_main_artwork" value="[!String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.banner)) | !String.IsEmpty(ListItem.Art(fanart))]" />
+	                <param name="icon_default_bordersize" value="$PARAM[default_bordersize]" />
+	            </include>
 		        <control type="image">
 		            <width>500</width>
 		            <right>30</right>
@@ -471,7 +470,6 @@
 		            <visible>String.IsEmpty(ListItem.Art(banner)) + String.IsEmpty(ListItem.Art(tvshow.banner))</visible>
 		        </control>
                 <include condition="$PARAM[indicators] + !Skin.HasSetting(hide.markers)">IndicatorPoster</include> 
-                <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
                 <include content="Layout_Image_Reflection" condition="$PARAM[reflections]">
                     <param name="image" value="$PARAM[icon]" />
                     <param name="item_h" value="$PARAM[item_h]" />
