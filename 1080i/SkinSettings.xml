@@ -666,7 +666,6 @@
                             <selected>!Skin.HasSetting(global.hidefanart)</selected>
                             <onclick>Skin.ToggleSetting(global.hidefanart)</onclick>
                             <onclick condition="!Skin.HasSetting(global.hidefanart)">Skin.Reset(TMDbHelper.EnableBlur)</onclick>
-                            <onclick condition="!Skin.HasSetting(global.hidefanart)">Skin.Reset(EnableBlur)</onclick>
                         </control>
                         <control type="radiobutton" id="9305" description="Animate Fanart">
                             <width>1360</width>
@@ -723,7 +722,6 @@
                         <control type="grouplist" id="9311">
                             <visible>String.IsEqual(Window.Property(content),2)</visible>
                             <visible>!Skin.HasSetting(global.hidefanart)</visible>
-                            <visible>$EXP[TMDbHelperDataEnabled]</visible>
                             <orientation>horizontal</orientation>
                             <enable>false</enable>
                             <height>70</height>
@@ -752,11 +750,6 @@
                             
                             <!-- Create default blur image -->
                             <onclick condition="!Skin.HasSetting(TMDbHelper.EnableBlur)">RunScript(plugin.video.themoviedb.helper,blur_image='"$VAR[Image_SimpleBackground]"')</onclick>
-                            
-                            <!-- Enable/disable blur settings -->
-                            <onclick condition="!Skin.HasSetting(TMDbHelper.EnableBlur)">Skin.SetBool(EnableBlur)</onclick>
-                            <onclick condition="Skin.HasSetting(TMDbHelper.EnableBlur)">Skin.Reset(EnableBlur)</onclick>                    
-                            <visible>$EXP[TMDbHelperDataEnabled]</visible>
                         </control>
                         <control type="button" id="9313">
                             <width>1360</width>
@@ -765,9 +758,8 @@
                             <visible>String.IsEqual(Window.Property(content),2)</visible>
                             <onclick>ActivateWindow(1134)</onclick>
                             <onfocus>Skin.Reset(NoBlurFoto)</onfocus>
-                            <enable>Skin.HasSetting(TMDbHelper.EnableBlur) + Skin.HasSetting(EnableBlur)</enable>
+                            <enable>Skin.HasSetting(TMDbHelper.EnableBlur)</enable>
                             <visible>!Skin.HasSetting(global.hidefanart)</visible>
-                            <visible>$EXP[TMDbHelperDataEnabled]</visible>
                         </control>         
                     </control>
 
@@ -2151,8 +2143,6 @@
                             <label>31440</label>
                             <selected>Skin.HasSetting(TMDbHelper.Service)</selected>
                             <onclick>Skin.ToggleSetting(TMDbHelper.Service)</onclick>
-                            <onclick condition="Skin.HasSetting(TMDbHelper.Service)">Skin.Reset(TMDbHelper.EnableBlur)</onclick>
-                            <onclick condition="!Skin.HasSetting(TMDbHelper.Service) + Skin.HasSetting(EnableBlur)">Skin.SetBool(TMDbHelper.EnableBlur)</onclick>
                             <onclick>ClearProperty(TMDbHelper.ListItem.base_tvshowtitle,Home)</onclick>
 					        <onclick>ClearProperty(TMDbHelper.ListItem.base_plot,Home)</onclick>
 					        <onclick>ClearProperty(TMDbHelper.ListItem.base_poster,Home)</onclick>
