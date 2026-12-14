@@ -10,10 +10,10 @@
 
     <timer>
         <name>plotoverlaytimer</name>
-        <description>Show plot overlay after 5 second delay</description>
+        <description>Show plot overlay after 3 second delay</description>
         <start reset="true">Skin.HasSetting(furniture.overlayinfo) + Window.IsVisible(MyVideoNav.xml)</start>
         <reset>Skin.HasSetting(furniture.overlayinfo) + Window.IsVisible(MyVideoNav.xml) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(plotoverlaytimer), 1)</reset>
-        <stop>!Window.IsVisible(MyVideoNav.xml) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(plotoverlaytimer), 5)</stop>
+        <stop>!Window.IsVisible(MyVideoNav.xml) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(plotoverlaytimer), 3)</stop>
         <onstop condition="Window.IsVisible(MyVideoNav.xml) + [String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,set) | String.IsEqual(ListItem.DBTYPE,season)] + ![Window.IsVisible(script-skinshortcuts.xml) | Window.IsVisible(DialogConfirm.xml) | Window.IsVisible(DialogBusy.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(DialogContextMenu.xml) | Window.IsVisible(DialogButtonMenu.xml) | Window.IsVisible(DialogVideoInfo.xml) | ControlGroup(9000).HasFocus()] + ![Skin.HasSetting(home.netflix.autoplay.trailer) + [Control.IsVisible(521) | Control.IsVisible(522)]] + ![!String.IsEmpty(Window(home).Property(TrailerPath2)) + !String.IsEmpty(Window(home).Property(TrailerPath)) + String.IsEmpty(Player.FileNameAndPath)] + ![String.IsEqual(Window(home).Property(TrailerPath2),Player.FileNameAndPath) + !String.IsEmpty(Player.FileNameAndPath)]">SetFocus(9601)</onstop>
     </timer>
 
