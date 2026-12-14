@@ -1,7 +1,11 @@
 <window>
     <defaultcontrol always="true">9101</defaultcontrol>
     <backgroundcolor>0</backgroundcolor>
-    <onload condition="System.AddonIsEnabled(script.skin.info.service)">RunScript(script.skin.info.service,action=get_setting,setting=lookandfeel.skincolors)</onload>
+    <onload>RunScript(plugin.video.themoviedb.helper,kodi_setting=lookandfeel.skincolors,property=lookandfeel.skincolors)</onload>
+    <!-- 
+    <onload>RunScript(plugin.video.themoviedb.helper,kodi_setting=lookandfeel.skintheme,property=lookandfeel.skintheme)</onload>
+    <onload>RunScript(plugin.video.themoviedb.helper,kodi_setting=lookandfeel.font,property=lookandfeel.font)</onload>
+    -->
     <controls>
         <include>GlobalBackground</include>
         <include>Furniture_Header</include>
@@ -1123,16 +1127,6 @@
                                 <label>31078</label>
                             </control>
                         </control>
-                        <control type="radiobutton" id="9602" description="Autocolor">
-                            <width>1360</width>
-                            <visible>String.IsEqual(Window.Property(content),3)</visible>
-                            <include>DefSettingsButtonGradientSkinSettings</include>
-                            <label>$LOCALIZE[31680] $LOCALIZE[14013] $LOCALIZE[33027]/$LOCALIZE[33028]</label>
-                            <selected>Skin.HasSetting(daynight.autocolor)</selected>
-                            <onclick>Skin.ToggleSetting(daynight.autocolor)</onclick>
-                            <visible>System.AddonIsEnabled(script.arctic.zephyr.martian.autocolors)</visible>
-                            <visible>!System.AddonIsEnabled(script.skin.info.service)</visible>
-                        </control>
                         <control type="button" id="9603" description="Color Theme">
                             <width>1360</width>
                             <visible>String.IsEqual(Window.Property(content),3)</visible>
@@ -1140,16 +1134,6 @@
                             <label>$LOCALIZE[31680]</label>
                             <label2>$VAR[Label_ColorScheme]</label2>
                             <onclick>SetProperty(includesetting,SkinColors,home)</onclick>
-                            <onclick>ActivateWindow(1130)</onclick>
-                            <visible>System.AddonIsEnabled(script.skin.info.service)</visible>
-                        </control>
-                        <control type="button" id="9604" description="Set Colour Presets">
-                            <width>1360</width>
-                            <visible>String.IsEqual(Window.Property(content),3)</visible>
-                            <include>DefSettingsButtonGradientSkinSettings</include>
-                            <label>$LOCALIZE[31679]</label>
-                            <label2>$VAR[Label_ColorSetting]</label2>
-                            <onclick>SetProperty(includesetting,ColorSettings,home)</onclick>
                             <onclick>ActivateWindow(1130)</onclick>
                         </control>
                         <control type="grouplist" id="9650">
@@ -1167,13 +1151,22 @@
                                 <label>31967</label>
                             </control>
                         </control>
+                        <control type="button" id="9604" description="Set Colour Presets">
+                            <width>1360</width>
+                            <visible>String.IsEqual(Window.Property(content),3)</visible>
+                            <include>DefSettingsButtonGradientSkinSettings</include>
+                            <label>$LOCALIZE[31679]</label>
+                            <label2>$VAR[Label_ColorSetting]</label2>
+                            <onclick>SetProperty(includesetting,ColorSettings,home)</onclick>
+                            <onclick>ActivateWindow(1130)</onclick>
+                        </control>
                         <control type="radiobutton" id="9651" description="Set Custom Highlight Colour">
                             <width>1360</width>
                             <visible>String.IsEqual(Window.Property(content),3)</visible>
                             <include content="DefContextButtonColorbox">
                                 <param name="colorcode" value="$VAR[ColorHighlight]"/>
                             </include>
-                            <label>$LOCALIZE[31965]</label>
+                            <label>$LOCALIZE[31297]$LOCALIZE[31965]</label>
                             <onclick condition="!Skin.HasSetting(EnableMonochromeHighlight)">SetProperty(gradient,$VAR[ColorGradient],home)</onclick>
 	                        <onclick>Skin.SetColor(focuscolor.name,31699,$VAR[ColorHighlight],special://skin/extras/colors.xml)</onclick>
                         </control>
@@ -1181,7 +1174,7 @@
                             <width>1360</width>
                             <visible>String.IsEqual(Window.Property(content),3)</visible>
                             <include>DefSettingsButtonGradientSkinSettings</include>
-                            <label>31953</label>
+                            <label>$LOCALIZE[31297]$LOCALIZE[31953]</label>
                             <selected>!Skin.HasSetting(EnableMonochromeHighlight)</selected>
                             <onclick>Skin.ToggleSetting(EnableMonochromeHighlight)</onclick>
                         </control>
@@ -1200,7 +1193,7 @@
                             <width>1360</width>
                             <visible>String.IsEqual(Window.Property(content),3)</visible>
                             <include>DefSettingsButtonGradientSkinSettings</include>
-                            <label>31110</label>
+                            <label>$LOCALIZE[31297]$LOCALIZE[31110]</label>
                             <label2>$VAR[Label_BackgroundImage]</label2>
                             <onclick>SetProperty(includesetting,BackgroundImageSettings,home)</onclick>
                             <onclick>ActivateWindow(1130)</onclick>
