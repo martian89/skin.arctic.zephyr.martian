@@ -22,16 +22,16 @@
                     <viewtype label="31263">list</viewtype>
                     <scrolltime>200</scrolltime>
                     <itemlayout height="341" width="372" condition="!Skin.HasSetting(pics.layout.fanart)">
-                        <include>Itemlayout_Pics_501</include>
+                        <include content="Pics_501_Layout"><param name="selected" value="false"></param></include>
                     </itemlayout>
                     <itemlayout height="341" width="557" condition="Skin.HasSetting(pics.layout.fanart)">
-                        <include>Itemlayout_Pics_501</include>
+                        <include content="Pics_501_Layout"><param name="selected" value="false"></param></include>
                     </itemlayout>
                     <focusedlayout height="341" width="372" condition="!Skin.HasSetting(pics.layout.fanart)">
-                        <include>Focuslayout_Pics_501</include>
+                        <include content="Pics_501_Layout"><param name="selected" value="true"></param></include>
                     </focusedlayout>
                     <focusedlayout height="341" width="557" condition="Skin.HasSetting(pics.layout.fanart)">
-                        <include>Focuslayout_Pics_501</include>
+                        <include content="Pics_501_Layout"><param name="selected" value="true"></param></include>
                     </focusedlayout>
                 </control>
                 <include content="Furniture_Scrollbar">
@@ -45,110 +45,39 @@
         </control>
     </include>
 
-    <include name="Itemlayout_Pics_501">
-        <control type="image">
-            <left>4</left>
+    <include name="Pics_501_Layout">
+        <control type="group">
             <top>0</top>
+            <left>4</left>
             <right>15</right>
             <bottom>22</bottom>
-            <texture border="10" background="true" infill="false">common/shadow-10.png</texture>
-        </control>
-        <control type="image">
-            <left>14</left>
-            <top>10</top>
-            <right>25</right>
-            <bottom>32</bottom>
-            <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-        </control>
-        <control type="image">
-            <left>14</left>
-            <top>10</top>
-            <right>25</right>
-            <bottom>32</bottom>
-            <aspectratio scalediffuse="false">scale</aspectratio>
-            <texture diffuse="diffuse/widgetfanart.png" background="true">$VAR[ThumbImage]</texture>
-        </control>
-        <control type="image">
-            <left>14</left>
-            <right>25</right>
-            <bottom>32</bottom>
-            <height>60</height>
-            <texture border="15" colordiffuse="df000000">common/white.png</texture>
-        </control>
-        <control type="label">
-            <left>14</left>
-            <right>25</right>
-            <bottom>34</bottom>
-            <height>60</height>
-            <align>center</align>
-            <font>Tiny</font>
-            <label>$INFO[ListItem.Label]</label>
-            <textcolor>PanelWhite70</textcolor>
-        </control>
-        <control type="image">
-            <left>14</left>
-            <top>10</top>
-            <right>25</right>
-            <bottom>32</bottom>
-            <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-            <visible>Skin.HasSetting(global.showborders)</visible>
-        </control>
-    </include>
-
-    <include name="Focuslayout_Pics_501">
-        <control type="group">
-            <control type="image">
-                <left>4</left>
-                <top>0</top>
-                <right>15</right>
-                <bottom>22</bottom>
-                <texture border="10" background="true" infill="false">common/shadow-10.png</texture>
-            </control>
-            <control type="image">
-                <left>14</left>
-                <top>10</top>
-                <right>25</right>
-                <bottom>32</bottom>
-                <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-            </control>
-            <control type="image">
-                <left>14</left>
-                <top>10</top>
-                <right>25</right>
-                <bottom>32</bottom>
-                <aspectratio scalediffuse="false">scale</aspectratio>
-                <texture diffuse="diffuse/widgetfanart.png" background="true">$VAR[ThumbImage]</texture>
-            </control>
-            <control type="image">
-                <left>14</left>
-                <right>25</right>
-                <bottom>32</bottom>
-                <height>60</height>
-                <texture border="15" colordiffuse="df000000">common/white.png</texture>
-            </control>
-            <control type="label">
-                <left>14</left>
-                <right>25</right>
-                <bottom>34</bottom>
-                <height>60</height>
-                <align>center</align>
-                <font>Tiny</font>
-                <label>$INFO[ListItem.Label]</label>
-                <textcolor>PanelWhite70</textcolor>
-            </control>
-            <control type="image">
-                <left>13</left>
-                <top>9</top>
-                <right>24</right>
-                <bottom>31</bottom>
-                <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
-            <include content="Def_SelectBox">
+            <include>Layout_Image_Background</include>
+            <include content="Layout_Image_Icon">
+                <param name="image" value="$VAR[ThumbImage]" />
+                <param name="diffuse" value="diffuse/widgetfanart.png" />
+                <param name="is_main_artwork" value="$EXP[HasArtThumbnail]" />
+                <param name="border" value="false" />
+            </include>        
+	        <control type="image">
+	            <left>10</left>
+	            <right>10</right>
+	            <bottom>10</bottom>
+	            <height>60</height>
+	            <texture border="15" colordiffuse="df000000">common/white.png</texture>
+	        </control>
+	        <control type="label">
+	            <left>10</left>
+	            <right>10</right>
+	            <bottom>12</bottom>
+	            <height>60</height>
+	            <align>center</align>
+	            <font>Tiny</font>
+	            <label>$INFO[ListItem.Label]</label>
+	            <textcolor>PanelWhite70</textcolor>
+	        </control>
+            <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
+            <include content="Def_SelectBox" condition="$PARAM[selected]">
                 <param name="id" value="501" />
-                <param name="left" value="6" />
-                <param name="right" value="17" />
-                <param name="bottom" value="24" />
             </include>
         </control>
     </include>
