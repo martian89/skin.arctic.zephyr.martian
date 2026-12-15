@@ -89,236 +89,135 @@
                 </control>
             </control>
             <control type="group">
-                <animation effect="slide" start="0,0" end="-737,0" time="200" condition="Skin.HasSetting(flip511rightleft)">Conditional</animation>
                 <visible>!Skin.HasSetting(FullscreenFanart511) + !Skin.HasSetting(511fanartposter)</visible>
-                <width>638</width>
-                <height>540</height>
-                <top>305</top>
-                <right>82</right>
-                <animation effect="slide" start="0,0" end="-380,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
-                <control type="image">
-                    <left>-10</left>
-                    <top>3</top>
-                    <width>658</width>
-                    <height>375</height>
-                    <texture border="10" infill="false">common/shadow-10.png</texture>
-                </control>
-                <control type="image">
-                    <width>639</width>
-                    <height>359</height>
-                    <top>10</top>
-                    <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <width>639</width>
-                    <height>359</height>
-                    <top>10</top>
-                    <fadetime>PosterFanartFadetime</fadetime>
-                    <aspectratio aligny="center" align="center" scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="diffuse/widgetfanart.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[FanartImage]</texture>
-                </control>
-                <control type="image">
-                    <left>-1</left>
-                    <top>9</top>
-                    <width>641</width>
-                    <height>361</height>
-                    <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                    <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
-                <control type="label">
-                    <visible>!ListItem.IsParentFolder + ![$EXP[IsVideoAssets] + String.IsEmpty(ListItem.DBTYPE)]</visible>
-                    <top>387</top>
-                    <left>5</left>
-                    <height>36</height>
-                    <font>Tiny</font>
-                    <textcolor>Dark1</textcolor>
-                    <label>$VAR[LabelGenre]</label>
-                </control>
-                <control type="textbox">
-                    <top>436</top>
-                    <bottom>0</bottom>
-                    <left>5</left>
-                    <right>5</right>
-                    <font>Tiny</font>
-                    <textcolor>Dark2</textcolor>
-                    <selectedcolor>Dark2</selectedcolor>
-                    <label>$VAR[LabelPlot]</label>
-                    <align>justify</align>
-                </control>
-            </control>
-            <control type="group">
                 <animation effect="slide" start="0,0" end="-740,0" time="200" condition="Skin.HasSetting(flip511rightleft)">Conditional</animation>
-                <visible>Skin.HasSetting(511fanartposter)</visible>
-                <width>638</width>
-                <height>545</height>
-                <top>305</top>
-                <right>162</right>
+                <top>304</top>
+                <left>810</left>
+                <right>70</right>
                 <control type="group">
-                    <animation effect="slide" start="0,0" end="-296,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
-                    <control type="image">
-                        <left>-10</left>
-                        <top>1</top>
-                        <width>738</width>
-                        <height>421</height>
-                        <texture border="10" infill="false">common/shadow-10.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>720</width>
-                        <height>404</height>
-                        <top>10</top>
-                        <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>720</width>
-                        <height>404</height>
-                        <top>10</top>
-                        <fadetime>PosterFanartFadetime</fadetime>
-                        <aspectratio aligny="center" align="center" scalediffuse="false">scale</aspectratio>
-                        <texture diffuse="diffuse/widgetfanart.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[FanartImage]</texture>
-                    </control>
-                    <control type="image">
-                        <left>-1</left>
-                        <top>9</top>
-                        <width>722</width>
-                        <height>406</height>
-                        <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                        <visible>Skin.HasSetting(global.showborders)</visible>
-                    </control>
+                    <animation effect="slide" start="0,0" end="-383,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
+                    <right>0</right>
+	                <width>657</width>
+	                <control type="group">
+	                    <height>379</height>
+		                <include>Layout_Image_Background</include>
+		                <include content="Layout_Image_Icon">
+		                    <param name="image" value="$VAR[FanartImage]" />
+		                    <param name="diffuse" value="diffuse/pvrinfo.png" />
+		                    <param name="is_main_artwork" value="$EXP[HasArtFanart]" />
+		                    <param name="fadetime" value="PosterFanartFadetime" />
+		                </include>        
+	                </control>
+	                <control type="label">
+	                    <visible>!ListItem.IsParentFolder + ![$EXP[IsVideoAssets] + String.IsEmpty(ListItem.DBTYPE)]</visible>
+	                    <top>387</top>
+	                    <left>10</left>
+	                    <right>10</right>
+	                    <height>36</height>
+	                    <font>Tiny</font>
+	                    <textcolor>Dark1</textcolor>
+	                    <label>$VAR[LabelGenre]</label>
+	                </control>
+	                <control type="textbox">
+	                    <top>436</top>
+	                    <height>104</height>
+	                    <left>10</left>
+	                    <right>10</right>
+	                    <font>Tiny</font>
+	                    <textcolor>Dark2</textcolor>
+	                    <selectedcolor>Dark2</selectedcolor>
+	                    <label>$VAR[LabelPlot]</label>
+	                    <align>justify</align>
+	                </control>
+                </control>
+                <control type="group">
+                    <animation effect="slide" start="0,0" end="657,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
+	                <width>383</width>
+	                <height>561</height>
+	                <include>Layout_Image_Background</include>
+	                <include content="Layout_Image_Icon">
+	                    <param name="image" value="$VAR[PosterImage]" />
+	                    <param name="diffuse" value="diffuse/listposter.png" />
+	                    <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+	                    <param name="fadetime" value="PosterFanartFadetime" />
+	                </include>                    
                 </control>
             </control>
             <control type="group">
-                <animation effect="slide" start="0,0" end="-740,0" time="200" condition="Skin.HasSetting(flip511rightleft)">Conditional</animation>
                 <visible>Skin.HasSetting(511fanartposter)</visible>
-                <top>315</top>
-                <left>823</left>
-                <animation effect="slide" start="0,0" end="743,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
-                <control type="image">
-                    <left>-9</left>
-                    <top>-9</top>
-                    <width>291</width>
-                    <height>422</height>
-                    <texture border="10" infill="false">common/shadow-10.png</texture>
-                </control>
-                <control type="image">
-                    <width>273</width>
-                    <height>404</height>
-                    <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <left>-1</left>
-                    <top>-1</top>
-                    <width>275</width>
-                    <height>406</height>
-                    <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                    <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
-                <control type="image">
-                    <width>273</width>
-                    <height>404</height>
-                    <fadetime>PosterFanartFadetime</fadetime>
-                    <aspectratio aligny="center" align="center" scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="diffuse/listposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-                </control>
-            </control>
-            <control type="group">
                 <animation effect="slide" start="0,0" end="-740,0" time="200" condition="Skin.HasSetting(flip511rightleft)">Conditional</animation>
-                <visible>Skin.HasSetting(511fanartposter)</visible>
-                <top>315</top>
-                <left>821</left>
-                <right>SidePad</right>
-                <bottom>230</bottom>
-                <control type="label">
-                    <visible>!ListItem.IsParentFolder + ![$EXP[IsVideoAssets] + String.IsEmpty(ListItem.DBTYPE)]</visible>
-                    <top>425</top>
-                    <left>5</left>
-                    <height>36</height>
-                    <font>Tiny</font>
-                    <textcolor>Dark1</textcolor>
-                    <label>$VAR[LabelGenre]</label>
+                <top>304</top>
+                <left>810</left>
+                <right>70</right>
+                <control type="group">
+                    <animation effect="slide" start="0,0" end="-298,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
+                    <right>0</right>
+	                <width>742</width>
+	                <height>426</height>
+                    <include>Layout_Image_Background</include>
+                    <include content="Layout_Image_Icon">
+                        <param name="image" value="$VAR[FanartImage]" />
+                        <param name="diffuse" value="diffuse/widgetfanart.png" />
+                        <param name="is_main_artwork" value="$EXP[HasArtFanart]" />
+                        <param name="fadetime" value="PosterFanartFadetime" />
+                    </include>        
                 </control>
-                <control type="textbox">
-                    <top>470</top>
-                    <left>5</left>
-                    <right>5</right>
-                    <font>Tiny</font>
-                    <textcolor>Dark2</textcolor>
-                    <selectedcolor>Dark2</selectedcolor>
-                    <label>$VAR[LabelPlot]</label>
-                    <align>justify</align>
+                <control type="group">
+                    <animation effect="slide" start="0,0" end="742,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
+	                <left>0</left>
+	                <width>298</width>
+	                <height>426</height>
+	                <include>Layout_Image_Background</include>
+	                <include content="Layout_Image_Icon">
+	                    <param name="image" value="$VAR[PosterImage]" />
+	                    <param name="diffuse" value="diffuse/widgetposter.png" />
+	                    <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+	                    <param name="fadetime" value="PosterFanartFadetime" />
+	                </include>
                 </control>
-            </control>
-            <control type="group">
-                <animation effect="slide" start="0,0" end="-736,0" time="200" condition="Skin.HasSetting(flip511rightleft)">Conditional</animation>
-                <visible>!Skin.HasSetting(FullscreenFanart511) + !Skin.HasSetting(511fanartposter)</visible>
-                <top>315</top>
-                <left>818</left>
-                <animation effect="slide" start="0,0" end="659,0" time="200" condition="Skin.HasSetting(Flip511)">Conditional</animation>
-                <control type="image">
-                    <left>-9</left>
-                    <top>-9</top>
-                    <width>382</width>
-                    <height>557</height>
-                    <texture border="10" infill="false">common/shadow-10.png</texture>
-                </control>
-                <control type="image">
-                    <width>363</width>
-                    <height>539</height>
-                    <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <width>363</width>
-                    <height>539</height>
-                    <fadetime>PosterFanartFadetime</fadetime>
-                    <aspectratio aligny="center" align="center" scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="diffuse/listposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-                </control>
-                <control type="image">
-                    <left>-1</left>
-                    <top>-1</top>
-                    <width>365</width>
-                    <height>541</height>
-                    <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                    <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
+                <control type="group">
+	                <top>435</top>
+	                <left>10</left>
+	                <right>10</right>
+	                <bottom>230</bottom>
+	                <control type="label">
+	                    <visible>!ListItem.IsParentFolder + ![$EXP[IsVideoAssets] + String.IsEmpty(ListItem.DBTYPE)]</visible>
+	                    <height>36</height>
+	                    <font>Tiny</font>
+	                    <textcolor>Dark1</textcolor>
+	                    <label>$VAR[LabelGenre]</label>
+	                </control>
+	                <control type="textbox">
+	                    <top>40</top>
+	                    <left>0</left>
+	                    <right>0</right>
+	                    <height>72</height>
+	                    <font>Tiny</font>
+	                    <textcolor>Dark2</textcolor>
+	                    <selectedcolor>Dark2</selectedcolor>
+	                    <label>$VAR[LabelPlot]</label>
+	                    <align>justify</align>
+	                </control>
+	            </control>
             </control>
             <control type="group">
                 <animation effect="slide" start="0,0" end="-740,0" time="200" condition="Skin.HasSetting(flip511rightleft)">Conditional</animation>
                 <visible>Skin.HasSetting(FullscreenFanart511) + !Skin.HasSetting(511fanartposter)</visible>
-                <top>305</top>
-                <left>818</left>
-                <control type="image">
-                    <left>-10</left>
-                    <top>1</top>
-                    <width>1041</width>
-                    <height>557</height>
-                    <texture border="10" infill="false">common/shadow-10.png</texture>
-                </control>
-                <control type="image">
-                    <width>1022</width>
-                    <height>538</height>
-                    <top>10</top>
-                    <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <width>1022</width>
-                    <height>538</height>
-                    <top>10</top>
-                    <fadetime>PosterFanartFadetime</fadetime>
-                    <aspectratio aligny="center" align="center" scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="diffuse/widgetfanart.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[FanartImage]</texture>
-                </control>
-                <control type="image">
-                    <left>-1</left>
-                    <top>9</top>
-                    <width>1024</width>
-                    <height>540</height>
-                    <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                    <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
+                <top>304</top>
+                <right>70</right>
+                <height>561</height>
+                <width>1040</width>
+                <include>Layout_Image_Background</include>
+                <include content="Layout_Image_Icon">
+                    <param name="image" value="$VAR[FanartImage]" />
+                    <param name="diffuse" value="diffuse/listposter.png" />
+                    <param name="is_main_artwork" value="$EXP[HasArtFanart]" />
+                    <param name="fadetime" value="PosterFanartFadetime" />
+                </include>        
                 <control type="image" description="clearlogo">
                     <visible>!Skin.HasSetting(ShowClearartFanart511)</visible>
-                    <right>100</right>
-                    <bottom>250</bottom>
+                    <right>30</right>
+                    <bottom>30</bottom>
                     <height>ClearLogoMaxHeight</height>
                     <width>ClearLogoMaxWidth</width>
                     <fadetime>ClearArtFadetime</fadetime>
