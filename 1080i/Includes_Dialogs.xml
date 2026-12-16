@@ -109,14 +109,18 @@
     </include>
 
     <include name="Dialog_Standard_ItemCount">
-        <control type="label">
-            <include>Dialog_Standard_FooterLabel</include>
-            <include>Animation.FadeIn</include>
-            <include>Animation.FadeOut</include>
-            <right>DialogPad</right>
-            <align>right</align>
-            <label>$VAR[DialogSelectlabel]</label>
-        </control>
+        <param name="visible" default="true" />
+        <definition>
+	        <control type="label">
+                <visible>$PARAM[visible]</visible>	              
+	            <include>Dialog_Standard_FooterLabel</include>
+	            <include>Animation.FadeIn</include>
+	            <include>Animation.FadeOut</include>
+	            <right>DialogPad</right>
+	            <align>right</align>
+	            <label>$VAR[DialogSelectlabel]</label>
+	        </control>
+        </definition>
     </include>
 
     <include name="Dialog_Standard_Button">
@@ -497,16 +501,20 @@
     </include>
 
     <include name="Dialog_Settings_Grouplist">
-        <left>0</left>
-        <height>660</height>
-        <width>720</width>
-        <top>DialogTop</top>
-        <onleft>5</onleft>
-        <onright>60</onright>
-        <usecontrolcoords>true</usecontrolcoords>
-        <itemgap>0</itemgap>
-        <pagecontrol>60</pagecontrol>
-        <scrolltime>0</scrolltime>    
+        <param name="onleft" default="5" />
+        <param name="onright" default="60" />
+        <definition>
+	        <left>0</left>
+	        <height>660</height>
+	        <width>720</width>
+	        <top>DialogTop</top>
+	        <onleft>$PARAM[onleft]</onleft>
+	        <onright>$PARAM[onright]</onright>
+	        <usecontrolcoords>true</usecontrolcoords>
+	        <itemgap>0</itemgap>
+	        <pagecontrol>60</pagecontrol>
+	        <scrolltime>0</scrolltime>
+        </definition>  
     </include>
 
     <include name="Dialog_Settings_Layout">
