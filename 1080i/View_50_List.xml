@@ -202,7 +202,7 @@
 	            <height>PosterH</height>            
 	            <include content="Layout_Image_Icon" condition="Skin.HasSetting(show.reflections)">
 	                <param name="image" value="$VAR[PosterImageSquare]" />
-	                <param name="aspectratio" value="$PARAM[aspectratio]" />
+	                <param name="aspectratio" value="keep" />
 	                <param name="left" value="0" /> 
 	                <param name="top" value="0" /> 
 	                <param name="right" value="0" /> 
@@ -233,36 +233,16 @@
             </control>
             <include content="Layout_Image_Icon">
                 <param name="image" value="$VAR[PosterImageSquare]" />
-                <param name="aspectratio" value="$PARAM[aspectratio]" />
+                <param name="aspectratio" value="keep" />
                 <param name="top" value="0" /> 
                 <param name="left" value="0" /> 
                 <param name="top" value="0" /> 
                 <param name="right" value="0" /> 
                 <param name="bottom" value="0" /> 
-                <param name="border" value="false" /> 
                 <param name="fadetime" value="PosterFanartFadetime" />
                 <param name="diffuse" value="diffuse/listposter.png" />
                 <param name="icon_genre_bordersize" value="160" />
             </include>
-            <control type="image">
-                <width>PosterH</width>
-                <height>PosterH</height>
-                <fadetime>PosterFanartFadetime</fadetime>
-                <aspectratio align="center" aligny="center" scalediffuse="false">keep</aspectratio>
-                <texture diffuse="diffuse/listposter.png" background="true">$INFO[ListItem.Art(back)]</texture>
-                <animation effect="rotatey" end="-180" start="0" center="320,0" time="0" condition="true">Conditional</animation>
-                <animation type="Visible">
-                    <effect type="fade" end="100" start="0" time="0" delay="200" />
-                </animation>
-                <animation type="Hidden">
-                    <effect type="fade" end="0" start="100" time="50" delay="100" />
-                </animation>
-                <visible>String.IsEqual(Window.Property(RotateCover),1) + !String.IsEmpty(ListItem.Art(back))</visible>
-            </control>
-            <control type="image">
-                <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
         </control>
         </definition>
     </include>
@@ -294,9 +274,7 @@
                 </control>
                 <include>Furniture_Scrollbar</include>
             </control>
-            <include content="View_50_SidePoster_Square">
-                <param name="aspectratio" value="scale" />
-            </include>
+            <include>View_50_SidePoster_Square</include>
         </control>
     </include>
 
@@ -336,9 +314,7 @@
                     <param name="id" value="1679" />
                 </include>
             </control>
-            <include content="View_50_SidePoster_Square">
-                <param name="aspectratio" value="keep" />
-            </include>
+            <include>View_50_SidePoster_Square</include>
         </control>
     </include>
 
