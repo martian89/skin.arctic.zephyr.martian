@@ -51,51 +51,49 @@
     <include name="View_53_Focusedlayout">
 	    <control type="group">
 	        <top>120</top>
+            <width>PosterW</width>
+            <height>PosterH</height>            
 	        <animation condition="Container(53).OnNext | Container(53).OnPrevious" effect="zoom" start="60" end="100" delay="0" time="350" tween="sine" easing="out" center="213,276">Focus</animation>
 	        <animation condition="Container(53).OnNext | Container(53).OnPrevious" effect="zoom" start="100" end="60" delay="0" time="250" tween="sine" easing="out" center="213,282">UnFocus</animation>
-	        <control type="image">
-	            <top>PosterH</top>
-	            <width>PosterW</width>
-	            <height>PosterH</height>
-	            <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-	            <texture flipy="true" diffuse="diffuse/widgetposter-ref.png" background="true">$PARAM[icon]</texture>
-	        </control>
+            <control type="group">
+                <top>PosterH</top>
+                <height>PosterH</height>            
+                <include content="Layout_Image_Icon" condition="Skin.HasSetting(show.reflections)">
+                    <param name="image" value="$VAR[PosterImage]" />
+                    <param name="aspectratio" value="scale" />
+                    <param name="left" value="0" /> 
+                    <param name="top" value="0" /> 
+                    <param name="right" value="0" /> 
+                    <param name="bottom" value="0" /> 
+                    <param name="border" value="false" /> 
+                    <param name="diffuse" value="diffuse/widgetposter-ref.png" />
+                    <param name="flipy" value="true" />
+                    <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+                </include>
+            </control>    
 	        <control type="image">
 	            <centertop>PosterH</centertop>
-	            <width>PosterW</width>
 	            <height>48</height>
 	            <aspectratio>stretch</aspectratio>
 	            <texture>diffuse/shadowspot.png</texture>
 	        </control>
-	        <control type="image">
-	            <left>-24</left>
-	            <top>-24</top>
-	            <width>PosterShadowW</width>
-	            <height>PosterShadowH</height>
-	            <texture border="32" infill="false">common/shadow-24.png</texture>
-	        </control>
-	        <control type="image">
-	            <top>0</top>
-	            <left>0</left>
-	            <width>PosterW</width>
-	            <height>640</height>
-	            <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-	        </control>
-	        <control type="image">
-	            <width>PosterW</width>
-	            <height>PosterH</height>
-	            <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-	            <texture diffuse="diffuse/listposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$PARAM[icon]</texture>
-	        </control>
-	        <control type="image">
-	            <width>PosterW</width>
-	            <height>PosterH</height>
-	            <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-	            <visible>Skin.HasSetting(global.showborders)</visible>
-	        </control>
+            <include content="Layout_Image_Background">
+                <param name="shadow_include" value="Def_Shadow_24" />
+            </include>
+            <include content="Layout_Image_Icon">
+                <param name="image" value="$VAR[PosterImage]" />
+                <param name="aspectratio" value="scale" />
+                <param name="left" value="0" /> 
+                <param name="top" value="0" /> 
+                <param name="right" value="0" /> 
+                <param name="bottom" value="0" /> 
+                <param name="fadetime" value="PosterFanartFadetime" />
+                <param name="diffuse" value="diffuse/listposter.png" />
+                <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+            </include>
 	        <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
-	            <param name="right" value="-136" />
-	            <param name="top" value="-8" />
+	            <param name="right" value="-9" />
+	            <param name="top" value="-9" />
 	        </include>
 	    </control>
     </include>

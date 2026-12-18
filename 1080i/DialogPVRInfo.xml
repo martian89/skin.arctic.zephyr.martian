@@ -22,38 +22,36 @@
                 <control type="group" description="Poster">
                     <left>SidePad</left>
                     <top>PosterPad</top>
+                    <width>PosterH</width>
+                    <height>PosterH</height>
                     <control type="image">
                         <centertop>PosterH</centertop>
-                        <width>PosterH</width>
                         <height>48</height>
                         <aspectratio>stretch</aspectratio>
                         <texture>diffuse/shadowspot.png</texture>
                     </control>
-                    <control type="image">
-                        <left>-24</left>
-                        <top>-24</top>
-                        <width>PosterShadowH</width>
-                        <height>PosterShadowH</height>
-                        <texture border="32" infill="false">common/shadow-24.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>PosterH</width>
-                        <height>PosterH</height>
-                        <texture border="5" colordiffuse="Fallback">common/box.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>PosterH</width>
-                        <height>PosterH</height>
-                        <fadetime>PosterFanartFadetime</fadetime>
-                        <aspectratio align="center" aligny="center" scalediffuse="false">keep</aspectratio>
-                        <texture diffuse="diffuse/listposter.png" background="true">$VAR[PVRThumbImage]</texture>
-                    </control>
-                    <control type="image">
-                        <width>PosterH</width>
-                        <height>PosterH</height>
-                        <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
-                        <visible>Skin.HasSetting(global.showborders)</visible>
-                    </control>
+	                <include content="Layout_Image_Background">
+	                    <param name="shadow_include" value="Def_Shadow_24" />
+	                </include>
+	                <include content="Layout_Image_Icon">
+	                    <param name="image" value="$VAR[PVRThumbImage]" />
+	                    <param name="aspectratio" value="keep" />
+	                    <param name="top" value="0" /> 
+	                    <param name="left" value="0" /> 
+	                    <param name="top" value="0" /> 
+	                    <param name="right" value="0" /> 
+	                    <param name="border" value="false" /> 
+	                    <param name="bottom" value="0" /> 
+	                    <param name="fadetime" value="PosterFanartFadetime" />
+	                    <param name="diffuse" value="diffuse/listposter.png" />
+	                    <param name="icon_genre_bordersize" value="160" />
+	                </include>
+	                <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+	                    <param name="top" value="0" /> 
+	                    <param name="left" value="0" /> 
+	                    <param name="top" value="0" /> 
+	                    <param name="right" value="0" /> 
+	                </include>
                 </control>
             </control>
 

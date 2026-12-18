@@ -3,7 +3,7 @@
 
     <include name="Dialog_Standard_Background">
         <param name="width" default="1080"/>
-        <param name="height" default="880"/>
+        <param name="height" default="870"/>
         <param name="animation" default="true"/>
 
         <definition>
@@ -104,19 +104,23 @@
     <include name="Dialog_Standard_FooterLabel">
 	    <font>Tiny</font>
         <height>36</height>
-        <bottom>24</bottom>
+        <bottom>20</bottom>
 	    <textcolor>Black70</textcolor>
     </include>
 
     <include name="Dialog_Standard_ItemCount">
-        <control type="label">
-            <include>Dialog_Standard_FooterLabel</include>
-            <include>Animation.FadeIn</include>
-            <include>Animation.FadeOut</include>
-            <right>DialogPad</right>
-            <align>right</align>
-            <label>$VAR[DialogSelectlabel]</label>
-        </control>
+        <param name="visible" default="true" />
+        <definition>
+	        <control type="label">
+                <visible>$PARAM[visible]</visible>	              
+	            <include>Dialog_Standard_FooterLabel</include>
+	            <include>Animation.FadeIn</include>
+	            <include>Animation.FadeOut</include>
+	            <right>DialogPad</right>
+	            <align>right</align>
+	            <label>$VAR[DialogSelectlabel]</label>
+	        </control>
+        </definition>
     </include>
 
     <include name="Dialog_Standard_Button">
@@ -600,16 +604,20 @@
     </include>
 
     <include name="Dialog_Settings_Grouplist">
-        <left>0</left>
-        <height>660</height>
-        <width>720</width>
-        <top>DialogTop</top>
-        <onleft>5</onleft>
-        <onright>60</onright>
-        <usecontrolcoords>true</usecontrolcoords>
-        <itemgap>0</itemgap>
-        <pagecontrol>60</pagecontrol>
-        <scrolltime>0</scrolltime>    
+        <param name="onleft" default="5" />
+        <param name="onright" default="60" />
+        <definition>
+	        <left>0</left>
+	        <height>660</height>
+	        <width>720</width>
+	        <top>DialogTop</top>
+	        <onleft>$PARAM[onleft]</onleft>
+	        <onright>$PARAM[onright]</onright>
+	        <usecontrolcoords>true</usecontrolcoords>
+	        <itemgap>0</itemgap>
+	        <pagecontrol>60</pagecontrol>
+	        <scrolltime>0</scrolltime>
+        </definition>  
     </include>
 
     <include name="Dialog_Settings_Layout">
@@ -621,7 +629,7 @@
 	        <control type="group">
 	            <include content="Dialog_Standard_Background">
 	                <param name="width" value="1080" />
-	                <param name="height" value="853" />
+	                <param name="height" value="843" />
 	            </include>
 	            <include content="Dialog_Standard_Header">
 	                <param name="label" value="$PARAM[header_label]"/>
@@ -681,7 +689,7 @@
         <definition>
             <control type="group">
                 <include content="Dialog_Standard_Background">
-	                <param name="height" value="741"/>
+	                <param name="height" value="731"/>
 	                <param name="width" value="1546"/>
                 </include>
                 <include content="Dialog_Standard_Header">
