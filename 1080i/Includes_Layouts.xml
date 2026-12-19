@@ -925,4 +925,56 @@
         </include>
     </include>
 
+    <include name="Layout_SidePoster">
+        <param name="icon" default="$VAR[PosterImage]" />
+        <param name="reflections" default="Skin.HasSetting(show.reflections)" />
+	    <definition>
+            <control type="group">
+                <top>PosterH</top>
+                <height>PosterH</height>            
+                <include content="Layout_Image_Icon" condition="$PARAM[reflections]">
+                    <param name="image" value="$PARAM[icon]" />
+                    <param name="aspectratio" value="$PARAM[aspectratio]" />
+                    <param name="left" value="0" /> 
+                    <param name="top" value="0" /> 
+                    <param name="right" value="0" /> 
+                    <param name="bottom" value="0" /> 
+                    <param name="border" value="false" /> 
+                    <param name="fadetime" value="$PARAM[fadetime]" />
+                    <param name="diffuse" value="diffuse/widgetposter-ref.png" />
+                    <param name="flipy" value="true" />
+                    <param name="is_main_artwork" value="$PARAM[is_main_artwork]" />
+                    <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+                </include>
+            </control>    
+            <control type="image">
+                <centertop>PosterH</centertop>
+                <height>48</height>
+                <aspectratio>stretch</aspectratio>
+                <texture>diffuse/shadowspot.png</texture>
+            </control>
+            <include content="Layout_Image_Background">
+                <param name="shadow_include" value="Def_Shadow_24" />
+            </include>
+            <include content="Layout_Image_Icon">
+                <param name="image" value="$PARAM[icon]" />
+                <param name="aspectratio" value="$PARAM[aspectratio]" />
+                <param name="left" value="0" /> 
+                <param name="top" value="0" /> 
+                <param name="right" value="0" /> 
+                <param name="bottom" value="0" /> 
+                <param name="border" value="false" /> 
+                <param name="fadetime" value="$PARAM[fadetime]" />
+                <param name="diffuse" value="diffuse/listposter.png" />
+                <param name="is_main_artwork" value="$PARAM[is_main_artwork]" />
+                <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
+            </include>
+            <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                <param name="top" value="0" /> 
+                <param name="left" value="0" /> 
+                <param name="top" value="0" /> 
+                <param name="right" value="0" /> 
+            </include>
+	    </definition>    
+    </include>
 </includes>
