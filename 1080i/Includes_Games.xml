@@ -44,24 +44,22 @@
                 <param name="top" value="180"/>
                 <param name="width" value="390"/>
                 <param name="overlayfix" value="true"/>
+                <param name="height" value="66" />
+                <param name="slide" value="69" />
             </include>
             <control type="grouplist" id="3">
                 <width>390</width>
                 <top>180</top>
-                <height>630</height>
+                <height>618</height>
                 <onleft>9001</onleft>
                 <onright>5</onright>
                 <scrolltime>0</scrolltime>
-                <itemgap>0</itemgap>
+                <itemgap>3</itemgap>
             </control>
-           	<control type="image">
-                <left>390</left>
-                <top>DialogTop</top>
-                <height>700</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus(1000) + !Container.Scrolling">Conditional</animation>
-            </control>             
+            <include content="Dialog_Separator">
+                <param name="height" value="688" />
+                <param name="right" value="1310" />
+            </include>
             <control type="group">
 				<top>DialogTop</top>
 				<left>391</left>
@@ -84,13 +82,10 @@
 	                <selectedcolor>Black70</selectedcolor>
 	            </control>
             </control>
-            <control type="image">
-                <right>751</right>
-                <top>DialogTop</top>
-                <height>700</height>
-                <width>1</width>
-                <texture colordiffuse="Black12">common/white.png</texture>
-            </control>
+            <include content="Dialog_Separator">
+                <param name="height" value="688" />
+                <param name="right" value="751" />
+            </include>
             <control type="label">
                 <right>361</right>
                 <width>390</width>
@@ -101,34 +96,32 @@
                 <textcolor>Black70</textcolor>
                 <label>35059</label>
             </control>         
-            <include content="Def_Gradient_Settings_Image_Right">
+            <include content="Def_Gradient_Settings_Image">
                 <param name="controlid" value="5"/>
-                <param name="right" value="361" />
+                <param name="left" value="949" />
                 <param name="top" value="180"/>
                 <param name="width" value="390"/>
                 <param name="overlayfix" value="true"/>
+                <param name="height" value="66" />
+                <param name="slide" value="69" />
             </include>
             <control type="grouplist" id="5">
                 <width>390</width>
                 <right>361</right>
                 <top>180</top>
-                <height>630</height>
+                <height>618</height>
                 <onleft>3</onleft>
                 <onright>9001</onright>
                 <scrolltime>0</scrolltime>
-                <itemgap>0</itemgap>
+                <itemgap>3</itemgap>
             </control>           
             <include content="Dialog_Separator">
-                <param name="height" value="700" />
+                <param name="height" value="688" />
             </include>
             <control type="grouplist" id="9001">
-                <width>300</width>
-                <right>DialogPad</right>
-                <top>DialogTop</top>
-                <itemgap>4</itemgap>
-                <orientation>vertical</orientation>
-                <onleft>5</onleft>
-                <onright>3</onright>
+                <include content="Dialog_Standard_Right_Grouplist">
+			        <param name="onleft" value="5" />
+                </include>
                 <control type="button" id="18">
                     <description>OK</description>
                     <include>Dialog_Standard_Button</include>
@@ -166,18 +159,20 @@
         </control>
         <control type="label" id="8">
             <width>390</width>
-            <textcolor>Black30</textcolor>
-            <include>Dialog_Standard_HintLabel</include>
+            <textwidth>330</textwidth>
+            <include>Dialog_Settings_HintLabel</include>
         </control>
         <control type="button" id="7">
             <width>390</width>
+            <textwidth>330</textwidth>
             <textcolor>Black100</textcolor>
-           	<include>DefSettingsButton</include>
+           	<include>Dialog_Settings_ButtonGradient</include>
         </control>
         <control type="button" id="10">
             <width>390</width>
+            <textwidth>330</textwidth>
             <textcolor>Black100</textcolor>
-           	<include>DefSettingsButton</include>
+           	<include>Dialog_Settings_ButtonGradient</include>
         </control>
 	</include>
 	
@@ -1073,9 +1068,9 @@
     	                <param name="onright" value="108334"/>
     	                <param name="right" value="400" />
     	            </include>            
-    	            <include content="Def_Gradient_Settings_Image_Right">
+    	            <include content="Def_Gradient_Settings_Image">
     	                <param name="controlid" value="108334"/>
-    	                <param name="right" value="0" />
+    	                <param name="left" value="1000" />
     	                <param name="top" value="DialogTop"/>
     	                <param name="width" value="400"/>
     	                <param name="overlayfix" value="true"/>
@@ -1108,11 +1103,8 @@
     						<onclick>ActivateWindow(gameleaderboards)</onclick>
     					</control>
     					<control type="label" id="108336">
-    				        <textoffsetx>30</textoffsetx>
-    				        <font>Button</font>
-    				        <textcolor>Black30</textcolor>
-    						<width>380</width>
-    				        <height>66</height>
+                            <width>380</width>
+    					    <include>Dialog_Settings_HintLabel</include>
     						<label>$LOCALIZE[5]</label>
     					</control>
     					<control type="radiobutton" id="108340">
