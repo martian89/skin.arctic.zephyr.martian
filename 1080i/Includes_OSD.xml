@@ -2282,6 +2282,210 @@
 	        <visible>Skin.HasSetting(global.showborders)</visible>
 	    </control>
     </include>
+
+    <include name="OSDSubtitlesMenu">
+        <include content="Def_Gradient_Settings_Image">
+            <param name="controlid" value="$PARAM[controlid]"/>
+            <param name="left" value="8"/>
+            <param name="top" value="16"/>
+            <param name="width" value="300"/>
+            <param name="height" value="60"/>
+            <param name="slide" value="60"/>
+            <param name="overlayfix" value="true"/>
+        </include>
+        <control type="grouplist" id="$PARAM[controlid]">
+            <include>Animation.FadeIn.Delay</include>
+            <include>Animation.FadeOut</include>
+            <top>16</top>
+            <bottom>16</bottom>
+            <left>8</left>
+            <right>8</right>
+            <onup>3</onup>
+            <ondown>3</ondown>
+            <onleft condition="!Skin.HasSetting(osd.usetheme) + !$EXP[VideoOSDShort]">230</onleft>
+            <onright condition="!Skin.HasSetting(osd.usetheme) + !$EXP[VideoOSDShort]">230</onright>
+            <onleft>3</onleft>
+            <onright>3</onright>
+            <itemgap>0</itemgap>
+            <orientation>vertical</orientation>
+            <scrolltime>200</scrolltime>
+            <control type="button" id="9301" description="Download">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <disabledcolor>$VAR[OSDPanelWhite12]</disabledcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>33003</label>
+                <oninfo>noop</oninfo>
+                <onclick>ActivateWindow(SubtitleSearch)</onclick>
+                <onfocus>SetProperty(dontautoclose,1,home)</onfocus>
+                <onunfocus>ClearProperty(dontautoclose,home)</onunfocus>
+            </control>
+            <control type="button" id="9302">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <disabledcolor>$VAR[OSDPanelWhite12]</disabledcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>$LOCALIZE[10004]</label>
+                <oninfo>noop</oninfo>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <onfocus>SetProperty(dontautoclose,1,home)</onfocus>
+                <onunfocus>ClearProperty(dontautoclose,home)</onunfocus>
+            </control>
+            <control type="button" id="9304">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <disabledcolor>$VAR[OSDPanelWhite12]</disabledcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>$LOCALIZE[22006]</label>
+                <oninfo>noop</oninfo>
+                <onclick>SubtitleDelay</onclick>
+                <enable>VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled</enable>
+                <onfocus>SetProperty(dontautoclose,1,home)</onfocus>
+                <onunfocus>ClearProperty(dontautoclose,home)</onunfocus>
+            </control>
+            <control type="togglebutton" id="9303" description="Enable Subs">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <disabledcolor>$VAR[OSDPanelWhite12]</disabledcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>$LOCALIZE[305] $INFO[VideoPlayer.SubtitlesLanguage,[UPPERCASE],[/UPPERCASE]]</label>
+                <altlabel>13106</altlabel>
+                <oninfo>noop</oninfo>
+                <onclick>NextSubtitle</onclick>
+                <usealttexture>!VideoPlayer.SubtitlesEnabled</usealttexture>
+                <onfocus>SetProperty(dontautoclose,1,home)</onfocus>
+                <onunfocus>ClearProperty(dontautoclose,home)</onunfocus>
+            </control>
+        </control>
+    </include>
+
+    <include name="OSDTempoMenu">
+        <include content="Def_Gradient_Settings_Image">
+            <param name="controlid" value="$PARAM[controlid]"/>
+            <param name="left" value="8"/>
+            <param name="top" value="16"/>
+            <param name="width" value="300"/>
+            <param name="height" value="60"/>
+            <param name="slide" value="60"/>
+        </include>
+        <control type="grouplist" id="$PARAM[controlid]">
+            <include>Animation.FadeIn.Delay</include>
+            <include>Animation.FadeOut</include>
+            <top>16</top>
+            <bottom>16</bottom>
+            <left>8</left>
+            <right>8</right>
+            <onup>20</onup>
+            <ondown>20</ondown>
+            <onleft>20</onleft>
+            <onright>20</onright>
+            <itemgap>0</itemgap>
+            <orientation>vertical</orientation>
+            <scrolltime>200</scrolltime>
+            <control type="button" id="9901">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>1.50</label>
+                <onclick>PlayerControl(Tempo(1.5))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+            <control type="button" id="9902">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>1.40</label>
+                <onclick>PlayerControl(Tempo(1.4))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+            <control type="button" id="9903">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>1.30</label>
+                <onclick>PlayerControl(Tempo(1.3))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+            <control type="button" id="9904">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>1.20</label>
+                <onclick>PlayerControl(Tempo(1.2))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+            <control type="button" id="9905">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>1.10</label>
+                <onclick>PlayerControl(Tempo(1.1))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+            <control type="button" id="9906">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>630</label>
+                <onclick>PlayerControl(Tempo(1.0))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+            <control type="button" id="9907">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>0.90</label>
+                <onclick>PlayerControl(Tempo(0.9))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+            <control type="button" id="9908">
+                <width>100%</width>
+                <height>60</height>
+                <textcolor>$VAR[OSDPanelWhite70]</textcolor>
+                <align>center</align>
+                <include>DefContextButton</include>
+                <label>0.80</label>
+                <onclick>PlayerControl(Tempo(0.8))</onclick>
+                <oninfo>noop</oninfo>
+            </control>
+        </control>
+        <control type="image">
+            <top>38</top>
+            <right>30</right>
+            <width>20</width>
+            <height>20</height>
+            <texture colordiffuse="Dark1">osd/minicheck_big.png</texture>
+            <animation effect="slide" end="0,60" time="0" condition="Player.IsTempo + String.IsEqual(Player.PlaySpeed,1.40)">Conditional</animation>
+            <animation effect="slide" end="0,120" time="0" condition="Player.IsTempo + String.IsEqual(Player.PlaySpeed,1.30)">Conditional</animation>
+            <animation effect="slide" end="0,180" time="0" condition="Player.IsTempo + String.IsEqual(Player.PlaySpeed,1.20)">Conditional</animation>
+            <animation effect="slide" end="0,240" time="0" condition="Player.IsTempo + String.IsEqual(Player.PlaySpeed,1.10)">Conditional</animation>
+            <animation effect="slide" end="0,300" time="0" condition="!Player.IsTempo + String.IsEqual(Player.PlaySpeed,1.00)">Conditional</animation>
+            <animation effect="slide" end="0,360" time="0" condition="Player.IsTempo + String.IsEqual(Player.PlaySpeed,0.90)">Conditional</animation>
+            <animation effect="slide" end="0,420" time="0" condition="Player.IsTempo + String.IsEqual(Player.PlaySpeed,0.80)">Conditional</animation>
+        </control>
+    </include>
     
     <include name="OSD1">
     
@@ -2314,7 +2518,7 @@
                     <colordiffuse>$VAR[OSDPanel]</colordiffuse>
                     <texture border="16">common/rounded-shadow8.png</texture>
                 </control>
-                <include content="Def_Context_Tempo_Gradient">
+                <include content="OSDTempoMenu">
                     <param name="controlid" value="9950"/>
                 </include>
             </control>
@@ -2334,7 +2538,7 @@
                     <colordiffuse>$VAR[OSDPanel]</colordiffuse>
                     <texture border="16">common/rounded-shadow8.png</texture>
                 </control>
-                <include content="Def_Context_Subtitles_Gradient">
+                <include content="OSDSubtitlesMenu">
                     <param name="controlid" value="9300"/>
                 </include>
             </control>
@@ -2440,7 +2644,7 @@
                     <colordiffuse>$VAR[OSDPanel]</colordiffuse>
                     <texture border="16">common/rounded-shadow8.png</texture>
                 </control>
-                <include content="Def_Context_Tempo_Gradient">
+                <include content="OSDTempoMenu">
                     <param name="controlid" value="9800"/>
                 </include>
             </control>
@@ -2461,7 +2665,7 @@
                     <colordiffuse>$VAR[OSDPanel]</colordiffuse>
                     <texture border="16">common/rounded-shadow8.png</texture>
                 </control>
-                <include content="Def_Context_Subtitles_Gradient">
+                <include content="OSDSubtitlesMenu">
                     <param name="controlid" value="9500"/>
                 </include>
             </control>
@@ -2623,7 +2827,7 @@
                     <colordiffuse>$VAR[OSDPanel]</colordiffuse>
                     <texture border="16">common/rounded-shadow8.png</texture>
                 </control>
-                <include content="Def_Context_Tempo_Gradient">
+                <include content="OSDTempoMenu">
                     <param name="controlid" value="9960"/>
                 </include>
             </control>
@@ -2643,7 +2847,7 @@
                     <colordiffuse>$VAR[OSDPanel]</colordiffuse>
                     <texture border="16">common/rounded-shadow8.png</texture>
                 </control>
-                <include content="Def_Context_Subtitles_Gradient">
+                <include content="OSDSubtitlesMenu">
                     <param name="controlid" value="9400"/>
                 </include>
             </control>
