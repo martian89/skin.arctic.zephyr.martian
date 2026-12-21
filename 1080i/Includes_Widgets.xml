@@ -1318,15 +1318,15 @@
 	    </control>            
 
         <!-- Movies -->
-        <control type="grouplist">
+        <control type="group">
             <visible>String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)</visible>
-            <itemgap>0</itemgap>
-            <orientation>horizontal</orientation>
-            <usecontrolcoords>true</usecontrolcoords>
             <control type="group">
                 <visible>!Integer.IsGreater(Container($PARAM[id]).ListItem.UserRating,0) | !Skin.HasSetting(userrating.override.rating)</visible>
-                <control type="group">
+                <control type="grouplist">
                     <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Duration(mins))</visible>
+		            <itemgap>0</itemgap>
+		            <orientation>horizontal</orientation>
+		            <usecontrolcoords>true</usecontrolcoords>
 	                <control type="label">
 	                    <include>MultiWidgetsSubLabelDefinition</include>
 	                    <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_Movie_Ratings]</label>
@@ -1342,9 +1342,15 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_Movie_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+                    <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+                        <param name="id" value="$PARAM[id]" />
+                    </include>
                 </control>
-                <control type="group">
+                <control type="grouplist">
                     <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Duration(mins))</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Window(home).Property(TMDbHelper.ListItem.Duration.h),  •  ,$LOCALIZE[31088]] $INFO[Window(home).Property(TMDbHelper.ListItem.Duration.mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_Movie_Ratings]</label>
@@ -1360,12 +1366,18 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Window(home).Property(TMDbHelper.ListItem.Duration.mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_Movie_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+                    <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+                        <param name="id" value="$PARAM[id]" />
+                    </include>
                 </control>
             </control>
             <control type="group">
                 <visible>Integer.IsGreater(Container($PARAM[id]).ListItem.UserRating,0) + Skin.HasSetting(userrating.override.rating)</visible>
-                <control type="group">
+                <control type="grouplist">
                     <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Duration(mins))</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_Movie_Ratings]</label>
@@ -1381,9 +1393,15 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_Movie_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+                    <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+                        <param name="id" value="$PARAM[id]" />
+                    </include>
                 </control>
-                <control type="group">
+                <control type="grouplist">
                     <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Duration(mins))</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Window(home).Property(TMDbHelper.ListItem.Duration.h),  •  ,$LOCALIZE[31088]] $INFO[Window(home).Property(TMDbHelper.ListItem.Duration.mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_Movie_Ratings]</label>
@@ -1399,23 +1417,23 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Window(home).Property(TMDbHelper.ListItem.Duration.mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_Movie_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+		            <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+		                <param name="id" value="$PARAM[id]" />
+		            </include>
                 </control>
             </control>            
-            <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
-                <param name="id" value="$PARAM[id]" />
-            </include>
         </control>
         
         <!-- Episodes (Flix) -->
-        <control type="grouplist">
+        <control type="group">
             <visible>String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + [String.IsEmpty(Container($PARAM[id]).ListItem.TvShowTitle) | Skin.HasSetting(homemenu.netflix)]</visible>
-            <itemgap>0</itemgap>
-            <orientation>horizontal</orientation>
-            <usecontrolcoords>true</usecontrolcoords>
             <control type="group">
                 <visible>!Integer.IsGreater(Container($PARAM[id]).ListItem.UserRating,0) | !Skin.HasSetting(userrating.override.rating)</visible>
-                <control type="group">
+                <control type="grouplist">
                     <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Premiered)</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Premiered,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_TvShow_Ratings]</label>
@@ -1431,9 +1449,15 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Premiered,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_TvShow_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+                    <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+                        <param name="id" value="$PARAM[id]" />
+                    </include>
                 </control>
-                <control type="group">
+                <control type="grouplist">
                     <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Duration(mins))</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Year,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_TvShow_Ratings]</label>
@@ -1449,12 +1473,18 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Year,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_TvShow_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+                    <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+                        <param name="id" value="$PARAM[id]" />
+                    </include>
                 </control>
             </control>
             <control type="group">
                 <visible>Integer.IsGreater(Container($PARAM[id]).ListItem.UserRating,0) + Skin.HasSetting(userrating.override.rating)</visible>
-                <control type="group">
+                <control type="grouplist">
                     <visible>!String.IsEmpty(Container($PARAM[id]).Premiered)</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Premiered,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_TvShow_Ratings]</label>
@@ -1470,9 +1500,15 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Premiered,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_TvShow_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+                    <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+                        <param name="id" value="$PARAM[id]" />
+                    </include>
                 </control>
-                <control type="group">
+                <control type="grouplist">
                     <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Premiered)</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Year,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_TvShow_Ratings]</label>
@@ -1488,23 +1524,23 @@
                         <label>$INFO[Container($PARAM[id]).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Year,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[31102]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_TvShow_Ratings]</label>
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
+		            <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
+		                <param name="id" value="$PARAM[id]" />
+		            </include>
                 </control>
             </control>            
-            <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
-                <param name="id" value="$PARAM[id]" />
-            </include>
         </control>
 
         <!-- Episodes (non-Flix) -->
-        <control type="grouplist">
+        <control type="group">
             <visible>String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEmpty(Container($PARAM[id]).ListItem.TvShowTitle) | Skin.HasSetting(homemenu.netflix)]</visible>
-            <itemgap>0</itemgap>
-            <orientation>horizontal</orientation>
-            <usecontrolcoords>true</usecontrolcoords>
             <control type="group">
                 <visible>!Integer.IsGreater(Container($PARAM[id]).ListItem.UserRating,0) | !Skin.HasSetting(userrating.override.rating)</visible>
-                <control type="group">
+                <control type="grouplist">
                     <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Premiered)</visible>
+		            <itemgap>0</itemgap>
+		            <orientation>horizontal</orientation>
+		            <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.TvShowTitle]$INFO[Container($PARAM[id]).ListItem.Season,  •  $LOCALIZE[20373] ]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Premiered,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_TvShow_Ratings]</label>
@@ -1521,8 +1557,11 @@
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
                 </control>
-                <control type="group">
+                <control type="grouplist">
                     <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Duration(mins))</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.TvShowTitle]$INFO[Container($PARAM[id]).ListItem.Season,  •  $LOCALIZE[20373] ]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Year,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.Rating,  •  ,]$VAR[Label_TvShow_Ratings]</label>
@@ -1542,8 +1581,11 @@
             </control>
             <control type="group">
                 <visible>Integer.IsGreater(Container($PARAM[id]).ListItem.UserRating,0) + Skin.HasSetting(userrating.override.rating)</visible>
-                <control type="group">
+                <control type="grouplist">
                     <visible>!String.IsEmpty(Container($PARAM[id]).Premiered)</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.TvShowTitle]$INFO[Container($PARAM[id]).ListItem.Season,  •  $LOCALIZE[20373] ]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Premiered,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_TvShow_Ratings]</label>
@@ -1560,8 +1602,11 @@
                         <visible>!Skin.HasSetting(NewTime)</visible>
                     </control>
                 </control>
-                <control type="group">
+                <control type="grouplist">
                     <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Premiered)</visible>
+                    <itemgap>0</itemgap>
+                    <orientation>horizontal</orientation>
+                    <usecontrolcoords>true</usecontrolcoords>
                     <control type="label">
                         <include>MultiWidgetsSubLabelDefinition</include>
                         <label>$INFO[Container($PARAM[id]).ListItem.TvShowTitle]$INFO[Container($PARAM[id]).ListItem.Season,  •  $LOCALIZE[20373] ]$INFO[Container($PARAM[id]).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container($PARAM[id]).ListItem.Year,  •  ]$INFO[Container($PARAM[id]).ListItem.Duration(h),  •  ,$LOCALIZE[31088]] $INFO[Container($PARAM[id]).ListItem.Duration(mm),,$LOCALIZE[31089]]$INFO[Container($PARAM[id]).ListItem.UserRating,  •  ,.0]$VAR[Label_TvShow_Ratings]</label>
@@ -1579,9 +1624,6 @@
                     </control>
                 </control>
             </control>            
-            <include content="IndicatorCleanHome" condition="!Skin.HasSetting(hide.markers) + Skin.HasSetting(homemenu.clean.flix)">
-                <param name="id" value="$PARAM[id]" />
-            </include>
         </control>
  
         <!-- Sets -->
@@ -1767,13 +1809,13 @@
               + [
                   String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
                   | Integer.IsGreater(Container($PARAM[id]).ListItem.PlayCount,0)
-                  + [ String.IsEqual(ListItem.DBType,movie)
-                    | String.IsEqual(ListItem.DBType,tvshow)
-                    | String.IsEqual(ListItem.DBType,season)
-                    | String.IsEqual(ListItem.DBType,episode)
-                    | String.IsEqual(ListItem.DBType,set)
-                    | String.IsEqual(ListItem.DBType,musicvideo)
-                    | String.IsEqual(ListItem.DBType,video)]
+                  + [ String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,season)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,set)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,musicvideo)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,video)]
               ] + 
                 ![String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
                    + [
@@ -1800,13 +1842,13 @@
               + [
                   String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayUnwatched.png)
                   | Integer.IsEqual(Container($PARAM[id]).ListItem.PlayCount,0)
-                  + [ String.IsEqual(ListItem.DBType,movie)
-                    | String.IsEqual(ListItem.DBType,tvshow)
-                    | String.IsEqual(ListItem.DBType,season)
-                    | String.IsEqual(ListItem.DBType,episode)
-                    | String.IsEqual(ListItem.DBType,set)
-                    | String.IsEqual(ListItem.DBType,musicvideo)
-                    | String.IsEqual(ListItem.DBType,video)]
+                  + [ String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,season)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,set)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,musicvideo)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,video)]
               ] + 
                 ![String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
                    + [
@@ -2064,13 +2106,13 @@
               + [
                   String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayUnwatched.png)
                   | Integer.IsEqual(Container($PARAM[id]).ListItem.PlayCount,0)
-                  + [ String.IsEqual(ListItem.DBType,movie)
-                    | String.IsEqual(ListItem.DBType,tvshow)
-                    | String.IsEqual(ListItem.DBType,season)
-                    | String.IsEqual(ListItem.DBType,episode)
-                    | String.IsEqual(ListItem.DBType,set)
-                    | String.IsEqual(ListItem.DBType,musicvideo)
-                    | String.IsEqual(ListItem.DBType,video)]
+                  + [ String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,season)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,set)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,musicvideo)
+                    | String.IsEqual(Container($PARAM[id]).ListItem.DBType,video)]
               ] + 
                 ![String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
                    + [
