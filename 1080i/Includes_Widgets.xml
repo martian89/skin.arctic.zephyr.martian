@@ -1042,7 +1042,7 @@
 
         <!-- Artists -->
         <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
+            <include content="Widget_ClearArt_ImageContainer">
                 <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
             </include>
             <texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearart)]</texture>
@@ -1051,7 +1051,7 @@
 
         <!-- Albums and Songs -->
         <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
+            <include content="Widget_ClearArt_ImageContainer">
                 <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
             </include>
             <texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(artist.clearart)]</texture>
@@ -1060,7 +1060,7 @@
 
         <!-- PVR -->
         <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
+            <include content="Widget_ClearArt_ImageContainer">
                 <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
             </include>
             <texture background="true">$INFO[Window(Home).Property(TMDbHelper.ListItem.clearart)]</texture>
@@ -1069,12 +1069,31 @@
 
         <!-- All Other -->
         <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
+            <include content="Widget_ClearArt_ImageContainer">
                 <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
             </include>
             <texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearart)]</texture>
             <visible>!String.IsEqual(Container($PARAM[id]).ListItem.DBType,artist) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,album) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,song) + ![String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://channels/tv) | String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://recordings/tv) | String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://timers/tv)]</visible>
         </control>
+    </include>
+
+    <include name="Widget_ClearArt_ImageContainer">
+        <animation effect="slide" start="0" end="-50,0" time="0" condition="$EXP[HomeIsVerticalMultiWidgets] + Skin.HasSetting(homemenu.only.icons) + Skin.HasSetting(home.showicons)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,385" time="0" condition="$PARAM[isfullscreenlayout]">Conditional</animation>
+        <animation effect="fade" start="100" end="0" time="400" condition="!ControlGroup(301).HasFocus() + $EXP[HomeIsVerticalMultiWidgets] + ![Skin.HasSetting(homemenu.only.icons) + Skin.HasSetting(home.showicons)]">Conditional</animation>
+        <animation type="WindowOpen" condition="!$EXP[HomeIsVerticalMultiWidgets]" reversible="false">
+            <effect type="slide" start="0,250" end="0" time="150"/>
+            <effect type="fade" start="20" end="100" time="150"/>
+        </animation>
+        <animation type="WindowClose" condition="!$EXP[HomeIsVerticalMultiWidgets]">
+            <effect type="slide" start="0" end="0,250" time="150"/>
+            <effect type="fade" start="100" end="20" time="150"/>
+        </animation>
+        <include condition="!Skin.HasSetting(widgets.fade)">Animation.Vertical.Widgets.Label</include>
+        <fadetime>ClearArtFadetime</fadetime>
+        <right>SidePad</right>
+        <width>400</width>
+        <aspectratio scalediffuse="true" align="right" aligny="top">keep</aspectratio>
     </include>
 
     <include name="MultiWidgetsPlotLabelDefinition">
@@ -1686,6 +1705,13 @@
         </control>
     </include>
 
+    <include name="IndicatorCleanHomeLabelDefinition">
+        <aligny>center</aligny>
+        <width>38</width>
+        <height>38</height>
+        <font>WatchedIcon</font>
+    </include>
+
     <include name="IndicatorCleanHome">
         <!-- Is Playing -->
         <control type="grouplist">
@@ -1696,7 +1722,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#62811;[/COLOR]</label>
             </control>
         </control>
@@ -1719,17 +1745,17 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#62597;[/COLOR]</label>
                 <visible>Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),66) | Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,66) | Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedProgress),66)</visible>
             </control>
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#62596;[/COLOR]</label>
                 <visible>Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),66) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),33) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.PercentPlayed,66) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,33) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),66) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedProgress),33)</visible>
             </control>
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#62595;[/COLOR]</label>
                 <visible>Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),33) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.PercentPlayed,33) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),33) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedProgress),0) | Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) + Integer.IsEqual(Container($PARAM[id]).ListItem.PercentPlayed,0) + Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0)</visible>
             </control>
@@ -1763,7 +1789,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=WatchedProgress]&#62078;[/COLOR]</label>
             </control>
         </control>
@@ -1849,7 +1875,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=$VAR[ColorHighlight]]&#62079;[/COLOR]</label>
             </control>
         </control>
@@ -1891,7 +1917,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#63341;[/COLOR]</label>
             </control>
         </control>
@@ -1934,7 +1960,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#61754;[/COLOR]</label>
             </control>
         </control>
@@ -2004,7 +2030,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#62698;[/COLOR]</label>
             </control>
         </control>
@@ -2022,7 +2048,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#59649;[/COLOR]</label>
             </control>
         </control>
@@ -2113,7 +2139,7 @@
                 <label>  •  </label>
             </control>    
             <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
+                <include>IndicatorCleanHomeLabelDefinition</include>
                 <label>[COLOR=Dark2]&#61833;[/COLOR]</label>
             </control>
         </control>

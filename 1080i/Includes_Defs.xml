@@ -773,25 +773,6 @@
         </definition>
     </include>
 
-    <include name="ClearArtHomeImageContainer">
-        <animation effect="slide" start="0" end="-50,0" time="0" condition="$EXP[HomeIsVerticalMultiWidgets] + Skin.HasSetting(homemenu.only.icons) + Skin.HasSetting(home.showicons)">Conditional</animation>
-        <animation effect="slide" start="0" end="0,385" time="0" condition="$PARAM[isfullscreenlayout]">Conditional</animation>
-        <animation effect="fade" start="100" end="0" time="400" condition="!ControlGroup(301).HasFocus() + $EXP[HomeIsVerticalMultiWidgets] + ![Skin.HasSetting(homemenu.only.icons) + Skin.HasSetting(home.showicons)]">Conditional</animation>
-        <animation type="WindowOpen" condition="!$EXP[HomeIsVerticalMultiWidgets]" reversible="false">
-            <effect type="slide" start="0,250" end="0" time="150"/>
-            <effect type="fade" start="20" end="100" time="150"/>
-        </animation>
-        <animation type="WindowClose" condition="!$EXP[HomeIsVerticalMultiWidgets]">
-            <effect type="slide" start="0" end="0,250" time="150"/>
-            <effect type="fade" start="100" end="20" time="150"/>
-        </animation>
-        <include condition="!Skin.HasSetting(widgets.fade)">Animation.Vertical.Widgets.Label</include>
-        <fadetime>ClearArtFadetime</fadetime>
-        <right>SidePad</right>
-        <width>400</width>
-        <aspectratio scalediffuse="true" align="right" aligny="top">keep</aspectratio>
-    </include>
-
     <include name="NowPlaying_Progress">
         <param name="color" default="Dark1" />
         <definition>
@@ -1277,41 +1258,6 @@
         </control>
         </definition>
     </include>
-
-    <include name="Def_Watched_Indicators_Clean">
-        <aligny>center</aligny>
-        <width>38</width>
-        <height>38</height>
-        <font>WatchedIcon</font>
-    </include>
-
-    <include name="Alternative_Title_Overlay">
-        <control type="group">
-            <visible>!ListItem.IsParentFolder</visible>
-            <top>8</top>
-            <control type="image">
-                <top>257</top>
-                <right>10</right>
-                <height>50</height>
-                <left>10</left>
-                <texture colordiffuse="D9333333">common/black-back.png</texture>
-            </control>
-            <control type="label">
-                <top>255</top>
-                <width>180</width>
-                <height>50</height>
-                <left>20</left>
-                <font>Mini</font>
-                <textcolor>PanelWhite100</textcolor>
-                <label>$INFO[ListItem.Label]</label>
-            </control>
-        </control>
-    </include>
-
-    <variable name="Def_PercentWatched">
-        <value condition="!String.IsEmpty(ListItem.Property(WatchedEpisodePercent))">$INFO[ListItem.Property(WatchedEpisodePercent)]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(WatchedProgress))">$INFO[ListItem.Property(WatchedProgress)]</value>
-    </variable>
 
     <include name="TvShowProviderIcon">
         <control type="image">
