@@ -179,6 +179,29 @@
         </control>    
     </include>    
     
+    <include name="Layout_Poster_TitleOverlay">
+        <control type="group">
+            <visible>!ListItem.IsParentFolder</visible>
+            <top>8</top>
+            <control type="image">
+                <top>257</top>
+                <right>10</right>
+                <height>50</height>
+                <left>10</left>
+                <texture colordiffuse="D9333333">common/black-back.png</texture>
+            </control>
+            <control type="label">
+                <top>255</top>
+                <width>180</width>
+                <height>50</height>
+                <left>20</left>
+                <font>Mini</font>
+                <textcolor>PanelWhite100</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+        </control>
+    </include>
+
     <include name="Layout_Poster_Label">
 	    <control type="textbox">
 	        <top>1r</top>
@@ -217,7 +240,7 @@
                     <param name="icon_genre_bordersize" value="$PARAM[genre_bordersize]" />
                     <param name="icon_pvr_bordersize" value="$PARAM[pvr_bordersize]" />
 		        </include>        
-		        <include condition="$PARAM[misc]">Alternative_Title_Overlay</include>
+		        <include condition="$PARAM[misc]">Layout_Poster_TitleOverlay</include>
                 <include condition="$PARAM[misc] + Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
 		        <include condition="$PARAM[indicators] + !Skin.HasSetting(hide.markers)">IndicatorPoster</include> 
 	            <include content="Layout_Image_Reflection" condition="$PARAM[reflections]">
