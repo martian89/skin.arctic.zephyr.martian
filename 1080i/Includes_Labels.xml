@@ -1764,4 +1764,13 @@
     <variable name="Label_List_MediaInfo_Label2">
         <value condition="[!String.IsEmpty(ListItem.VideoCodec) | !String.IsEmpty(ListItem.AudioCodec)]">$INFO[ListItem.VideoResolution,, ]$VAR[HDSD]$VAR[Label_Video_Codec,  •  ,]$VAR[Label_Video_Aspect,  •  ,]$VAR[Label_Video_3D,  •  ,]$VAR[Label_Video_HdrType,  •  ,]$VAR[Label_Audio_Codec,  •  ,]$VAR[LabelAudioChannels, ,]</value>
     </variable>
+
+    <variable name="Label_AddonStatus">
+        <value condition="!String.IsEmpty(ListItem.AddonBroken)">&#59653;</value>
+        <value condition="ListItem.Property(addon.orphaned)">&#59655;</value>
+        <value condition="ListItem.Property(addon.downloading)">&#59651;</value>
+        <value condition="ListItem.Property(addon.isinstalled) + !ListItem.Property(addon.isenabled)">&#59654;</value>
+        <value condition="ListItem.Property(addon.hasupdate)">&#59648;</value>
+        <value condition="ListItem.Property(addon.isinstalled)">&#62698;</value>
+    </variable>
 </includes>
