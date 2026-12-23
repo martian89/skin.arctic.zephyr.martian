@@ -16,6 +16,7 @@
     </variable>
 
     <variable name="LabelPercentWatched" containers="9500" start="-3" end="3">
+        <value condition="Window.IsVisible(AddonBrowser.xml)">$VAR[Label_AddonStatus]</value>
         <value condition="{listitem}.IsPlaying + !Skin.HasSetting(hide.markers.isplaying)">&#62811;</value>
         <value condition="{listitem}.HasVideoVersions + ![Container({id}).Content(videoversions) | Container({id}).Content(videoassets) | Container({id}).Content(videoextras)] + !String.StartsWith(Container({id}).FolderPath,videodb://movies/videoversions/) + !Skin.HasSetting(hide.markers.versions)">&#63341;</value>
         <value condition="{listitem}.HasVideoExtras + ![Container({id}).Content(videoversions) | Container({id}).Content(videoassets) | Container({id}).Content(videoextras)] + !String.StartsWith(Container({id}).FolderPath,videodb://movies/videoversions/) + !Skin.HasSetting(hide.markers.extras)">&#61754;</value>
@@ -26,14 +27,8 @@
         <value condition="{listitem}.IsCollection + !Skin.HasSetting(hide.markers.collection)">&#59649;</value>
         <value condition="Skin.HasSetting(markers.unwatched) + $EXP[IsUnwatched{cid}{lid}]">&#61833;</value>
         <value condition="{listitem}.IsFolder">&#59650;</value>
-        <value condition="!Window.IsVisible(AddonBrowser.xml) + String.IsEmpty({listitem}.DBID)">&#59656;</value>
-        <value condition="Window.IsVisible(AddonBrowser.xml) + !String.IsEmpty({listitem}.AddonBroken)">&#59653;</value>
-        <value condition="Window.IsVisible(AddonBrowser.xml) + {listitem}.Property(addon.orphaned)">&#59655;</value>
-        <value condition="Window.IsVisible(AddonBrowser.xml) + {listitem}.Property(addon.downloading)">&#59651;</value>
-        <value condition="Window.IsVisible(AddonBrowser.xml) + {listitem}.Property(addon.isinstalled) + !{listitem}.Property(addon.isenabled)">&#59654;</value>
-        <value condition="Window.IsVisible(AddonBrowser.xml) + {listitem}.Property(addon.hasupdate)">&#59648;</value>
-        <value condition="Window.IsVisible(AddonBrowser.xml) + !{listitem}.Property(addon.isinstalled)"></value>
-        <value>&#62698;</value>
+        <value condition="!String.IsEmpty({listitem}.DBID) | String.IsEmpty(Container({id}).PluginName)">&#62698;</value>
+        <value>&#59656;</value>
     </variable>
 
     <variable name="LabelInProgressPercentage" containers="9500" start="-3" end="3">
