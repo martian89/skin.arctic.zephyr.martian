@@ -49,8 +49,18 @@
                         <bordersize>$PARAM[icon_default_bordersize]</bordersize>
 	                    <aspectratio scalediffuse="false">$PARAM[icon_default_aspectratio]</aspectratio>
 	                    <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" colordiffuse="$PARAM[colordiffuse]" background="true" fallback="$VAR[Image_Fallback_Icon]">$PARAM[image]</texture>
-	                    <visible>!$PARAM[is_pvr]</visible>
+	                    <visible>[String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default) | String.StartsWith(ListItem.Icon,special://skin/extras/icons/)] + !$PARAM[is_pvr]</visible>
 	                </control>
+                    <control type="image">
+                        <left>$PARAM[left]</left>
+                        <top>$PARAM[top]</top>
+                        <right>$PARAM[right]</right>
+                        <bottom>$PARAM[bottom]</bottom>
+                        <fadetime>$PARAM[fadetime]</fadetime>
+                        <aspectratio scalediffuse="false">$PARAM[aspectratio]</aspectratio>
+                        <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" background="true" fallback="$VAR[Image_Fallback_Icon]">$PARAM[image]</texture>
+                        <visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default) + !String.StartsWith(ListItem.Icon,special://skin/extras/icons/) + !$PARAM[is_pvr]</visible>
+                    </control>
                     <control type="image">
                         <left>$PARAM[left]</left>
                         <top>$PARAM[top]</top>
