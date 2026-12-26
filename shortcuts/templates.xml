@@ -165,7 +165,7 @@
                         <param name="genre_bordersize" value="$PROPERTY[genre_bordersize]"/>
                         <param name="pvr_bordersize" value="$PROPERTY[pvr_bordersize]"/>
                         <param name="reflections" value="Skin.HasSetting(show.reflections)"/>
-                        <param name="selected" value="true" />
+                        <param name="focusedlayout" value="true" />
                     </include>
                 </focusedlayout>
                 <include content="Widget_ContentDynamic" condition="$PROPERTY[isDynamicContent]">
@@ -448,7 +448,7 @@
                 <param name="label" value="$PROPERTY[label]"/>
                 <param name="labelid" value="$MATH[$PARENT[index] * 10000 + 7500 + $PROPERTY[id]]" />
                 <param name="labelinfo" value="!$PROPERTY[isFullscreenWidget] + !Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
-                <param name="fullscreeninfo" value="$PROPERTY[isFullscreenWidget] | Skin.HasSetting(homemenu.netflix) | Integer.IsEqual(Container(9989).NumItems,1)" />
+                <param name="fullscreeninfo" value="$PROPERTY[isFullscreenWidget] | Skin.HasSetting(homemenu.netflix) | String.IsEmpty(Container(300).ListItem.Property(submenuPath.2))" />
                 <param name="groupid" value="$MATH[$PARENT[index] * 10000 + 5600 + $PROPERTY[id]]"/>
                 <param name="isfullscreenlayout" value="!$PROPERTY[isFullscreenWidget] + !Skin.HasSetting(homemenu.netflix) + Integer.IsEqual(Container($MATH[$PARENT[index] * 1000 + 301]).NumItems,1)" />
                 <param name="infoinclude" value="$PROPERTY[fullscreenInfoInclude]" />

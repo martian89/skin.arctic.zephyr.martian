@@ -24,55 +24,49 @@
             <include condition="[$EXP[HomeIsModernMultiWidgets] | [ $EXP[HomeIsVerticalMultiWidgets] + Skin.HasSetting(homemenu.only.icons) + Skin.HasSetting(home.showicons)]]">NowPlaying_ClearArt</include>
 
             <!-- DiscArt -->
-            <include content="NowPlaying_VideoDiscArt">
-                <param name="visible" value="!Skin.HasSetting(extended.nowplaying.videowindow)" />
-            </include>
-            <include content="NowPlaying_VideoDiscArt">
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)">NowPlaying_VideoDiscArt</include>
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_VideoDiscArt">
                 <param name="left" value="667" />
-                <param name="visible" value="Skin.HasSetting(extended.nowplaying.videowindow)" />
             </include>
 
             <!-- Poster -->
-            <include content="NowPlaying_Poster">
-                <param name="visible" value="!Skin.HasSetting(extended.nowplaying.videowindow)" />
-            </include>
-            <include content="NowPlaying_Poster">
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)">NowPlaying_Poster</include>
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Poster">
                 <param name="left" value="551" />
-                <param name="visible" value="Skin.HasSetting(extended.nowplaying.videowindow)" />
             </include>
-            <include content="NowPlaying_Square">
-                <param name="visible" value="![Skin.HasSetting(extended.nowplaying.videowindow) + [VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)]]" />
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
+                <param name="visible" value="![VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)]" />
                 <param name="fallback_image" value="DefaultAudio.png"/>
             </include>
-            <include content="NowPlaying_Square">
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
                 <param name="left" value="551" />
-                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
-            <include content="NowPlaying_Square">
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
                 <param name="left" value="-10" />
-                <param name="visible" value="$EXP[IsPVRAudio] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="$EXP[IsPVRAudio]" />
             </include>
 
             <!-- Info Right -->
-            <include content="NowPlaying_InfoRight">
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_InfoRight">
                 <param name="left" value="561" />
-                <param name="visible" value="$EXP[IsVideo] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="$EXP[IsVideo]" />
             </include>
             <include content="NowPlaying_InfoRight">
                 <param name="left" value="0" />
                 <param name="visible" value="[$EXP[IsVideo] + !Skin.HasSetting(extended.nowplaying.videowindow)] | [$EXP[IsAudio] + Skin.HasSetting(extended.nowplaying.hidecd)] | [VideoPlayer.Content(musicvideos) + Skin.HasSetting(extended.nowplaying.hidecd)] | $EXP[IsPVRAudio]" />
             </include>
-            <include content="NowPlaying_InfoRight">
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_InfoRight">
                 <param name="left" value="661" />
-                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
-            <include content="NowPlaying_InfoRight">
+            <include condition="!Skin.HasSetting(extended.nowplaying.hidecd)" content="NowPlaying_InfoRight">
                 <param name="left" value="140" />
-                <param name="visible" value="[$EXP[IsAudio] + !Skin.HasSetting(extended.nowplaying.hidecd)]" />
+                <param name="visible" value="$EXP[IsAudio]" />
             </include>
-            <include content="NowPlaying_InfoRight">
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_InfoRight">
                 <param name="left" value="100" />
-                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)] + !Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
         </control>        
     </include>
@@ -572,11 +566,9 @@
     <include name="NowPlaying_VideoDiscArt">
 
         <!-- Video DiscArt -->
-        <param name="visible" value="$PARAM[visible]" default="true"/>
         <param name="left" value="$PARAM[left]" default="106"/>
         <definition>
         <control type="group">
-            <visible>$PARAM[visible]</visible>
             <include content="def_top" condition="Skin.HasSetting(homemenu.netflix)">
                 <param name="top" value="460" />
             </include>
@@ -668,7 +660,6 @@
     <include name="NowPlaying_Poster">
 
         <!-- Poster -->
-        <param name="visible" value="$PARAM[visible]" default="false"/>
         <param name="left" value="$PARAM[left]" default="-10"/>
         <definition>
         <control type="group">
@@ -681,7 +672,6 @@
             <include content="def_top" condition="!Skin.HasSetting(homemenu.netflix)">
                 <param name="top" value="60" />
             </include>
-            <visible>$PARAM[visible]</visible>
             <visible>Player.HasVideo + !VideoPlayer.Content(livetv) + !VideoPlayer.Content(musicvideos)</visible>
             <include content="Layout_Image_Background">
                 <param name="diffuse" value="diffuse/wall.png" />
