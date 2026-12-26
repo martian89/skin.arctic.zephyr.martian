@@ -242,7 +242,7 @@
                 <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
                 <param name="textcolor" value="$PARAM[textcolor]" />      
                 <param name="misc" value="$PARAM[misc]"/>
-                <param name="altfocus" value="$PARAM[altfocus]"/>
+                <param name="focusedlayout_special" value="true" />
                 <top>$PARAM[top]</top>
                 <left>$PARAM[left]</left>
                 <width>$PARAM[width]</width>
@@ -250,6 +250,52 @@
                 <onleft>$PARAM[onleft]</onleft>
                 <onright>$PARAM[onright]</onright>
                 <pagecontrol>$PARAM[pagecontrol]</pagecontrol>
+		        <focusedlayout height="$PARAM[itemlayout_h]" width="$PARAM[itemlayout_w]" condition="Control.HasFocus($PARAM[id]) | $PARAM[altfocus]">
+		            <control type="group">
+		                <visible>Control.HasFocus($PARAM[id]) | $PARAM[altfocus]</visible>
+		                <left>$PARAM[offset_x]</left>
+		                <right>-$PARAM[offset_x]</right>
+		                <top>$PARAM[offset_y]</top>
+		                <bottom>-$PARAM[offset_y]</bottom>
+		                <include content="$PARAM[itemlayout_include]">
+		                    <param name="id" value="$PARAM[id]" />        
+		                    <param name="item_w" value="$PARAM[item_w]" />        
+		                    <param name="item_h" value="$PARAM[item_h]" />
+		                    <param name="indicators" value="$PARAM[indicators]" />      
+		                    <param name="item_selected" value="$PARAM[item_selected]"  />
+		                    <param name="icon" value="$PARAM[icon]"  />      
+		                    <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
+		                    <param name="diffuse" value="$PARAM[diffuse]" />      
+		                    <param name="textcolor" value="Selected" />      
+		                    <param name="selected" value="true"/>
+		                    <param name="focusedlayout" value="true"/>
+		                    <param name="detailed" value="$PARAM[detailed]" />
+		                    <param name="misc" value="$PARAM[misc]"/>
+		                </include>
+		            </control>
+		            <control type="group">
+		                <visible>!Control.HasFocus($PARAM[id]) + !$PARAM[altfocus]</visible>
+		                <left>$PARAM[offset_x]</left>
+		                <right>-$PARAM[offset_x]</right>
+		                <top>$PARAM[offset_y]</top>
+		                <bottom>-$PARAM[offset_y]</bottom>
+		                <include content="$PARAM[itemlayout_include]">
+		                    <param name="id" value="$PARAM[id]" />        
+		                    <param name="item_w" value="$PARAM[item_w]" />        
+		                    <param name="item_h" value="$PARAM[item_h]" />
+		                    <param name="indicators" value="$PARAM[indicators]" />      
+		                    <param name="item_selected" value="$PARAM[item_selected]"  />
+		                    <param name="icon" value="$PARAM[icon]"  />      
+		                    <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
+		                    <param name="diffuse" value="$PARAM[diffuse]" />      
+		                    <param name="textcolor" value="$PARAM[textcolor]" />      
+		                    <param name="selected" value="false"/>
+		                    <param name="focusedlayout" value="true"/>
+		                    <param name="detailed" value="$PARAM[detailed]" />
+		                    <param name="misc" value="$PARAM[misc]"/>
+		                </include>
+		            </control>
+		        </focusedlayout>
                 <nested />
             </include>
         </definition>
@@ -257,10 +303,10 @@
 	
     <include name="Dialog_List_Layout_Highlight">
         <param name="item_h" default="66" />
-        <param name="focused" default="true" />
+        <param name="selected" default="true" />
         <definition>
             <control type="group">
-	            <animation effect="fade" start="100" end="50" condition="!$PARAM[focused]">Conditional</animation>
+	            <animation effect="fade" start="100" end="50" condition="!$PARAM[selected]">Conditional</animation>
 			    <control type="image">
 			        <left>0</left>
 			        <right>0</right>
@@ -396,7 +442,7 @@
     	<param name="item_selected" default="ListItem.IsSelected"/>
         <definition>
             <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
-                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
                 <param name="item_h" value="$PARAM[item_h]" />
             </include>
 	        <control type="label">
@@ -426,7 +472,7 @@
     	<param name="item_selected" default="ListItem.IsSelected" />
         <definition>
             <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
-                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
                 <param name="item_h" value="$PARAM[item_h]" />
             </include>
 			<include content="Dialog_List_Layout_Icon">
@@ -452,7 +498,7 @@
         <param name="textcolor" />
         <definition>
             <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
-                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
                 <param name="item_h" value="$PARAM[item_h]" />
             </include>
 			<include content="Dialog_List_Layout_Icon">
