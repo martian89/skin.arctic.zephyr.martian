@@ -34,17 +34,16 @@
             <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Poster">
                 <param name="left" value="551" />
             </include>
-            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
-                <param name="visible" value="![VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)]" />
+            <include content="NowPlaying_Square">
+                <param name="visible" value="Player.HasAudio" />
                 <param name="fallback_image" value="DefaultAudio.png"/>
+            </include>
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
             <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
                 <param name="left" value="551" />
                 <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
-            </include>
-            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
-                <param name="left" value="-10" />
-                <param name="visible" value="$EXP[IsPVRAudio]" />
             </include>
 
             <!-- Info Right -->
@@ -707,7 +706,7 @@
                 <param name="top" value="60" />
             </include>
             <visible>$PARAM[visible]</visible>
-            <visible>Player.HasAudio | VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)</visible>
+            <visible>Player.HasAudio | Player.HasVideo + [VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)]</visible>
             <include content="Layout_Image_Background">
                 <param name="diffuse" value="diffuse/wall.png" />
             </include>
