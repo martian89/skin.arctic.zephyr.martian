@@ -228,29 +228,31 @@
                         </control>
                     </itemlayout>
                     <focusedlayout width="1288" height="330" condition="!Container.Content(episodes) + !Container.Content(albums) + !Container.Content(songs) + Skin.HasSetting(54banner.showinfo)">
-                        <control type="image">
+                        <control type="group">
                             <left>110</left>
                             <top>10</top>
                             <right>110</right>
                             <bottom>10</bottom>
-                            <texture colordiffuse="Dark1" border="5">common/box.png</texture>
+				            <include content="Layout_Image_Background">
+                                <param name="colordiffuse" value="Dark1" />
+				                <param name="shadow_include" value="Def_Shadow_24" />
+				            </include>
                         </control>
-                        <control type="image">
-                            <left>110</left>
-                            <top>10</top>
-                            <width>207</width>
-                            <height>310</height>
-                            <aspectratio scalediffuse="false">scale</aspectratio>
-                            <texture diffuse="diffuse/cardposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-                        </control>
-                        <control type="image">
-                            <left>109</left>
-                            <top>9</top>
-                            <right>109</right>
-                            <bottom>9</bottom>
-                            <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
+		                <include content="Layout_Image_Icon">
+		                    <param name="image" value="$VAR[PosterImage]" />
+		                    <param name="diffuse" value="diffuse/cardposter.png" />
+		                    <param name="border" value="false" />
+		                    <param name="is_main_artwork" value="$EXP[HasArtPoster]" />
+                            <param name="left" value="110" />
+                            <param name="right" value="971" />
+                            <param name="colordiffuse" value="Light1" />
+		                </include>        
+			            <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+			                <param name="top" value="9" /> 
+			                <param name="left" value="109" /> 
+			                <param name="bottom" value="9" /> 
+			                <param name="right" value="109" /> 
+			            </include>
                         <include content="IndicatorPoster" condition="!Skin.HasSetting(hide.markers)">
                             <param name="right" value="101" />
                             <param name="top" value="0" />
@@ -292,36 +294,33 @@
                         </control>
                     </focusedlayout>
                     <focusedlayout width="1288" height="322" condition="!Container.Content(episodes) + !Container.Content(albums) + !Container.Content(songs) + !Skin.HasSetting(54banner.showinfo)">
-                        <control type="image">
-                            <left>0</left>
-                            <top>0</top>
-                            <width>1288</width>
-                            <height>318</height>
-                            <texture border="32" infill="false">common/shadow-24.png</texture>
-                        </control>
-                        <control type="image">
-                            <left>24</left>
-                            <top>24</top>
-                            <width>1240</width>
-                            <height>270</height>
-                            <texture border="8" colordiffuse="Dark1">common/box.png</texture>
-                        </control>
-                        <control type="image">
+                        <control type="group">
                             <left>24</left>
                             <top>24</top>
                             <right>24</right>
-                            <height>230</height>
-                            <texture diffuse="diffuse/banner.png" background="true">$VAR[BannerImage]</texture>
-                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <bottom>28</bottom>
+                            <include content="Layout_Image_Background">
+                                <param name="colordiffuse" value="Dark1" />
+                                <param name="shadow_include" value="Def_Shadow_24" />
+                            </include>
                         </control>
-                        <control type="image">
-                            <left>23</left>
-                            <top>23</top>
-                            <width>1242</width>
-                            <height>272</height>
-                            <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
+                        <include content="Layout_Image_Icon">
+                            <param name="image" value="$VAR[BannerImage]" />
+                            <param name="diffuse" value="diffuse/banner.png" />
+                            <param name="border" value="false" />
+                            <param name="is_main_artwork" value="[!String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.banner)) | !String.IsEmpty(ListItem.Art(fanart))]" />
+                            <param name="left" value="24" />
+                            <param name="top" value="24" />
+                            <param name="right" value="24" />
+                            <param name="bottom" value="68" />
+                            <param name="colordiffuse" value="Light1" />
+                        </include>        
+                        <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                            <param name="top" value="23" /> 
+                            <param name="left" value="23" /> 
+                            <param name="bottom" value="27" /> 
+                            <param name="right" value="23" /> 
+                        </include>
                         <control type="group">
                             <visible>[!String.IsEmpty(ListItem.Property(TotalEpisodes)) | !String.IsEmpty(ListItem.Episode)] + !Skin.HasSetting(ShowUnwatchedEpisodes) | Integer.IsGreater(ListItem.Property(UnwatchedEpisodes),0) + Skin.HasSetting(ShowUnwatchedEpisodes)</visible>
                             <right>32</right>
@@ -370,397 +369,368 @@
                         </control>
                     </focusedlayout>
                     <focusedlayout width="1560" height="322" condition="Container.Content(episodes)">
+						<control type="group">
+						    <left>24</left>
+						    <top>24</top>
+						    <right>24</right>
+						    <bottom>28</bottom>
+						    <include content="Layout_Image_Background">
+						        <param name="colordiffuse" value="Dark1" />
+						        <param name="shadow_include" value="Def_Shadow_24" />
+						    </include>
+						</control>
+						<include content="Layout_Image_Icon">
+						    <param name="image" value="$VAR[LandscapeImage]" />
+						    <param name="diffuse" value="diffuse/banner.png" />
+						    <param name="border" value="false" />
+						    <param name="is_main_artwork" value="$EXP[HasArtLandscape]" />
+						    <param name="left" value="24" />
+						    <param name="top" value="24" />
+						    <param name="right" value="1056" />
+						    <param name="bottom" value="28" />
+						    <param name="colordiffuse" value="Light1" />
+						</include>        
+						<include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+						    <param name="top" value="23" /> 
+						    <param name="left" value="23" /> 
+						    <param name="bottom" value="27" /> 
+						    <param name="right" value="23" /> 
+						</include>
                         <control type="group">
-                            <control type="image">
-                                <left>0</left>
-                                <top>0</top>
-                                <right>0</right>
-                                <height>318</height>
-                                <texture border="32" infill="false">common/shadow-24.png</texture>
-                            </control>
-                            <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <right>24</right>
-                                <height>270</height>
-                                <texture border="8" colordiffuse="Dark1">common/box.png</texture>
-                            </control>
-                            <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <width>480</width>
-                                <height>270</height>
-                                <texture diffuse="diffuse/banner.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[LandscapeImage]</texture>
-                                <aspectratio scalediffuse="false">scale</aspectratio>
-                            </control>
-                            <control type="image">
-                                <left>23</left>
-                                <top>23</top>
-                                <width>1514</width>
-                                <height>272</height>
-                                <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
-                                <visible>Skin.HasSetting(global.showborders)</visible>
-                            </control>
-                            <control type="group">
-                                <animation effect="slide" end="-54,0" time="0" condition="!Integer.IsGreater(ListItem.Season,9)">Conditional</animation>
-                                <control type="label">
-                                    <font>EpisodeNumber</font>
-                                    <top>20</top>
-                                    <left>530</left>
-                                    <width>250</width>
-                                    <height>130</height>
-                                    <align>right</align>
-                                    <aligny>center</aligny>
-                                    <label>$VAR[LabelSeason]x$VAR[LabelEpisodeZero]$INFO[ListItem.Episode]</label>
-                                    <textcolor>Light1</textcolor>
-                                    <selectedcolor>Light1</selectedcolor>
-                                </control>
-                                <control type="label">
-                                    <top>47</top>
-                                    <left>800</left>
-                                    <right>54</right>
-                                    <height>50</height>
-                                    <align>left</align>
-                                    <aligny>center</aligny>
-                                    <label>$VAR[LabelTitle]</label>
-                                    <font>MediumBold</font>
-                                    <textcolor>Light1</textcolor>
-                                    <selectedcolor>Light1</selectedcolor>
-                                    <animation effect="slide" start="0" end="50" condition="Integer.IsGreater(ListItem.Episode,99) | [Integer.IsGreater(ListItem.Episode,9) + String.Contains(ListItem.Episode,S)]">Conditional</animation>
-                                </control>
-                                <control type="label">
-                                    <left>802</left>
-                                    <top>92</top>
-                                    <width>50</width>
-                                    <height>40</height>
-                                    <aligny>center</aligny>
-                                    <textcolor>Light2</textcolor>
-                                    <selectedcolor>Light2</selectedcolor>
-                                    <font>WatchedIconSmall</font>
-                                    <label>$VAR[LabelPercentWatched]</label>
-                                    <visible>!ListItem.IsParentFolder</visible>
-                                </control>
-                                <control type="label">
-                                    <top>90</top>
-                                    <left>835</left>
-                                    <right>50</right>
-                                    <height>40</height>
-                                    <align>left</align>
-                                    <aligny>center</aligny>
-                                    <label fallback="19055">$VAR[LabelYear]$VAR[LabelDuration,  •  ]$VAR[RatingLabel,  •  ]</label>
-                                    <font>Tiny</font>
-                                    <textcolor>Light1</textcolor>
-                                    <selectedcolor>Light1</selectedcolor>
-                                    <animation effect="slide" start="0" end="50" condition="Integer.IsGreater(ListItem.Episode,99) | [Integer.IsGreater(ListItem.Episode,9) + String.Contains(ListItem.Episode,S)]">Conditional</animation>
-                                </control>
-                            </control>
-                            <control type="textbox">
-                                <top>135</top>
+                            <animation effect="slide" end="-54,0" time="0" condition="!Integer.IsGreater(ListItem.Season,9)">Conditional</animation>
+                            <control type="label">
+                                <font>EpisodeNumber</font>
+                                <top>20</top>
                                 <left>530</left>
-                                <right>50</right>
-                                <bottom>49</bottom>
-                                <align>justify</align>
-                                <aligny>top</aligny>
-                                <label>$VAR[LabelPlot]</label>
-                                <font>Tiny</font>
-                                <textcolor>Light2</textcolor>
-                                <selectedcolor>Light2</selectedcolor>
-                            </control>
-                        </control>
-                    </focusedlayout>
-                    <focusedlayout width="1140" height="322" condition="Container.Content(albums)">
-                        <control type="group">
-                            <control type="image">
-                                <left>0</left>
-                                <top>0</top>
-                                <right>0</right>
-                                <height>318</height>
-                                <texture border="32" infill="false">common/shadow-24.png</texture>
-                            </control>
-                            <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <right>24</right>
-                                <height>270</height>
-                                <texture border="8" colordiffuse="Dark1">common/box.png</texture>
-                            </control>
-                            <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <width>270</width>
-                                <height>270</height>
-                                <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
-                            </control>
-                            <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <width>270</width>
-                                <height>270</height>
-                                <texture diffuse="diffuse/banner.png" background="true">$VAR[MusicImage]</texture>
-                                <aspectratio scalediffuse="false">scale</aspectratio>
-                            </control>
-                            <control type="image">
-                                <left>23</left>
-                                <top>23</top>
-                                <width>1094</width>
-                                <height>272</height>
-                                <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
-                                <visible>Skin.HasSetting(global.showborders)</visible>
+                                <width>250</width>
+                                <height>130</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <label>$VAR[LabelSeason]x$VAR[LabelEpisodeZero]$INFO[ListItem.Episode]</label>
+                                <textcolor>Light1</textcolor>
+                                <selectedcolor>Light1</selectedcolor>
                             </control>
                             <control type="label">
                                 <top>47</top>
-                                <left>320</left>
-                                <right>270</right>
-                                <height>40</height>
+                                <left>800</left>
+                                <right>54</right>
+                                <height>50</height>
                                 <align>left</align>
-                                <aligny>top</aligny>
+                                <aligny>center</aligny>
                                 <label>$VAR[LabelTitle]</label>
                                 <font>MediumBold</font>
                                 <textcolor>Light1</textcolor>
                                 <selectedcolor>Light1</selectedcolor>
+                                <animation effect="slide" start="0" end="50" condition="Integer.IsGreater(ListItem.Episode,99) | [Integer.IsGreater(ListItem.Episode,9) + String.Contains(ListItem.Episode,S)]">Conditional</animation>
                             </control>
                             <control type="label">
-                                <top>95</top>
-                                <left>320</left>
+                                <left>802</left>
+                                <top>92</top>
+                                <width>50</width>
+                                <height>40</height>
+                                <aligny>center</aligny>
+                                <textcolor>Light2</textcolor>
+                                <selectedcolor>Light2</selectedcolor>
+                                <font>WatchedIconSmall</font>
+                                <label>$VAR[LabelPercentWatched]</label>
+                                <visible>!ListItem.IsParentFolder</visible>
+                            </control>
+                            <control type="label">
+                                <top>90</top>
+                                <left>835</left>
                                 <right>50</right>
                                 <height>40</height>
                                 <align>left</align>
-                                <aligny>top</aligny>
-                                <label fallback="19055">$INFO[ListItem.Artist]$INFO[ListItem.Year, • ,]</label>
+                                <aligny>center</aligny>
+                                <label fallback="19055">$VAR[LabelYear]$VAR[LabelDuration,  •  ]$VAR[RatingLabel,  •  ]</label>
                                 <font>Tiny</font>
                                 <textcolor>Light1</textcolor>
                                 <selectedcolor>Light1</selectedcolor>
+                                <animation effect="slide" start="0" end="50" condition="Integer.IsGreater(ListItem.Episode,99) | [Integer.IsGreater(ListItem.Episode,9) + String.Contains(ListItem.Episode,S)]">Conditional</animation>
                             </control>
-                            <control type="textbox">
-                                <top>135</top>
-                                <left>320</left>
-                                <right>50</right>
-                                <bottom>49</bottom>
-                                <align>justify</align>
-                                <aligny>top</aligny>
-                                <label>$INFO[ListItem.Property(Album_Description)]</label>
-                                <font>Tiny</font>
-                                <textcolor>Light2</textcolor>
-                                <selectedcolor>Light2</selectedcolor>
+                        </control>
+                        <control type="textbox">
+                            <top>135</top>
+                            <left>530</left>
+                            <right>50</right>
+                            <bottom>49</bottom>
+                            <align>justify</align>
+                            <aligny>top</aligny>
+                            <label>$VAR[LabelPlot]</label>
+                            <font>Tiny</font>
+                            <textcolor>Light2</textcolor>
+                            <selectedcolor>Light2</selectedcolor>
+                        </control>
+                    </focusedlayout>
+                    <focusedlayout width="1140" height="322" condition="Container.Content(albums)">
+                        <control type="group">
+                            <left>24</left>
+                            <top>24</top>
+                            <right>24</right>
+                            <bottom>28</bottom>
+                            <include content="Layout_Image_Background">
+                                <param name="colordiffuse" value="Dark1" />
+                                <param name="shadow_include" value="Def_Shadow_24" />
+                            </include>
+                        </control>
+                        <include content="Layout_Image_Icon">
+                            <param name="image" value="$VAR[MusicImage]" />
+                            <param name="diffuse" value="diffuse/banner.png" />
+                            <param name="border" value="false" />
+                            <param name="is_main_artwork" value="[!String.IsEmpty(ListItem.Thumb) | !String.IsEmpty(ListItem.Art(fanart))]" />
+                            <param name="left" value="24" />
+                            <param name="top" value="24" />
+                            <param name="right" value="846" />
+                            <param name="bottom" value="28" />
+                            <param name="colordiffuse" value="Light1" />
+                        </include>        
+                        <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                            <param name="top" value="23" /> 
+                            <param name="left" value="23" /> 
+                            <param name="bottom" value="27" /> 
+                            <param name="right" value="23" /> 
+                        </include>
+                        <control type="label">
+                            <top>47</top>
+                            <left>320</left>
+                            <right>270</right>
+                            <height>40</height>
+                            <align>left</align>
+                            <aligny>top</aligny>
+                            <label>$VAR[LabelTitle]</label>
+                            <font>MediumBold</font>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                        </control>
+                        <control type="label">
+                            <top>95</top>
+                            <left>320</left>
+                            <right>50</right>
+                            <height>40</height>
+                            <align>left</align>
+                            <aligny>top</aligny>
+                            <label fallback="19055">$INFO[ListItem.Artist]$INFO[ListItem.Year, • ,]</label>
+                            <font>Tiny</font>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                        </control>
+                        <control type="textbox">
+                            <top>135</top>
+                            <left>320</left>
+                            <right>50</right>
+                            <bottom>49</bottom>
+                            <align>justify</align>
+                            <aligny>top</aligny>
+                            <label>$INFO[ListItem.Property(Album_Description)]</label>
+                            <font>Tiny</font>
+                            <textcolor>Light2</textcolor>
+                            <selectedcolor>Light2</selectedcolor>
+                        </control>
+                        <control type="group">
+                            <right>40</right>
+                            <top>53</top>
+                            <width>300</width>
+                            <control type="image">
+                                <right>0</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar5].png</texture>
                             </control>
-                            <control type="group">
-                                <right>40</right>
-                                <top>53</top>
-                                <width>300</width>
-                                <control type="image">
-                                    <right>0</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar5].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>38</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar4].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>76</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar3].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>114</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar2].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>152</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar1].png</texture>
-                                </control>
+                            <control type="image">
+                                <right>38</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar4].png</texture>
+                            </control>
+                            <control type="image">
+                                <right>76</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar3].png</texture>
+                            </control>
+                            <control type="image">
+                                <right>114</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar2].png</texture>
+                            </control>
+                            <control type="image">
+                                <right>152</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar1].png</texture>
                             </control>
                         </control>
                     </focusedlayout>
                     <focusedlayout width="1140" height="322" condition="Container.Content(songs)">
                         <control type="group">
+                            <left>24</left>
+                            <top>24</top>
+                            <right>24</right>
+                            <bottom>28</bottom>
+                            <include content="Layout_Image_Background">
+                                <param name="colordiffuse" value="Dark1" />
+                                <param name="shadow_include" value="Def_Shadow_24" />
+                            </include>
+                        </control>
+                        <include content="Layout_Image_Icon">
+                            <param name="image" value="$VAR[MusicImage]" />
+                            <param name="diffuse" value="diffuse/banner.png" />
+                            <param name="border" value="false" />
+                            <param name="is_main_artwork" value="[!String.IsEmpty(ListItem.Thumb) | !String.IsEmpty(ListItem.Art(fanart))]" />
+                            <param name="left" value="24" />
+                            <param name="top" value="24" />
+                            <param name="right" value="846" />
+                            <param name="bottom" value="28" />
+                            <param name="colordiffuse" value="Light1" />
+                        </include>        
+                        <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                            <param name="top" value="23" /> 
+                            <param name="left" value="23" /> 
+                            <param name="bottom" value="27" /> 
+                            <param name="right" value="23" /> 
+                        </include>
+                        <control type="label">
+                            <font>EpisodeNumber</font>
+                            <top>20</top>
+                            <right>420r</right>
+                            <width>150</width>
+                            <height>130</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <label>$NUMBER[0]$NUMBER[0]</label>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                            <visible>!Integer.IsGreater(ListItem.TrackNumber,0)</visible>
+                        </control>
+                        <control type="label">
+                            <font>EpisodeNumber</font>
+                            <top>20</top>
+                            <right>420r</right>
+                            <width>155</width>
+                            <height>130</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.TrackNumber]</label>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                            <visible>!Integer.IsGreater(ListItem.TrackNumber,9) + Integer.IsGreater(ListItem.TrackNumber,0)</visible>
+                        </control>
+                        <control type="label">
+                            <font>EpisodeNumber</font>
+                            <top>20</top>
+                            <right>420r</right>
+                            <width>155</width>
+                            <height>130</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.TrackNumber]</label>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                            <visible>Integer.IsGreater(ListItem.TrackNumber,9)</visible>
+                        </control>
+                        <control type="image">
+                            <left>435</left>
+                            <top>54</top>
+                            <width>38</width>
+                            <height>38</height>
+                            <aspectratio aligny="top">keep</aspectratio>
+                            <texture colordiffuse="Light1">indicator/playlist.png</texture>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                        <control type="label">
+                            <top>47</top>
+                            <left>492</left>
+                            <right>270</right>
+                            <height>40</height>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Title]</label>
+                            <font>MediumBold</font>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                        <control type="label">
+                            <top>47</top>
+                            <left>440</left>
+                            <right>270</right>
+                            <height>40</height>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Title]</label>
+                            <font>MediumBold</font>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                            <visible>!ListItem.IsPlaying</visible>
+                        </control>
+                        <control type="label">
+                            <top>92</top>
+                            <left>440</left>
+                            <right>50</right>
+                            <height>40</height>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <label fallback="19055">$INFO[ListItem.Artist]$INFO[ListItem.Album,  •  ,]</label>
+                            <font>Tiny</font>
+                            <textcolor>Light1</textcolor>
+                            <selectedcolor>Light1</selectedcolor>
+                        </control>
+                        <control type="textbox">
+                            <top>170</top>
+                            <left>320</left>
+                            <right>50</right>
+                            <bottom>70</bottom>
+                            <align>justify</align>
+                            <aligny>top</aligny>
+                            <label>$INFO[ListItem.Genre,[B]$LOCALIZE[515]  [/B],[CR]]$INFO[ListItem.Duration(mins ss),[B]$LOCALIZE[180]  [/B],[CR]]</label>
+                            <font>Tiny</font>
+                            <textcolor>Light2</textcolor>
+                            <selectedcolor>Light2</selectedcolor>
+                        </control>
+                        <control type="group">
+                            <right>40</right>
+                            <top>49</top>
+                            <width>300</width>
                             <control type="image">
-                                <left>0</left>
-                                <top>0</top>
                                 <right>0</right>
-                                <height>318</height>
-                                <texture border="32" infill="false">common/shadow-24.png</texture>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar5].png</texture>
                             </control>
                             <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <right>24</right>
-                                <height>270</height>
-                                <texture border="8" colordiffuse="Dark1">common/box.png</texture>
+                                <right>38</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar4].png</texture>
                             </control>
                             <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <width>270</width>
-                                <height>270</height>
-                                <texture colordiffuse="Fallback" border="4" background="true">common/box.png</texture>
+                                <right>76</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar3].png</texture>
                             </control>
                             <control type="image">
-                                <left>24</left>
-                                <top>24</top>
-                                <width>270</width>
-                                <height>270</height>
-                                <texture diffuse="diffuse/banner.png" background="true">$VAR[MusicImage]</texture>
-                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <right>114</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar2].png</texture>
                             </control>
                             <control type="image">
-                                <left>23</left>
-                                <top>23</top>
-                                <width>1094</width>
-                                <height>272</height>
-                                <texture colordiffuse="Border" border="4" infill="false">common/border.png</texture>
-                                <visible>Skin.HasSetting(global.showborders)</visible>
-                            </control>
-                            <control type="label">
-                                <font>EpisodeNumber</font>
-                                <top>20</top>
-                                <right>420r</right>
-                                <width>150</width>
-                                <height>130</height>
-                                <align>right</align>
-                                <aligny>center</aligny>
-                                <label>$NUMBER[0]$NUMBER[0]</label>
-                                <textcolor>Light1</textcolor>
-                                <selectedcolor>Light1</selectedcolor>
-                                <visible>!Integer.IsGreater(ListItem.TrackNumber,0)</visible>
-                            </control>
-                            <control type="label">
-                                <font>EpisodeNumber</font>
-                                <top>20</top>
-                                <right>420r</right>
-                                <width>155</width>
-                                <height>130</height>
-                                <align>right</align>
-                                <aligny>center</aligny>
-                                <label>$INFO[ListItem.TrackNumber]</label>
-                                <textcolor>Light1</textcolor>
-                                <selectedcolor>Light1</selectedcolor>
-                                <visible>!Integer.IsGreater(ListItem.TrackNumber,9) + Integer.IsGreater(ListItem.TrackNumber,0)</visible>
-                            </control>
-                            <control type="label">
-                                <font>EpisodeNumber</font>
-                                <top>20</top>
-                                <right>420r</right>
-                                <width>155</width>
-                                <height>130</height>
-                                <align>right</align>
-                                <aligny>center</aligny>
-                                <label>$INFO[ListItem.TrackNumber]</label>
-                                <textcolor>Light1</textcolor>
-                                <selectedcolor>Light1</selectedcolor>
-                                <visible>Integer.IsGreater(ListItem.TrackNumber,9)</visible>
-                            </control>
-                            <control type="image">
-                                <left>435</left>
-                                <top>54</top>
-                                <width>38</width>
-                                <height>38</height>
-                                <aspectratio aligny="top">keep</aspectratio>
-                                <texture colordiffuse="Light1">indicator/playlist.png</texture>
-                                <visible>ListItem.IsPlaying</visible>
-                            </control>
-                            <control type="label">
-                                <top>47</top>
-                                <left>492</left>
-                                <right>270</right>
-                                <height>40</height>
-                                <align>left</align>
-                                <aligny>center</aligny>
-                                <label>$INFO[ListItem.Title]</label>
-                                <font>MediumBold</font>
-                                <textcolor>Light1</textcolor>
-                                <selectedcolor>Light1</selectedcolor>
-                                <visible>ListItem.IsPlaying</visible>
-                            </control>
-                            <control type="label">
-                                <top>47</top>
-                                <left>440</left>
-                                <right>270</right>
-                                <height>40</height>
-                                <align>left</align>
-                                <aligny>center</aligny>
-                                <label>$INFO[ListItem.Title]</label>
-                                <font>MediumBold</font>
-                                <textcolor>Light1</textcolor>
-                                <selectedcolor>Light1</selectedcolor>
-                                <visible>!ListItem.IsPlaying</visible>
-                            </control>
-                            <control type="label">
-                                <top>92</top>
-                                <left>440</left>
-                                <right>50</right>
-                                <height>40</height>
-                                <align>left</align>
-                                <aligny>center</aligny>
-                                <label fallback="19055">$INFO[ListItem.Artist]$INFO[ListItem.Album,  •  ,]</label>
-                                <font>Tiny</font>
-                                <textcolor>Light1</textcolor>
-                                <selectedcolor>Light1</selectedcolor>
-                            </control>
-                            <control type="textbox">
-                                <top>170</top>
-                                <left>320</left>
-                                <right>50</right>
-                                <bottom>70</bottom>
-                                <align>justify</align>
-                                <aligny>top</aligny>
-                                <label>$INFO[ListItem.Genre,[B]$LOCALIZE[515]  [/B],[CR]]$INFO[ListItem.Duration(mins ss),[B]$LOCALIZE[180]  [/B],[CR]]</label>
-                                <font>Tiny</font>
-                                <textcolor>Light2</textcolor>
-                                <selectedcolor>Light2</selectedcolor>
-                            </control>
-                            <control type="group">
-                                <right>40</right>
-                                <top>49</top>
-                                <width>300</width>
-                                <control type="image">
-                                    <right>0</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar5].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>38</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar4].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>76</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar3].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>114</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar2].png</texture>
-                                </control>
-                                <control type="image">
-                                    <right>152</right>
-                                    <width>64</width>
-                                    <height>36</height>
-                                    <aspectratio>keep</aspectratio>
-                                    <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar1].png</texture>
-                                </control>
+                                <right>152</right>
+                                <width>64</width>
+                                <height>36</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture colordiffuse="Light1">flags/$VAR[MusicFlagstar1].png</texture>
                             </control>
                         </control>
                     </focusedlayout>
