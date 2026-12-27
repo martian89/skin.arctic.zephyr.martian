@@ -1112,7 +1112,7 @@
                     </include>
 
                     <!-- Youtube -->
-                    <include content="DialogInfo_List_Square">
+                    <include content="DialogInfo_List_Square" condition="!Window.IsVisible(1190)">
                         <param name="alignleft" value="450"/>
                         <param name="arrowleft" value="-748"/>
                         <param name="arrowright" value="384"/>
@@ -1120,7 +1120,20 @@
                         <param name="visi" value="String.IsEqual(Window.Property(content),4)"/>
                         <param name="controlid" value="54"/>
                         <param name="onclick1" value="Dialog.Close(all,force)"/>
-                        <param name="onclick2" value="PlayMedia($ESCINFO[Container($PARAM[controlid]).ListItem.FileNameAndPath()])"/>
+                        <param name="onclick2" value="PlayMedia($ESCINFO[Container(54).ListItem.FileNameAndPath])"/>
+                        <param name="ContentToLoad" value="$VAR[Path_VideoInfo_Youtube]" />
+                        <param name="target" value="videos" />
+                        <param name="limit" value="25" />
+                        <param name="sortby" value="file" />
+                    </include>
+                    <include content="DialogInfo_List_Square" condition="Window.IsVisible(1190)">
+                        <param name="alignleft" value="450"/>
+                        <param name="arrowleft" value="-748"/>
+                        <param name="arrowright" value="384"/>
+                        <param name="fallbackpicture" value="DefaultVideo.png"/>
+                        <param name="visi" value="String.IsEqual(Window.Property(content),4)"/>
+                        <param name="controlid" value="54"/>
+                        <param name="onclick1">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,"playmedia=$INFO[Container(54).ListItem.FileNameAndPath]")</param>>
                         <param name="ContentToLoad" value="$VAR[Path_VideoInfo_Youtube]" />
                         <param name="target" value="videos" />
                         <param name="limit" value="25" />
