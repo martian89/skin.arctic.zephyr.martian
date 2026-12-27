@@ -636,33 +636,18 @@
 	
 	<include name="GameDialogDiscManager">
        <control type="group">
-            <include content="DefDialogBackground">
-                <param name="width" value="900"/>
-                <param name="height" value="480"/>
+	        <include>Animation.ZoomIn</include>
+	        <include>Animation.FadeOut</include>
+	        <centerleft>50%</centerleft>
+	        <centertop>50%</centertop>
+	        <height>480</height>
+	        <width>900</width>
+	        <control type="image">
+	            <texture border="16" colordiffuse="White100">common/rounded-shadow8.png</texture>
+	        </control>
+            <include content="Def9000Header">
+                <param name="header_label" value="35272" />
             </include>
-
-            <control type="label">
-                <include>DefDialogHeader</include>
-                <label>$LOCALIZE[35272]</label>
-            </control>
-
-            <include content="Kodi_Logo">
-                <param name="dimensions" value="40"/>
-                <param name="top" value="40"/>
-                <param name="left" value="40"/>
-            </include>
-
-            <!-- Lines -->
-            <control type="image">
-                <top>95</top>
-                <left>40</left>
-                <right>40</right>
-                <height>1</height>
-                <bottom>10</bottom>
-                <colordiffuse>Black12</colordiffuse>
-                <texture>common/white.png</texture>
-            </control>  
-
 			<include content="Def9000Arrows">
 				<param name="arrow_bottom" value="480" />
 			</include>
@@ -794,22 +779,19 @@
                 <param name="left" value="0"/>
                 <param name="top" value="DialogTop"/>
                 <param name="width" value="820"/>
-                <param name="height" value="69"/>
+                <param name="height" value="66"/>
                 <param name="slide" value="69"/>
                 <param name="overlayfix" value="true"/>
             </include>
             <control type="grouplist" id="1083901">
-                <top>DialogTop</top>
-                <left>0</left>
                 <width>820</width>
-                <height>690</height>
                 <pagecontrol>1083906</pagecontrol>
-                <onleft>1083908</onleft>
-                <onright>1083906</onright>
                 <onup>1083901</onup>
                 <ondown>1083901</ondown>
-                <itemgap>0</itemgap>
-                <scrolltime>0</scrolltime>
+                <include content="Dialog_Settings_Grouplist">
+                    <param name="onleft" value="1083908" />
+                    <param name="onright" value="1083906" />
+                </include>
             </control>
             <control type="button" id="1083903">
                 <description>Default Button</description>
@@ -817,7 +799,6 @@
             <control type="radiobutton" id="1083904">
                 <description>Default RadioButton</description>
                 <width>820</width>
-                <height>69</height>
                 <textwidth>710</textwidth>
                 <radioposx>763</radioposx>
                 <include>Dialog_Settings_ButtonGradient</include>
@@ -1156,7 +1137,7 @@
         <param name="selected" />
         <definition>
             <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
-                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
                 <param name="item_h" value="$PARAM[item_h]" />
             </include>
             <control type="group">
@@ -1274,7 +1255,7 @@
         <param name="selected" />
         <definition>
             <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
-                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
                 <param name="item_h" value="$PARAM[item_h]" />
             </include>
             <include content="Dialog_List_Layout_Labels">
@@ -1366,7 +1347,7 @@
         <param name="selected" />
         <definition>
             <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
-                <param name="focused" value="Control.HasFocus($PARAM[id])" />
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
                 <param name="item_h" value="$PARAM[item_h]" />
             </include>
             <control type="group">            
