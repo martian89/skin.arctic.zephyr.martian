@@ -130,7 +130,7 @@
 
     <include name="_Layout_Image_Border_Texture">
         <bordersize>1</bordersize>
-        <bordertexture border="4" colordiffuse="$PARAM[colordiffuse]" infill="false">common/border.png</bordertexture>
+        <bordertexture border="4" colordiffuse="$PARAM[colordiffuse]" infill="false">common/box-outline.png</bordertexture>
     </include>
         
     <include name="Layout_Image_Border">
@@ -145,7 +145,7 @@
                 <left>$PARAM[left]</left>
                 <right>$PARAM[right]</right>
                 <bottom>$PARAM[bottom]</bottom>
-                <texture colordiffuse="$PARAM[colordiffuse]" border="4" background="true" infill="false">common/border.png</texture>
+                <texture colordiffuse="$PARAM[colordiffuse]" border="4" background="true" infill="false">common/box-outline.png</texture>
             </control>  
         </definition>  
     </include>    
@@ -572,29 +572,30 @@
         <definition>
             <control type="group">
                 <top>9</top>
-                <control type="image">
-                    <left>1</left>
-                    <top>-8</top>
-                    <right>-18</right>
-                    <bottom>-14</bottom>
-                    <texture colordiffuse="Panel" border="16">common/rounded-shadow8.png</texture>
-                </control>
+                <control type="group">
+                    <left>10</left>
+                    <width>100%</width>
+                    <height>58</height>
+	                <control type="image">
+	                    <left>-8</left>
+	                    <top>-8</top>
+	                    <right>-8</right>
+	                    <bottom>-8</bottom>
+	                    <bordersize>8</bordersize>
+	                    <bordertexture colordiffuse="Panel" border="16">common/rounded-shadow8.png</bordertexture>
+                        <texture border="5" colordiffuse="Fallback">common/box.png</texture>
+	                </control>
+		            <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+		                <param name="top" value="0" /> 
+	                    <param name="left" value="0" /> 
+		                <param name="bottom" value="0" /> 
+		                <param name="right" value="0" /> 
+		            </include>
+	            </control>
                 <control type="image">
                     <width>100%</width>
                     <left>10</left>
-                    <height>59</height>
-                    <texture border="5" colordiffuse="Fallback">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <width>100%</width>
-                    <left>10</left>
-                    <height>59</height>
-                    <texture border="5" colordiffuse="Black12">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <width>100%</width>
-                    <left>10</left>
-                    <height>59</height>
+                    <height>58</height>
                     <texture>common/selected.png</texture>
                     <aspectratio aligny="top">scale</aspectratio>
                     <animation effect="fade" start="100" end="5" condition="true">Conditional</animation>
@@ -614,7 +615,7 @@
                         <posx>223</posx>
                         <width>180</width>
                         <aligny>center</aligny>
-                        <height>59</height>
+                        <height>58</height>
                         <font>ChannelInfo</font>
                         <textcolor>Selected</textcolor>
                         <selectedcolor>Selected</selectedcolor>
@@ -625,7 +626,7 @@
                         <width>90</width>
                         <align>center</align>
                         <aligny>center</aligny>
-                        <height>59</height>
+                        <height>58</height>
                         <font>ChannelInfo</font>
                         <textcolor>Selected</textcolor>
                         <selectedcolor>Selected</selectedcolor>
@@ -635,7 +636,7 @@
                         <posx>420</posx>
                         <width>640</width>
                         <aligny>center</aligny>
-                        <height>59</height>
+                        <height>58</height>
                         <font>ChannelInfo</font>
                         <textcolor>PanelWhite70</textcolor>
                         <selectedcolor>PanelWhite70</selectedcolor>
@@ -645,7 +646,7 @@
                         <posx>1100</posx>
                         <width>640</width>
                         <aligny>center</aligny>
-                        <height>59</height>
+                        <height>58</height>
                         <font>ChannelInfo</font>
                         <textcolor>PanelWhite70</textcolor>
                         <selectedcolor>PanelWhite70</selectedcolor>
@@ -655,10 +656,10 @@
             </control>
             <include content="Def_SelectBox" condition="$PARAM[focusedlayout]">
                 <param name="id" value="$PARAM[id]" />
-                <param name="top" value="1" />
+                <param name="top" value="2" />
                 <param name="left" value="3" />
-                <param name="right" value="-17" />
-                <param name="bottom" value="-14" />
+                <param name="right" value="-16" />
+                <param name="bottom" value="-12" />
                 <param name="gradient_texture" value="common/gradient-selectbox-wide.png" />
             </include>
         </definition>

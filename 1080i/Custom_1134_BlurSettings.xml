@@ -12,12 +12,24 @@
             <animation type="Conditional" reversible="true" condition="Window.IsVisible(1130)">
                 <effect type="zoom" end="95" start="100" time="250" center="auto" tween="quadratic" easing="in"/>
             </animation>
-            <control type="image" description="Background">
+            <control type="group" description="Background">
                 <left>SidePad</left>
                 <top>220</top>
                 <width>1760</width>
                 <height>636</height>
-                <texture border="5" colordiffuse="Panel">common/box.png</texture>
+	            <control type="image">
+	                <left>-8</left>
+	                <right>-8</right>
+	                <top>-8</top>
+	                <bottom>-8</bottom>
+	                <texture border="16" colordiffuse="Panel">common/rounded-shadow8.png</texture>
+	            </control>
+                <include content="Layout_Image_Border" condition="Skin.HasSetting(global.showborders)">
+                    <param name="top" value="0" /> 
+                    <param name="left" value="0" /> 
+                    <param name="bottom" value="0" /> 
+                    <param name="right" value="0" /> 
+                </include>
             </control>
             <control type="group">
                 <left>SidePad</left>
