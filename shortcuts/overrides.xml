@@ -83,7 +83,8 @@
     <property property="widgetLimit" label="25 ">$NUMBER[25]</property>
     <property property="widgetLimit" label="50 ">$NUMBER[50]</property>
     <property property="widgetLimit" label="100 ">$NUMBER[100]</property>
-    <property property="widgetLimit" label="$LOCALIZE[31821]" condition="[Skin.HasSetting(home.classicwidgets) | Skin.HasSetting(home.vertical) | Skin.HasSetting(home.vertical.widgets)] + !Skin.HasSetting(homemenu.clean.flix)">Auto</property>
+    <property property="widgetLimit" label="$LOCALIZE[31821]" condition="[Skin.HasSetting(home.classicwidgets) | Skin.HasSetting(home.vertical) | Skin.HasSetting(home.vertical.widgets)] + !Skin.HasSetting(homemenu.clean.flix) + !String.IsEqual(Container(211).ListItem.Label2,epg)">Auto</property>
+    <property property="widgetLimit" label="$LOCALIZE[16316]" condition="[Skin.HasSetting(home.classicwidgets) | Skin.HasSetting(home.vertical) | Skin.HasSetting(home.vertical.widgets)] + !Skin.HasSetting(homemenu.clean.flix) + String.IsEqual(Container(211).ListItem.Label2,epg)">Auto</property>
 
     <override action="ActivateWindow(1111)">
         <action>SetProperty(WindowTitle,$VAR[HubWindowTitle],Home)</action>
