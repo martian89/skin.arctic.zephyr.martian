@@ -1441,11 +1441,11 @@
 
     <variable name="OSDBorderNotification">
         <value condition="[Skin.HasSetting(osd.usetheme)] | [!Window.IsVisible(fullscreenvideo) + !Window.IsVisible(visualisation)]">BorderNotification</value>
-        <value>PanelWhite30</value>
+        <value>PanelWhite12</value>
     </variable>
     <variable name="OSDBorder">
         <value condition="[Skin.HasSetting(osd.usetheme)] | [!Window.IsVisible(fullscreenvideo) + !Window.IsVisible(visualisation)]">Border</value>
-        <value>PanelWhite70</value>
+        <value>PanelWhite12</value>
     </variable>
     <variable name="OSDPanel">
         <value condition="[Skin.HasSetting(osd.usetheme)] | [!Window.IsVisible(fullscreenvideo) + !Window.IsVisible(visualisation)]">Background</value>
@@ -1572,8 +1572,8 @@
             <label/>
             <font />
             <include>DefControlsHomeUpDown</include>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist2.png</texturefocus>
-            <texturenofocus colordiffuse="Dark2">osd/playlist2.png</texturenofocus>
+            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist.png</texturefocus>
+            <texturenofocus colordiffuse="Dark2">osd/playlist.png</texturenofocus>
             <onclick condition="Player.HasAudio">ActivateWindow(musicplaylist)</onclick>
             <onclick condition="Player.HasVideo">ActivateWindow(videoplaylist)</onclick>
             <enable>!VideoPlayer.Content(livetv)</enable>
@@ -1771,8 +1771,8 @@
             <label/>
             <font />
             <include>DefOSDUpDown</include>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist2.png</texturefocus>
-            <texturenofocus colordiffuse="$VAR[OSDPanelWhite70]">osd/playlist2.png</texturenofocus>
+            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist.png</texturefocus>
+            <texturenofocus colordiffuse="$VAR[OSDPanelWhite70]">osd/playlist.png</texturenofocus>
             <onclick>Close</onclick>
             <onclick>ActivateWindow(musicplaylist)</onclick>
         </control>
@@ -1931,8 +1931,8 @@
             <label/>
             <font />
             <include>DefOSDUpDown</include>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist2.png</texturefocus>
-            <texturenofocus colordiffuse="Dark1">osd/playlist2.png</texturenofocus>
+            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist.png</texturefocus>
+            <texturenofocus colordiffuse="Dark1">osd/playlist.png</texturenofocus>
             <onclick>Dialog.Close(all,true)</onclick>
             <onclick>ActivateWindow(videoplaylist)</onclick>
             <visible>Integer.IsGreater(Playlist.Length(video),1) + !Pvr.IsPlayingTv</visible>
@@ -2063,8 +2063,8 @@
             <label/>
             <font />
             <include>DefOSDUpDown</include>
-            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist2.png</texturefocus>
-            <texturenofocus colordiffuse="$VAR[OSDPanelWhite70]">osd/playlist2.png</texturenofocus>
+            <texturefocus colordiffuse="$VAR[ColorHighlight]">osd/playlist.png</texturefocus>
+            <texturenofocus colordiffuse="$VAR[OSDPanelWhite70]">osd/playlist.png</texturenofocus>
             <onclick>Dialog.Close(all,true)</onclick>
             <onclick>ActivateWindow(videoplaylist)</onclick>
             <visible>Integer.IsGreater(Playlist.Length(video),1) + !Pvr.IsPlayingTv</visible>
@@ -2111,7 +2111,7 @@
                     <top>7</top>
                     <right>7</right>
                     <bottom>7</bottom>
-                    <texture colordiffuse="$VAR[OSDBorderNotification]" border="4" background="true" infill="false">common/border.png</texture>
+                    <texture colordiffuse="$VAR[OSDBorderNotification]" border="4" background="true" infill="false">common/box-outline.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="group">
@@ -2205,11 +2205,11 @@
 	    </control>
 	    <control type="image">
 	        <visible>!VideoPlayer.Content(LiveTV) + [!String.IsEmpty(Player.Art(tvshow.poster)) | !String.IsEmpty(Player.Art(poster))]</visible>
-	        <left>-1</left>
-	        <bottom>7</bottom>
-	        <width>262</width>
-	        <height>392</height>
-	        <texture diffuse="diffuse/listposter.png" colordiffuse="$VAR[OSDBorder]" border="4" infill="false">common/border.png</texture>
+	        <left>0</left>
+	        <bottom>8</bottom>
+	        <width>260</width>
+	        <height>390</height>
+	        <texture diffuse="diffuse/listposter.png" colordiffuse="$VAR[OSDBorder]" border="4" infill="false">common/box-outline.png</texture>
 	        <visible>Skin.HasSetting(global.showborders)</visible>
 	    </control>
 	    <control type="image">
@@ -2242,11 +2242,11 @@
 	    </control>
 	    <control type="image">
 	        <visible>[[VideoPlayer.Content(LiveTV) | VideoPlayer.Content(musicvideos) + String.IsEmpty(Player.Art(poster))] + !String.IsEmpty(Player.Art(thumb))]</visible>
-	        <width>262</width>
-	        <left>-1</left>
-	        <height>262</height>
-	        <bottom>7</bottom>
-	        <texture diffuse="diffuse/listposter.png" colordiffuse="$VAR[OSDBorder]" border="4" infill="false">common/border.png</texture>
+	        <width>260</width>
+	        <left>0</left>
+	        <height>260</height>
+	        <bottom>8</bottom>
+	        <texture diffuse="diffuse/listposter.png" colordiffuse="$VAR[OSDBorder]" border="4" infill="false">common/box-outline.png</texture>
 	        <visible>Skin.HasSetting(global.showborders)</visible>
 	    </control>
     </include>
@@ -2591,7 +2591,7 @@
                     <top>111r</top>
                     <width>100%</width>
                     <height>1</height>
-                    <texture colordiffuse="BorderHomerow">common/sch2.png</texture>
+                    <texture colordiffuse="BorderHomerow">common/white.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="image">
@@ -2901,7 +2901,7 @@
                     <left>700</left>
                     <width>1</width>
                     <height>100%</height>
-                    <texture colordiffuse="BorderHomerow">common/sch2.png</texture>
+                    <texture colordiffuse="BorderHomerow">common/white.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                     <animation effect="fade" start="100" end="55" time="0" condition="true">Conditional</animation>
                 </control>
@@ -2949,11 +2949,11 @@
                         <visible>!VideoPlayer.Content(LiveTV) + [!String.IsEmpty(Player.Art(tvshow.poster)) | !String.IsEmpty(Player.Art(poster))]</visible>
                     </control>
                     <control type="image">
-                        <left>-1</left>
-                        <top>-1</top>
-                        <width>262</width>
-                        <height>392</height>
-                        <texture colordiffuse="$VAR[OSDBorder]" border="4" background="true" infill="false">common/border.png</texture>
+                        <left>0</left>
+                        <top>0</top>
+                        <width>260</width>
+                        <height>390</height>
+                        <texture colordiffuse="$VAR[OSDBorder]" border="4" background="true" infill="false">common/box-outline.png</texture>
                         <visible>!VideoPlayer.Content(LiveTV) + [!String.IsEmpty(Player.Art(tvshow.poster)) | !String.IsEmpty(Player.Art(poster))]</visible>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
@@ -2982,11 +2982,11 @@
                         <visible>VideoPlayer.Content(LiveTV) + String.IsEmpty(Player.Art(thumb)) | !VideoPlayer.Content(LiveTV) + [String.IsEmpty(Player.Art(tvshow.poster)) + String.IsEmpty(Player.Art(poster))]</visible>
                     </control>
                     <control type="image">
-                        <left>-1</left>
-                        <top>-1</top>
-                        <width>262</width>
-                        <height>262</height>
-                        <texture colordiffuse="$VAR[OSDBorder]" border="4" background="true" infill="false">common/border.png</texture>
+                        <left>0</left>
+                        <top>0</top>
+                        <width>260</width>
+                        <height>260</height>
+                        <texture colordiffuse="$VAR[OSDBorder]" border="4" background="true" infill="false">common/box-outline.png</texture>
                         <visible>VideoPlayer.Content(LiveTV) | String.IsEmpty(Player.Art(tvshow.poster)) + String.IsEmpty(Player.Art(poster))</visible>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
@@ -3043,7 +3043,7 @@
 	                        <top>111r</top>
 	                        <width>100%</width>
 	                        <height>1</height>
-	                        <texture colordiffuse="BorderHomerow">common/sch2.png</texture>
+	                        <texture colordiffuse="BorderHomerow">common/white.png</texture>
 	                        <visible>Skin.HasSetting(global.showborders)</visible>
 	                    </control>
 	                    <control type="image">
