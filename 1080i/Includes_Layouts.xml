@@ -56,6 +56,7 @@
                         <right>$PARAM[right]</right>
                         <bottom>$PARAM[bottom]</bottom>
                         <fadetime>$PARAM[fadetime]</fadetime>
+                        <bordersize>$PARAM[icon_default_bordersize]</bordersize>
                         <aspectratio scalediffuse="false">keep</aspectratio>
                         <texture flipy="$PARAM[flipy]" diffuse="$PARAM[diffuse]" background="true" fallback="$VAR[Image_Fallback_Icon]">$PARAM[image]</texture>
                         <visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default) + !String.StartsWith(ListItem.Icon,special://skin/extras/icons/) + !$PARAM[is_pvr]</visible>
@@ -490,7 +491,7 @@
 	            <include content="Layout_Image_Icon">
 	                <param name="image" value="$PARAM[icon]" />
 	                <param name="diffuse" value="$PARAM[diffuse]" />
-	                <param name="is_main_artwork" value="[!String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.banner)) | !String.IsEmpty(ListItem.Art(fanart))]" />
+	                <param name="is_main_artwork" value="$EXP[HasArtBanner]" />
 	                <param name="icon_default_bordersize" value="$PARAM[default_bordersize]" />
 	            </include>
 		        <control type="image">
@@ -500,7 +501,7 @@
 		            <top>30</top>
 		            <aspectratio align="right" aligny="bottom">keep</aspectratio>
 		            <texture background="true">$VAR[Image_Widget_Clearlogo]</texture>
-		            <visible>String.IsEmpty(ListItem.Art(banner)) + String.IsEmpty(ListItem.Art(tvshow.banner))</visible>
+		            <visible>String.IsEmpty(ListItem.Art(banner)) + String.IsEmpty(ListItem.Art(tvshow.banner)) + !String.IsEmpty(ListItem.Art(fanart))</visible>
 		        </control>
                 <include condition="$PARAM[indicators] + !Skin.HasSetting(hide.markers)">IndicatorPoster</include> 
                 <include content="Layout_Image_Reflection" condition="$PARAM[reflections]">
