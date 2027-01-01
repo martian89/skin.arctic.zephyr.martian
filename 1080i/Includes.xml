@@ -143,14 +143,6 @@
         String.IsEqual(ListItem.DBType,country) + [String.IsEmpty(Skin.String(moviecountry.icons.path)) + System.AddonIsEnabled(resource.images.moviecountryicons.maps) | String.IsEqual(Skin.String(moviecountry.icons.path),resource://resource.images.moviecountryicons.maps/)]
     </expression>
     
-    <expression name="IsDefaultIcon_C52">
-        [String.IsEmpty(ListItem.Art(animatedposter)) | !Skin.HasSetting(furniture.animatedposters)]
-        + String.IsEmpty(ListItem.Art(season.poster))
-        + String.IsEmpty(ListItem.Art(poster))
-        + String.IsEmpty(ListItem.Art(tvshow.poster))
-        + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]
-    </expression>
-        
     <expression name="IsDefaultIcon_C6">
        ![String.IsEqual(Container(6).ListItem.DBType,tvshow) + !String.IsEmpty(Container(6).ListItem.Art(tvshow.poster))]
         + ![[String.IsEqual(Container(6).ListItem.DBType,movie) | String.IsEqual(Container(6).ListItem.DBType,tvshow)] + !String.IsEmpty(Container(6).ListItem.Art(poster))]
@@ -356,10 +348,6 @@
         + $EXP[IsBackgroundImageSlate] + Skin.HasSetting(EnableMonochromeHighlight)
     </expression>
       
-    <expression name="IsColorSchemeCustom">
-        !$EXP[IsColorSchemeDefault] + !$EXP[IsColorSchemeTropical] + !$EXP[IsColorSchemeMiami] + !$EXP[IsColorSchemeBlue] + !$EXP[IsColorSchemePurple] + !$EXP[IsColorSchemeGrey]
-    </expression>   
-
     <variable name="ColorSchemeDefaultSelected"><value condition="$EXP[IsColorSchemeDefault]">selected</value></variable> 
     <variable name="ColorSchemeTropicalSelected"><value condition="$EXP[IsColorSchemeTropical]">selected</value></variable> 
     <variable name="ColorSchemeMiamiSelected"><value condition="$EXP[IsColorSchemeMiami]">selected</value></variable> 
